@@ -1,4 +1,3 @@
-
 import { useEffect, useRef } from "react";
 import { Stack, router } from "expo-router";
 import { StatusBar } from "expo-status-bar";
@@ -29,8 +28,7 @@ export default function RootLayout() {
         const code = params?.code;
 
         if (typeof code === "string") {
-          const { error } =
-            await supabase.auth.exchangeCodeForSession(code);
+          const { error } = await supabase.auth.exchangeCodeForSession(code);
 
           if (error) {
             console.error("Erro ao validar o código:", error.message);
