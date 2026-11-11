@@ -5,6 +5,8 @@ import {
 } from "@expo-google-fonts/dancing-script";
 import { Ionicons } from "@react-native-vector-icons/ionicons";
 import { router, Link } from "expo-router";
+import { supabase } from "../lib/supabase";
+import CustomAlert from "../components/customAlert";
 import {
   View,
   Text,
@@ -27,6 +29,111 @@ export default function Register() {
   // Estados para mostrar/esconder as palavras-passe
   const [passwordVisible, setPasswordVisible] = useState(false);
   const [confirmPasswordVisible, setConfirmPasswordVisible] = useState(false);
+
+  const [loading, setLoading] = useState(false);
+
+  // Estado do CustomAlert
+  const [alertData, setAlertData] = useState({
+    visible: false,
+    title: "",
+    message: "",
+    type: "info" as "success" | "error" | "info",
+    action: null as (() => void) | null,
+  });
+
+  const showAlert = (
+    title: string,
+    message: string,
+    type: "success" | "error" | "info",
+    action?: () => void,
+  ) => {
+    setAlertData({
+      visible: true,
+      title,
+      message,
+      type,
+      action: action || null,
+    });
+  };
+
+  // Função para lidar com o registo
+  const handleRegister = async () => {
+    if (!name.trim() || !email.trim() || !password || !confirmPassword) {
+      showAlert("Campos em falta", "Preencha todos os campos.", "error");
+      return;
+    }
+
+    if (password.length < 6) {
+      showAlert(
+        "Palavra-passe inválida",
+        "A palavra-passe deve ter pelo menos 6 caracteres.",
+        "error",
+      );
+      return;
+    }
+
+    if (password !== confirmPassword) {
+      showAlert(
+        "Palavras-passe diferentes",
+        "As palavras-passe que introduziu não coincidem.",
+        "error",
+      );
+      return;
+    }
+
+    setLoading(true);
+
+    try {
+      const { data, error } = await supabase.auth.signUp({
+        email: email.trim().toLowerCase(),
+        password: password,
+        options: {
+          data: {
+            full_name: name.trim(),
+          },
+        },
+      });
+
+      if (error) {
+        showAlert("Erro ao criar conta", error.message, "error");
+        return;
+      }
+
+      // Verificar se o email já está registado
+      if (data.user && data.user.identities?.length === 0) {
+        showAlert(
+          "Email já registado",
+          "Este email já está associado a uma conta. Inicie sessão ou recupere a sua palavra-passe.",
+          "error",
+        );
+        return;
+      }
+
+      if (data.session) {
+        showAlert(
+          "Conta criada!",
+          "O seu registo foi efetuado com sucesso.",
+          "success",
+          () => router.replace("/home"),
+        );
+      } else {
+        showAlert(
+          "Quase lá!",
+          "A sua conta foi criada. Consulte o seu email para confirmar o registo.",
+          "success",
+          () => router.replace("/login"),
+        );
+      }
+    } catch (error) {
+      showAlert(
+        "Erro inesperado",
+        "Não foi possível criar a conta. Tente novamente.",
+        "error",
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
 
   // Carregar fonte
   const [fontsLoaded] = useFonts({
@@ -54,7 +161,7 @@ export default function Register() {
           <Ionicons name="arrow-back" size={30} color="#000000" />
         </TouchableOpacity>
 
-        <Text style={styles.backTitle}>Criar conta </Text>
+        <Text style={styles.backTitle}>Criar conta</Text>
 
         {/* LOGO */}
         <Image
@@ -132,11 +239,15 @@ export default function Register() {
         </View>
 
         {/* BOTÃO REGISTAR */}
-        <Link href="/home" asChild>
-          <TouchableOpacity style={styles.button}>
-            <Text style={styles.buttonText}>Criar conta</Text>
-          </TouchableOpacity>
-        </Link>
+        <TouchableOpacity
+          style={styles.button}
+          onPress={handleRegister}
+          disabled={loading}
+        >
+          <Text style={styles.buttonText}>
+            {loading ? "A criar conta..." : "Criar conta"}
+          </Text>
+        </TouchableOpacity>
 
         {/* LOGIN */}
         <Text style={styles.footer}>Já tens uma conta?</Text>
@@ -145,6 +256,19 @@ export default function Register() {
           Iniciar sessão
         </Link>
       </ScrollView>
+
+      {/* CUSTOM ALERT */}
+      <CustomAlert
+        visible={alertData.visible}
+        title={alertData.title}
+        message={alertData.message}
+        type={alertData.type}
+        onClose={() => {
+          const action = alertData.action;
+          setAlertData({ ...alertData, visible: false });
+          action?.();
+        }}
+      />
     </KeyboardAvoidingView>
   );
 }
@@ -190,7 +314,6 @@ const styles = StyleSheet.create({
     fontSize: 16,
   },
 
-  // Caixa da palavra-passe e botão Mostrar/Ocultar
   passwordContainer: {
     height: 55,
     borderWidth: 1,

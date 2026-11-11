@@ -4,8 +4,9 @@ import {
   DancingScript_700Bold,
 } from "@expo-google-fonts/dancing-script";
 import { Ionicons } from "@react-native-vector-icons/ionicons";
-import { router } from "expo-router";
-import { Link } from "expo-router";
+import { router, Link } from "expo-router";
+import { supabase } from "../lib/supabase";
+import CustomAlert from "../components/customAlert";
 import {
   View,
   Text,
@@ -19,14 +20,69 @@ import {
 } from "react-native";
 
 export default function Login() {
-  //Estado dos campos de entrada
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-
-  // Estado para mostrar/esconder a palavra-passe
   const [passwordVisible, setPasswordVisible] = useState(false);
+  const [loading, setLoading] = useState(false);
 
-  //Carregar fonte
+  // Estado do CustomAlert
+  const [alertData, setAlertData] = useState({
+    visible: false,
+    title: "",
+    message: "",
+    type: "info" as "success" | "error" | "info",
+  });
+
+  const showAlert = (
+    title: string,
+    message: string,
+    type: "success" | "error" | "info",
+  ) => {
+    setAlertData({
+      visible: true,
+      title,
+      message,
+      type,
+    });
+  };
+
+  // Função para lidar com o login
+  const handleLogin = async () => {
+    if (!email.trim() || !password) {
+      showAlert(
+        "Campos em falta",
+        "Preencha o email e a palavra-passe.",
+        "error",
+      );
+      return;
+    }
+
+    setLoading(true);
+
+    try {
+      const { error } = await supabase.auth.signInWithPassword({
+        email: email.trim(),
+        password: password,
+      });
+
+      if (error) {
+        showAlert("Erro ao iniciar sessão", error.message, "error");
+        return;
+      }
+
+      router.replace("/home");
+    } catch (error) {
+      showAlert(
+        "Erro inesperado",
+        "Não foi possível iniciar sessão. Tente novamente.",
+        "error",
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Carregar fonte
   const [fontsLoaded] = useFonts({
     DancingScript_700Bold,
   });
@@ -50,6 +106,7 @@ export default function Login() {
         >
           <Ionicons name="arrow-back" size={30} color="#000000" />
         </TouchableOpacity>
+
         <Text style={styles.backTitle}>Entrar</Text>
 
         {/* LOGO */}
@@ -101,11 +158,15 @@ export default function Login() {
         </Link>
 
         {/* BOTÃO ENTRAR */}
-        <Link href="/home" asChild>
-          <TouchableOpacity style={styles.button}>
-            <Text style={styles.buttonText}>Entrar</Text>
-          </TouchableOpacity>
-        </Link>
+        <TouchableOpacity
+          style={styles.button}
+          onPress={handleLogin}
+          disabled={loading}
+        >
+          <Text style={styles.buttonText}>
+            {loading ? "A entrar..." : "Entrar"}
+          </Text>
+        </TouchableOpacity>
 
         {/* REGISTO */}
         <Text style={styles.footer}>Ainda não tens conta?</Text>
@@ -114,6 +175,15 @@ export default function Login() {
           Criar conta
         </Link>
       </ScrollView>
+
+      {/* CUSTOM ALERT */}
+      <CustomAlert
+        visible={alertData.visible}
+        title={alertData.title}
+        message={alertData.message}
+        type={alertData.type}
+        onClose={() => setAlertData({ ...alertData, visible: false })}
+      />
     </KeyboardAvoidingView>
   );
 }
@@ -159,7 +229,6 @@ const styles = StyleSheet.create({
     fontSize: 16,
   },
 
-  // Caixa da palavra-passe e botão Mostrar/Ocultar
   passwordContainer: {
     height: 55,
     borderWidth: 1,
@@ -216,6 +285,7 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
     marginTop: 8,
   },
+
   backButton: {
     position: "absolute",
     top: 55,
@@ -223,6 +293,7 @@ const styles = StyleSheet.create({
     zIndex: 1,
     padding: 10,
   },
+
   backTitle: {
     position: "absolute",
     top: 68,
