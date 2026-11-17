@@ -2,12 +2,20 @@ import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { StyleSheet, Text, View, ScrollView } from "react-native";
 import { useEffect, useState } from "react";
-import { supabase } from "../lib/supabase";
-import HeaderActions from "../components/headerActions";
+import { supabase } from "../../lib/supabase";
+import HeaderActions from "../../components/headerActions";
+import MoodSelector from "../../components/moodSelector";
+import ChatCard from "../../components/chatCard";
+import ActionCard from "../../components/actionCard";
+import GoalCard from "../../components/goalCard";
+import InfoBanner from "../../components/infoBanner";
 
 export default function Home() {
   // Nome do utilizador
   const [name, setName] = useState("");
+
+  // Humor escolhido hoje (1 a 5)
+  const [mood, setMood] = useState<number | null>(null);
 
   // Busca o nome guardado no registo
   useEffect(() => {
@@ -42,6 +50,31 @@ export default function Home() {
         {/* BOTÕES AJUDA E PERFIL */}
         <HeaderActions />
       </View>
+
+      {/* COMO TE SENTES HOJE */}
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>Como te sentes hoje?</Text>
+        <MoodSelector selectedMood={mood} onSelectMood={setMood} />
+      </View>
+
+      {/* PRECISAS DE DESABAFAR */}
+      <View style={styles.section}>
+        <ChatCard />
+      </View>
+
+      {/* ATALHOS: REGISTAR DIA E EVOLUÇÃO */}
+      <View style={[styles.section, styles.actionsRow]}>
+        <ActionCard title="Registar o meu dia" />
+        <ActionCard title="Veja a sua evolução" />
+      </View>
+
+      {/* META DE HOJE - Por enquanto está apenas em texto !!*/}
+      <View style={styles.section}>
+        <GoalCard goal="Fazer 2 pausas para mim" completed={1} total={2} />
+      </View>
+
+      {/* DIREITOS DO CUIDADOR - Por enquanto está apenas em texto !!*/}
+      <InfoBanner text="Conhece os teus direitos como cuidador/a informal" />
     </ScrollView>
   );
 }
@@ -71,5 +104,21 @@ const styles = StyleSheet.create({
     fontSize: 24,
     fontWeight: "bold",
     color: "#000000",
+  },
+
+  section: {
+    marginBottom: 30,
+  },
+
+  sectionTitle: {
+    fontSize: 17,
+    fontWeight: "bold",
+    color: "#000000",
+    marginBottom: 15,
+  },
+
+  actionsRow: {
+    flexDirection: "row",
+    gap: 12,
   },
 });
