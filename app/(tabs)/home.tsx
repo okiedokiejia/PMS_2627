@@ -9,6 +9,7 @@ import ChatCard from "../../components/chatCard";
 import ActionCard from "../../components/actionCard";
 import GoalCard from "../../components/goalCard";
 import InfoBanner from "../../components/infoBanner";
+import { getFormattedToday } from "../../lib/date";
 
 export default function Home() {
   // Nome do utilizador
@@ -30,20 +31,12 @@ export default function Home() {
     void loadUser();
   }, []);
 
-  // Mostra a Data do dia de hoje
-  const today = new Date().toLocaleDateString("pt-PT", {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-  });
-  const formattedDate = today.charAt(0).toUpperCase() + today.slice(1);
-
   return (
     <ScrollView contentContainerStyle={styles.container}>
       {/* CABEÇALHO */}
       <View style={styles.header}>
         <View>
-          <Text style={styles.date}>{formattedDate}</Text>
+          <Text style={styles.date}>{getFormattedToday()}</Text>
           <Text style={styles.greeting}>Olá, {name}</Text>
         </View>
 
