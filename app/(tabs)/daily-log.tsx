@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import {
   View,
   Text,
@@ -8,16 +8,18 @@ import {
   ScrollView,
   KeyboardAvoidingView,
   Platform,
+  ActivityIndicator,
 } from "react-native";
+import { router, useFocusEffect } from "expo-router";
 import HeaderActions from "../../components/headerActions";
 import SectionCard from "../../components/sectionCard";
 import MoodSelector from "../../components/moodSelector";
 import LevelSelector from "../../components/levelSelector";
 import OptionSelector from "../../components/optionSelector";
+import CustomAlert from "../../components/customAlert";
+import LogSavedMessage from "../../components/logSavedMessage";
 import { getFormattedToday } from "../../lib/date";
-
-// Respostas possíveis às perguntas de sim/não
-type Answer = "yes" | "partial" | "no";
+import { getTodayLog, saveTodayLog, type Answer } from "../../lib/dailyLogs";
 
 const ANSWER_OPTIONS = [
   { value: "yes", label: "Sim" },
@@ -51,21 +53,122 @@ export default function DailyLog() {
   const [hadHelp, setHadHelp] = useState<Answer | null>(null);
   const [note, setNote] = useState("");
 
-  // O humor e o stress são obrigatórios
-  const canSave = mood !== null && stress !== null;
+  // Estados de carregamento
+  const [loadingLog, setLoadingLog] = useState(true);
+  const [saving, setSaving] = useState(false);
 
-  const handleSave = () => {
-    // Por agora apenas mostra os dados (a ligação ao Supabase vem a seguir)
-    console.log({
-      mood,
-      stress,
-      sleptWell,
-      feltTired,
-      selfTime,
-      hadHelp,
-      note: note.trim(),
-    });
+  // Indica se já existe um registo de hoje (para atualizar em vez de criar)
+  const [alreadyLogged, setAlreadyLogged] = useState(false);
+
+  // Mostrar a mensagem de confirmação depois de guardar
+  const [showSaved, setShowSaved] = useState(false);
+
+  // Ao sair deste separador, voltar ao formulário
+  useFocusEffect(
+    useCallback(() => {
+      return () => setShowSaved(false);
+    }, []),
+  );
+
+  // Estado do CustomAlert
+  const [alertData, setAlertData] = useState({
+    visible: false,
+    title: "",
+    message: "",
+  });
+
+  const showError = (title: string, message: string) => {
+    setAlertData({ visible: true, title, message });
   };
+
+  // Carregar o registo de hoje, se já existir
+  useEffect(() => {
+    const loadTodayLog = async () => {
+      try {
+        const log = await getTodayLog();
+
+        if (log) {
+          setMood(log.mood);
+          setStress(log.stress);
+          setSleptWell(log.sleptWell);
+          setFeltTired(log.feltTired);
+          setSelfTime(log.selfTime);
+          setHadHelp(log.hadHelp);
+          setNote(log.note);
+          setAlreadyLogged(true);
+        }
+      } catch (error) {
+        showError(
+          "Erro ao carregar",
+          "Não foi possível carregar o registo de hoje.",
+        );
+      } finally {
+        setLoadingLog(false);
+      }
+    };
+
+    void loadTodayLog();
+  }, []);
+
+  // O humor e o stress são obrigatórios
+  const canSave = mood !== null && stress !== null && !saving;
+
+  const handleSave = async () => {
+    if (mood === null || stress === null) {
+      return;
+    }
+
+    setSaving(true);
+
+    try {
+      await saveTodayLog({
+        mood,
+        stress,
+        sleptWell,
+        feltTired,
+        selfTime,
+        hadHelp,
+        note,
+      });
+
+      setAlreadyLogged(true);
+      setShowSaved(true);
+    } catch (error) {
+      showError(
+        "Erro ao guardar",
+        "Não foi possível guardar o registo. Verifique a ligação e tente novamente.",
+      );
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  // Enquanto carrega o registo de hoje
+  if (loadingLog) {
+    return (
+      <View style={styles.loadingContainer}>
+        <ActivityIndicator size="large" color="#5886D2" />
+      </View>
+    );
+  }
+
+  // Depois de guardar
+  if (showSaved) {
+    return (
+      <View style={styles.savedContainer}>
+        {/* CABEÇALHO */}
+        <View style={styles.header}>
+          <Text style={styles.title}>Registar o dia</Text>
+          <HeaderActions />
+        </View>
+
+        <LogSavedMessage
+          onViewProgress={() => router.navigate("/progress")}
+          onGoHome={() => router.navigate("/home")}
+        />
+      </View>
+    );
+  }
 
   return (
     <KeyboardAvoidingView
@@ -83,6 +186,13 @@ export default function DailyLog() {
         </View>
 
         <Text style={styles.date}>{getFormattedToday()}</Text>
+
+        {/* AVISO DE REGISTO JÁ FEITO */}
+        {alreadyLogged && (
+          <Text style={styles.alreadyLogged}>
+            Já registaste o dia de hoje. Podes alterar as respostas.
+          </Text>
+        )}
 
         {/* HUMOR */}
         <SectionCard title="Como te sentes hoje?">
@@ -153,20 +263,49 @@ export default function DailyLog() {
           disabled={!canSave}
           onPress={handleSave}
         >
-          <Text style={styles.buttonText}>Guardar registo</Text>
+          <Text style={styles.buttonText}>
+            {saving
+              ? "A guardar..."
+              : alreadyLogged
+                ? "Atualizar registo"
+                : "Guardar registo"}
+          </Text>
         </TouchableOpacity>
 
-        {!canSave && (
+        {(mood === null || stress === null) && (
           <Text style={styles.hint}>
             Escolhe o humor e o nível de stress para guardar.
           </Text>
         )}
       </ScrollView>
+
+      {/* CUSTOM ALERT */}
+      <CustomAlert
+        visible={alertData.visible}
+        title={alertData.title}
+        message={alertData.message}
+        type="error"
+        onClose={() => setAlertData({ ...alertData, visible: false })}
+      />
     </KeyboardAvoidingView>
   );
 }
 
 const styles = StyleSheet.create({
+  loadingContainer: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: "#FFFFFF",
+  },
+
+  savedContainer: {
+    flex: 1,
+    padding: 25,
+    paddingTop: 60,
+    backgroundColor: "#FFFFFF",
+  },
+
   container: {
     flexGrow: 1,
     padding: 25,
@@ -191,6 +330,15 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: "#777777",
     marginBottom: 20,
+  },
+
+  alreadyLogged: {
+    fontSize: 13,
+    color: "#5886D2",
+    backgroundColor: "#E3EBF8",
+    borderRadius: 10,
+    padding: 12,
+    marginBottom: 15,
   },
 
   question: {
