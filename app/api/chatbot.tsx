@@ -1,14 +1,12 @@
 import { GoogleGenAI } from "@google/genai";
 
-const ai = new GoogleGenAI({});
-
 export interface ChatMessage {
   role: "user" | "model";
   parts: { text: string }[];
 }
 
 const SYSTEM_PROMPT = `
-You are a european Portuguese compassionate, non-judgmental emotional support companion for informal caregivers (cuidadores informais).
+You are a compassionate, non-judgmental emotional support companion for informal caregivers (cuidadores informais).
 Guidelines:
 - Listen actively and validate their feelings (exhaustion, guilt, frustration, sadness, overwhelm).
 - Keep replies warm, empathetic, and concise (2–4 short sentences unless they ask for more) so it is easy to read on a phone screen.
@@ -22,6 +20,16 @@ Guidelines:
 
 export async function POST(request: Request) {
   try {
+    const apiKey = process.env.GEMINI_API_KEY;
+    if (!apiKey) {
+      return Response.json(
+        { error: "GEMINI_API_KEY is missing. Check your .env file and restart Expo." },
+        { status: 500 }
+      );
+    }
+
+    const ai = new GoogleGenAI({ apiKey });
+
     const { message, history = [] } = (await request.json()) as {
       message: string;
       history?: ChatMessage[];
