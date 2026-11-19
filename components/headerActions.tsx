@@ -1,5 +1,6 @@
 import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
 import { Ionicons } from "@react-native-vector-icons/ionicons";
+import { router } from "expo-router";
 
 type HeaderActionsProps = {
   onHelpPress?: () => void;
@@ -15,7 +16,7 @@ export default function HeaderActions({
       {/* BOTÃO AJUDA */}
       <TouchableOpacity
         style={styles.helpButton}
-        onPress={onHelpPress}
+        onPress={onHelpPress ?? (() => router.push("/ajuda"))}
         activeOpacity={0.7}
       >
         <Text style={styles.helpButtonText}>Ajuda</Text>
