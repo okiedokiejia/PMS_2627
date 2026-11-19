@@ -1,5 +1,10 @@
 import type { DailyLog } from "./dailyLogs";
-import { getDateStringDaysAgo } from "./date";
+import {
+  getDateStringDaysAgo,
+  parseDateString,
+  WEEKDAY_NAMES,
+  MONTH_NAMES,
+} from "./date";
 
 // Períodos disponíveis no ecrã Evolução
 export type Period = "week" | "month" | "fiveMonths";
@@ -39,4 +44,82 @@ export function getSummary(logs: DailyLog[], period: Period) {
     logCount: logs.length,
     totalDays: PERIOD_DAYS[period],
   };
+}
+
+// Dados do gráfico: um valor por ponto (null quando não há registo)
+export type ChartData = {
+  labels: string[];
+  mood: (number | null)[];
+  stress: (number | null)[];
+};
+
+// Lista de datas do período, da mais antiga para a mais recente
+function getPeriodDates(period: Period) {
+  const days = PERIOD_DAYS[period];
+  const dates: string[] = [];
+
+  for (let daysAgo = days - 1; daysAgo >= 0; daysAgo--) {
+    dates.push(getDateStringDaysAgo(daysAgo));
+  }
+
+  return dates;
+}
+
+// Preparar os dados do gráfico
+// Semana e mês: um ponto por dia. 5 meses: um ponto por semana (média).
+export function getChartData(logs: DailyLog[], period: Period): ChartData {
+  const logsByDate = new Map(logs.map((log) => [log.date, log]));
+  const dates = getPeriodDates(period);
+
+  // Agrupar os dias: 1 dia por ponto, ou 7 dias por ponto nos 5 meses
+  const groupSize = period === "fiveMonths" ? 7 : 1;
+  const groups: string[][] = [];
+
+  for (let i = 0; i < dates.length; i += groupSize) {
+    groups.push(dates.slice(i, i + groupSize));
+  }
+
+  const chartData: ChartData = { labels: [], mood: [], stress: [] };
+
+  groups.forEach((group, index) => {
+    const groupLogs = group
+      .map((date) => logsByDate.get(date))
+      .filter((log): log is DailyLog => log !== undefined);
+
+    chartData.mood.push(average(groupLogs.map((log) => log.mood)));
+    chartData.stress.push(average(groupLogs.map((log) => log.stress)));
+    chartData.labels.push(getChartLabel(period, group[0], index, groups));
+  });
+
+  return chartData;
+}
+
+// Texto por baixo de cada ponto do gráfico ("" = sem texto)
+function getChartLabel(
+  period: Period,
+  date: string,
+  index: number,
+  groups: string[][],
+) {
+  const current = parseDateString(date);
+
+  // Semana: dia da semana (Seg, Ter, ...)
+  if (period === "week") {
+    return WEEKDAY_NAMES[current.getDay()];
+  }
+
+  // Mês: dia/mês, uma vez por semana
+  if (period === "month") {
+    return index % 7 === 0
+      ? `${current.getDate()}/${current.getMonth() + 1}`
+      : "";
+  }
+
+  // 5 meses: nome do mês, quando muda
+  const previousMonth =
+    index > 0 ? parseDateString(groups[index - 1][0]).getMonth() : -1;
+
+  return current.getMonth() !== previousMonth
+    ? MONTH_NAMES[current.getMonth()]
+    : "";
 }

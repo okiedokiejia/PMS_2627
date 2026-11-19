@@ -30,3 +30,26 @@ export function getDateStringDaysAgo(days: number) {
 
   return toDateString(date);
 }
+
+// Converter "2026-11-17" para Date, na hora local
+export function parseDateString(dateString: string) {
+  const [year, month, day] = dateString.split("-").map(Number);
+  return new Date(year, month - 1, day);
+}
+
+// Nomes curtos dos dias da semana e dos meses
+export const WEEKDAY_NAMES = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
+export const MONTH_NAMES = [
+  "jan",
+  "fev",
+  "mar",
+  "abr",
+  "mai",
+  "jun",
+  "jul",
+  "ago",
+  "set",
+  "out",
+  "nov",
+  "dez",
+];

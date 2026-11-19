@@ -15,10 +15,13 @@ import StatCard from "../../components/statCard";
 import { getLogsSince, type DailyLog } from "../../lib/dailyLogs";
 import {
   formatAverage,
+  getChartData,
   getPeriodStartDate,
   getSummary,
   type Period,
 } from "../../lib/progressStats";
+import SectionCard from "../../components/sectionCard";
+import LineChart from "../../components/lineChart";
 
 const PERIOD_OPTIONS = [
   { value: "week", label: "Semana" },
@@ -57,6 +60,7 @@ export default function Progress() {
   );
 
   const summary = getSummary(logs, period);
+  const chartData = getChartData(logs, period);
 
   // Conteúdo principal, conforme o estado
   const renderContent = () => {
@@ -144,6 +148,23 @@ export default function Progress() {
       </View>
 
       {renderContent()}
+
+      {/* GRÁFICO HUMOR E STRESS */}
+      <SectionCard title="Humor e stress">
+        <LineChart
+          labels={chartData.labels}
+          series={[
+            { label: "Humor", color: "#5E9E3A", values: chartData.mood },
+            { label: "Stress", color: "#C0533A", values: chartData.stress },
+          ]}
+        />
+
+        <Text style={styles.chartCaption}>
+          Escala de 1 a 5. No humor, mais alto é melhor; no stress, mais alto é
+          pior.
+          {period === "fiveMonths" && " Cada ponto é a média de uma semana."}
+        </Text>
+      </SectionCard>
     </ScrollView>
   );
 }
@@ -177,6 +198,13 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     gap: 10,
     marginBottom: 20,
+  },
+
+  chartCaption: {
+    fontSize: 12,
+    color: "#777777",
+    lineHeight: 18,
+    marginTop: 10,
   },
 
   centered: {
