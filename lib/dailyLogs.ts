@@ -15,11 +15,34 @@ export type DailyLogInput = {
   note: string;
 };
 
+// Registo guardado, com a respetiva data
+export type DailyLog = DailyLogInput & {
+  date: string;
+};
+
+// Colunas lidas da tabela daily_logs
+const LOG_COLUMNS =
+  "log_date, mood, stress, slept_well, felt_tired, self_time, had_help, note";
+
+// Converter uma linha da base de dados (snake_case) para a app (camelCase)
+function toDailyLog(row: any): DailyLog {
+  return {
+    date: row.log_date,
+    mood: row.mood,
+    stress: row.stress,
+    sleptWell: row.slept_well,
+    feltTired: row.felt_tired,
+    selfTime: row.self_time,
+    hadHelp: row.had_help,
+    note: row.note ?? "",
+  };
+}
+
 // Buscar o registo de hoje (ou null se ainda não existir)
 export async function getTodayLog(): Promise<DailyLogInput | null> {
   const { data, error } = await supabase
     .from("daily_logs")
-    .select("mood, stress, slept_well, felt_tired, self_time, had_help, note")
+    .select(LOG_COLUMNS)
     .eq("log_date", getTodayDateString())
     .maybeSingle();
 
@@ -27,19 +50,22 @@ export async function getTodayLog(): Promise<DailyLogInput | null> {
     throw error;
   }
 
-  if (!data) {
-    return null;
+  return data ? toDailyLog(data) : null;
+}
+
+// Buscar os registos desde uma data inclusive, do mais antigo para o mais recente
+export async function getLogsSince(startDate: string): Promise<DailyLog[]> {
+  const { data, error } = await supabase
+    .from("daily_logs")
+    .select(LOG_COLUMNS)
+    .gte("log_date", startDate)
+    .order("log_date", { ascending: true });
+
+  if (error) {
+    throw error;
   }
 
-  return {
-    mood: data.mood,
-    stress: data.stress,
-    sleptWell: data.slept_well,
-    feltTired: data.felt_tired,
-    selfTime: data.self_time,
-    hadHelp: data.had_help,
-    note: data.note ?? "",
-  };
+  return data.map(toDailyLog);
 }
 
 // Guardar o registo de hoje (cria um novo ou atualiza o existente)

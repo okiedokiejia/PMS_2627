@@ -6,6 +6,7 @@ import {
 import { Ionicons } from "@react-native-vector-icons/ionicons";
 import { router } from "expo-router";
 import { supabase } from "../lib/supabase";
+import { getAuthErrorMessage } from "../lib/authErrors";
 import CustomAlert from "../components/customAlert";
 import {
   View,
@@ -90,7 +91,7 @@ export default function ResetPassword() {
       });
 
       if (error) {
-        showAlert("Erro", error.message, "error");
+        showAlert("Erro", getAuthErrorMessage(error), "error");
         return;
       }
 

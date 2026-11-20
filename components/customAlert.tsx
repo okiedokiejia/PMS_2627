@@ -8,6 +8,11 @@ type CustomAlertProps = {
   type?: "success" | "error" | "info";
   buttonText?: string;
   onClose: () => void;
+  // Se definido, mostra os botões Confirmar e Cancelar
+  onConfirm?: () => void;
+  // Textos dos botões de confirmação
+  confirmText?: string;
+  cancelText?: string;
 };
 
 export default function CustomAlert({
@@ -17,6 +22,9 @@ export default function CustomAlert({
   type = "info",
   buttonText = "Entendido",
   onClose,
+  onConfirm,
+  confirmText = "Confirmar",
+  cancelText = "Cancelar",
 }: CustomAlertProps) {
   const icon =
     type === "success"
@@ -51,13 +59,38 @@ export default function CustomAlert({
 
           <Text style={styles.message}>{message}</Text>
 
-          <TouchableOpacity
-            style={styles.button}
-            onPress={onClose}
-            activeOpacity={0.8}
-          >
-            <Text style={styles.buttonText}>{buttonText}</Text>
-          </TouchableOpacity>
+          {onConfirm ? (
+            <>
+              {/* CONFIRMAR */}
+              <TouchableOpacity
+                style={[
+                  styles.button,
+                  type === "error" && styles.buttonDanger,
+                ]}
+                onPress={onConfirm}
+                activeOpacity={0.8}
+              >
+                <Text style={styles.buttonText}>{confirmText}</Text>
+              </TouchableOpacity>
+
+              {/* CANCELAR */}
+              <TouchableOpacity
+                style={styles.cancelButton}
+                onPress={onClose}
+                activeOpacity={0.8}
+              >
+                <Text style={styles.cancelButtonText}>{cancelText}</Text>
+              </TouchableOpacity>
+            </>
+          ) : (
+            <TouchableOpacity
+              style={styles.button}
+              onPress={onClose}
+              activeOpacity={0.8}
+            >
+              <Text style={styles.buttonText}>{buttonText}</Text>
+            </TouchableOpacity>
+          )}
         </View>
       </View>
     </Modal>
@@ -117,6 +150,26 @@ const styles = StyleSheet.create({
 
   buttonText: {
     color: "#FFFFFF",
+    fontSize: 15,
+    fontWeight: "bold",
+  },
+
+  buttonDanger: {
+    backgroundColor: "#E8663D",
+  },
+
+  cancelButton: {
+    width: "100%",
+    paddingVertical: 14,
+    borderRadius: 30,
+    alignItems: "center",
+    marginTop: 10,
+    borderWidth: 2,
+    borderColor: "#5886D2",
+  },
+
+  cancelButtonText: {
+    color: "#5886D2",
     fontSize: 15,
     fontWeight: "bold",
   },

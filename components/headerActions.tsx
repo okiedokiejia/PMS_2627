@@ -23,7 +23,10 @@ export default function HeaderActions({
       </TouchableOpacity>
 
       {/* BOTÃO PERFIL */}
-      <TouchableOpacity onPress={onProfilePress} activeOpacity={0.7}>
+      <TouchableOpacity
+        onPress={onProfilePress ?? (() => router.push("/profile"))}
+        activeOpacity={0.7}
+      >
         <Ionicons name="person-circle" size={42} color="#5886D2" />
       </TouchableOpacity>
     </View>
