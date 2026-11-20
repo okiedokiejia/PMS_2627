@@ -6,6 +6,7 @@ import {
 import { Ionicons } from "@react-native-vector-icons/ionicons";
 import { router, Link } from "expo-router";
 import { supabase } from "../lib/supabase";
+import { getAuthErrorMessage } from "../lib/authErrors";
 import Constants from "expo-constants";
 import CustomAlert from "../components/customAlert";
 import {
@@ -85,7 +86,7 @@ export default function Recuperate() {
 
       if (error) {
         console.log("ERRO SUPABASE:", error.message);
-        showAlert("Erro", error.message, "error");
+        showAlert("Erro", getAuthErrorMessage(error), "error");
         return;
       }
 

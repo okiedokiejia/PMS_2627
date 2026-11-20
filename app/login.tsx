@@ -6,6 +6,7 @@ import {
 import { Ionicons } from "@react-native-vector-icons/ionicons";
 import { router, Link } from "expo-router";
 import { supabase } from "../lib/supabase";
+import { getAuthErrorMessage } from "../lib/authErrors";
 import CustomAlert from "../components/customAlert";
 import {
   View,
@@ -66,7 +67,7 @@ export default function Login() {
       });
 
       if (error) {
-        showAlert("Erro ao iniciar sessão", error.message, "error");
+        showAlert("Erro ao iniciar sessão", getAuthErrorMessage(error), "error");
         return;
       }
 
