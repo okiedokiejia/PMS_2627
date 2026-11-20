@@ -1,21 +1,20 @@
 import { useEffect, useRef } from "react";
-import { Stack, router } from "expo-router";
-import { StatusBar } from "expo-status-bar";
+import { Stack, useRouter } from "expo-router";
 import * as Linking from "expo-linking";
-import { supabase } from "../lib/supabase";
+import { supabase } from "../lib/supabase"; // adjust path to your supabase client
 
 export default function RootLayout() {
+  const router = useRouter();
   const handledUrls = useRef(new Set<string>());
 
   useEffect(() => {
-    const handleDeepLink = async (url: string) => {
-      if (handledUrls.current.has(url)) {
+    const handleDeepLink = async (url: string | null) => {
+      if (!url || handledUrls.current.has(url)) {
         return;
       }
 
       handledUrls.current.add(url);
 
-      // Preparar os parâmetros do link
       const normalizedUrl = url.includes("#")
         ? url.replace("#", url.includes("?") ? "&" : "?")
         : url;
@@ -23,45 +22,38 @@ export default function RootLayout() {
       const parsedUrl = Linking.parse(normalizedUrl);
       const params = parsedUrl.queryParams;
 
+      const code = params?.code;
+      const accessToken = params?.access_token;
+      const refreshToken = params?.refresh_token;
+
+      const hasCode = typeof code === "string";
+      const hasTokens =
+        typeof accessToken === "string" && typeof refreshToken === "string";
+
+      // Normal app launch or non-auth link: ignore quietly
+      if (!hasCode && !hasTokens) {
+        return;
+      }
+
       try {
-        // Caso 1: PKCE
-        const code = params?.code;
-
-        if (typeof code === "string") {
+        if (hasCode) {
           const { error } = await supabase.auth.exchangeCodeForSession(code);
-
           if (error) {
             console.error("Erro ao validar o código:", error.message);
             return;
           }
-        }
-        // Caso 2: Access token e refresh token
-        else {
-          const accessToken = params?.access_token;
-          const refreshToken = params?.refresh_token;
-
-          if (
-            typeof accessToken !== "string" ||
-            typeof refreshToken !== "string"
-          ) {
-            console.error("O link não contém os tokens necessários.");
-            return;
-          }
-
+        } else if (hasTokens) {
           const { error } = await supabase.auth.setSession({
             access_token: accessToken,
             refresh_token: refreshToken,
           });
-
           if (error) {
             console.error("Erro ao criar sessão:", error.message);
             return;
           }
         }
 
-        // Confirmar que existe uma sessão
         const { data } = await supabase.auth.getSession();
-
         if (data.session) {
           router.replace("/reset-password");
         }
@@ -70,25 +62,18 @@ export default function RootLayout() {
       }
     };
 
-    const subscription = Linking.addEventListener("url", ({ url }) => {
-      void handleDeepLink(url);
-    });
+    // 1. Handle link that opened the app when closed
+    Linking.getInitialURL().then(handleDeepLink);
 
-    Linking.getInitialURL().then((url) => {
-      if (url) {
-        void handleDeepLink(url);
-      }
+    // 2. Handle links while the app is already running
+    const subscription = Linking.addEventListener("url", ({ url }) => {
+      handleDeepLink(url);
     });
 
     return () => {
       subscription.remove();
     };
-  }, []);
+  }, [router]);
 
-  return (
-    <>
-      <Stack screenOptions={{ headerShown: false }} />
-      <StatusBar style="auto" />
-    </>
-  );
+  return <Stack screenOptions={{ headerShown: false }} />;
 }
