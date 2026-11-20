@@ -5,20 +5,21 @@ import {
 } from "@expo-google-fonts/dancing-script";
 import { Ionicons } from "@react-native-vector-icons/ionicons";
 import { router } from "expo-router";
-import { supabase } from "../lib/supabase";
-import { getAuthErrorMessage } from "../lib/authErrors";
-import CustomAlert from "../components/customAlert";
+import { supabase } from "../../lib/supabase";
+import { getAuthErrorMessage } from "../../lib/authErrors";
+import CustomAlert from "../../components/customAlert";
 import {
   View,
   Text,
   TextInput,
   TouchableOpacity,
-  StyleSheet,
   Image,
   KeyboardAvoidingView,
   ScrollView,
   Platform,
 } from "react-native";
+
+import { styles } from "../../styles/authentication/reset-password";
 
 export default function ResetPassword() {
   const [password, setPassword] = useState("");
@@ -226,89 +227,4 @@ export default function ResetPassword() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flexGrow: 1,
-    justifyContent: "center",
-    padding: 25,
-    backgroundColor: "#FFFFFF",
-  },
 
-  logo: {
-    width: 120,
-    height: 120,
-    alignSelf: "center",
-    marginBottom: 10,
-  },
-
-  title: {
-    fontFamily: "DancingScript_700Bold",
-    fontSize: 38,
-    color: "#5886D2",
-    textAlign: "center",
-    alignSelf: "center",
-    marginBottom: 8,
-  },
-
-  subtitle: {
-    fontSize: 16,
-    color: "#777",
-    textAlign: "center",
-    marginBottom: 20,
-  },
-
-  description: {
-    fontSize: 14,
-    color: "#777",
-    textAlign: "center",
-    lineHeight: 21,
-    marginBottom: 25,
-  },
-
-  passwordContainer: {
-    height: 55,
-    borderWidth: 1,
-    borderColor: "#DDD",
-    borderRadius: 10,
-    flexDirection: "row",
-    alignItems: "center",
-    marginBottom: 15,
-    paddingHorizontal: 15,
-  },
-
-  passwordInput: {
-    flex: 1,
-    fontSize: 16,
-  },
-
-  button: {
-    backgroundColor: "#5886D2",
-    padding: 17,
-    borderRadius: 10,
-    alignItems: "center",
-    marginTop: 10,
-  },
-
-  buttonText: {
-    color: "#FFF",
-    fontSize: 16,
-    fontWeight: "bold",
-  },
-
-  backButton: {
-    position: "absolute",
-    top: 55,
-    left: 15,
-    zIndex: 1,
-    padding: 10,
-  },
-
-  backTitle: {
-    position: "absolute",
-    top: 68,
-    left: 65,
-    fontSize: 17,
-    fontWeight: "600",
-    color: "#000000",
-  },
-});
