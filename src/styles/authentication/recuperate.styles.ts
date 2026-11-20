@@ -1,0 +1,95 @@
+import { StyleSheet } from "react-native";
+
+export const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: "center",
+    padding: 25,
+    backgroundColor: "#FFFFFF",
+  },
+
+  logo: {
+    width: 120,
+    height: 120,
+    alignSelf: "center",
+    marginBottom: 10,
+  },
+
+  title: {
+    fontFamily: "DancingScript_700Bold",
+    fontSize: 38,
+    color: "#5886D2",
+    textAlign: "center",
+    alignSelf: "center",
+    marginBottom: 8,
+  },
+
+  subtitle: {
+    fontSize: 16,
+    color: "#777",
+    textAlign: "center",
+    marginBottom: 20,
+  },
+
+  description: {
+    fontSize: 14,
+    color: "#777",
+    textAlign: "center",
+    lineHeight: 21,
+    marginBottom: 25,
+  },
+
+  input: {
+    height: 55,
+    borderWidth: 1,
+    borderColor: "#DDD",
+    borderRadius: 10,
+    paddingHorizontal: 15,
+    marginBottom: 15,
+    fontSize: 16,
+  },
+
+  button: {
+    backgroundColor: "#5886D2",
+    padding: 17,
+    borderRadius: 10,
+    alignItems: "center",
+    marginTop: 10,
+  },
+
+  buttonText: {
+    color: "#FFF",
+    fontSize: 16,
+    fontWeight: "bold",
+  },
+
+  footer: {
+    textAlign: "center",
+    marginTop: 25,
+    color: "#777",
+  },
+
+  link: {
+    textAlign: "center",
+    color: "#5886D2",
+    fontWeight: "bold",
+    marginTop: 8,
+  },
+
+  backButton: {
+    position: "absolute",
+    top: 55,
+    left: 15,
+    zIndex: 1,
+    padding: 10,
+  },
+
+  backTitle: {
+    position: "absolute",
+    top: 68,
+    left: 65,
+    fontSize: 17,
+    fontWeight: "600",
+    color: "#000000",
+  },
+});
