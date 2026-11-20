@@ -12,7 +12,7 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { styles } from "../../styles/tabs/chatbot.styles";
+import { styles } from "../../styles/tabs/chatbot.styles"; 
 
 type ChatIconName =
   | "leaf-outline"
@@ -55,7 +55,7 @@ interface ChatMessage {
 // Replace with your existing API endpoint.
 // Note: In Expo Go on a physical phone, use your computer's local IP
 // (e.g., "http://192.168.1.15:3000/api/chat") or a deployed HTTPS URL, not "localhost".
-const API_URL = "http://192.168.1.15:3000/api/chat";
+const API_URL = "/api/chatbot"; // Adjust this path as needed for your project structure
 
 const CAREGIVER_PROMPTS = [
   {
