@@ -1,6 +1,6 @@
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
-import { StyleSheet, Text, View, ScrollView } from "react-native";
+import { Text, View, ScrollView } from "react-native";
 import { useEffect, useState } from "react";
 import { supabase } from "../../lib/supabase";
 import HeaderActions from "../../components/headerActions";
@@ -10,6 +10,7 @@ import ActionCard from "../../components/actionCard";
 import GoalCard from "../../components/goalCard";
 import InfoBanner from "../../components/infoBanner";
 import { getFormattedToday } from "../../lib/date";
+import { styles } from "../../styles/tabs/home.styles";
 
 export default function Home() {
   // Nome do utilizador
@@ -72,46 +73,3 @@ export default function Home() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flexGrow: 1,
-    padding: 25,
-    paddingTop: 60,
-    backgroundColor: "#FFFFFF",
-  },
-
-  header: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    marginBottom: 30,
-  },
-
-  date: {
-    fontSize: 13,
-    color: "#777777",
-    marginBottom: 4,
-  },
-
-  greeting: {
-    fontSize: 24,
-    fontWeight: "bold",
-    color: "#000000",
-  },
-
-  section: {
-    marginBottom: 30,
-  },
-
-  sectionTitle: {
-    fontSize: 17,
-    fontWeight: "bold",
-    color: "#000000",
-    marginBottom: 15,
-  },
-
-  actionsRow: {
-    flexDirection: "row",
-    gap: 12,
-  },
-});
