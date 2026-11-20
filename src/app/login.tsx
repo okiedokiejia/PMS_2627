@@ -5,9 +5,9 @@ import {
 } from "@expo-google-fonts/dancing-script";
 import { Ionicons } from "@react-native-vector-icons/ionicons";
 import { router, Link } from "expo-router";
-import { supabase } from "../lib/supabase";
-import { getAuthErrorMessage } from "../lib/authErrors";
-import CustomAlert from "../components/customAlert";
+import { supabase } from "../../../lib/supabase";
+import { getAuthErrorMessage } from "../../../lib/authErrors";
+import CustomAlert from "../../../components/customAlert";
 import {
   View,
   Text,

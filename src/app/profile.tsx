@@ -8,8 +8,8 @@ import {
 } from "react-native";
 import { Ionicons } from "@react-native-vector-icons/ionicons";
 import { router } from "expo-router";
-import { supabase } from "../lib/supabase";
-import CustomAlert from "../components/customAlert";
+import { supabase } from "../../../lib/supabase";
+import CustomAlert from "../../../components/customAlert";
 
 type IconName = ComponentProps<typeof Ionicons>["name"];
 
