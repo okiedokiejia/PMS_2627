@@ -1,4 +1,4 @@
-import { useEffect, useState, type ComponentProps } from "react";
+import { useEffect, useRef, useState, type ComponentProps } from "react";
 import {
   View,
   Text,
@@ -66,6 +66,9 @@ export default function Profile() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
 
+  // Indica se a conta já foi apagada
+  const accountDeleted = useRef(false);
+
   // Estado do alerta (informativo ou de confirmação)
   const [alertData, setAlertData] = useState<AlertState>({
     visible: false,
@@ -74,8 +77,14 @@ export default function Profile() {
     type: "info",
   });
 
-  const closeAlert = () =>
+  // Fecha o alerta (após apagar a conta, volta ao ecrã inicial)
+  const closeAlert = () => {
     setAlertData((current) => ({ ...current, visible: false }));
+
+    if (accountDeleted.current) {
+      router.replace("/");
+    }
+  };
 
   // Carrega o nome e o email da sessão atual
   useEffect(() => {
@@ -115,7 +124,7 @@ export default function Profile() {
     });
   };
 
-  // Confirma a eliminação da conta (TODO: implementar no servidor)
+  // Pede confirmação e apaga a conta e os registos do utilizador
   const handleDeleteAccount = () => {
     setAlertData({
       visible: true,
@@ -124,14 +133,37 @@ export default function Profile() {
         "Esta ação é permanente. A sua conta e todos os seus registos serão eliminados.",
       type: "error",
       confirmText: "Apagar conta",
-      onConfirm: () => {
-        setAlertData({
-          visible: true,
-          title: "Em breve",
-          message: "A eliminação da conta ainda está em desenvolvimento.",
-          type: "info",
-        });
-      },
+      onConfirm: () => void deleteAccount(),
+    });
+  };
+
+  // Chama a função delete_own_account no Supabase
+  const deleteAccount = async () => {
+    closeAlert();
+
+    const { error } = await supabase.rpc("delete_own_account");
+
+    if (error) {
+      console.error("Erro ao apagar conta:", error.code, error.message);
+      setAlertData({
+        visible: true,
+        title: "Erro ao apagar conta",
+        message:
+          "Não foi possível apagar a conta. Verifique a ligação e tente novamente.",
+        type: "error",
+      });
+      return;
+    }
+
+    // A conta já não existe: limpa apenas a sessão guardada no dispositivo
+    await supabase.auth.signOut({ scope: "local" });
+    accountDeleted.current = true;
+
+    setAlertData({
+      visible: true,
+      title: "Conta apagada",
+      message: "A sua conta e os seus dados foram eliminados.",
+      type: "success",
     });
   };
 
