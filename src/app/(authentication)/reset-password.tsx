@@ -139,7 +139,7 @@ export default function ResetPassword() {
         <Text style={styles.backTitle}>Nova palavra-passe</Text>
 
         <Image
-          source={require("../assets/Images/Logo.png")}
+          source={require("../../../assets/Images/Logo.png")}
           style={styles.logo}
           resizeMode="contain"
         />

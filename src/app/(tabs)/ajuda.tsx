@@ -30,7 +30,7 @@ const CONTACTS: Contact[] = [
     id: "sns24",
     title: "SNS 24",
     subtitle: "808 24 24 24",
-    image: require("../assets/Images/SNS_Logo.png"),
+    image: require("../../../assets/Images/SNS_Logo.png"),
     iconColor: "#4CAF50",
     iconBackground: "#E8F5E9",
     phone: "808242424",

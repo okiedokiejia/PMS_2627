@@ -113,7 +113,7 @@ export default function Login() {
 
         {/* LOGO */}
         <Image
-          source={require("../assets/Images/Logo.png")}
+          source={require("../../../assets/Images/Logo.png")}
           style={styles.logo}
           resizeMode="contain"
         />

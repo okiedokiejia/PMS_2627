@@ -167,7 +167,7 @@ export default function Register() {
 
         {/* LOGO */}
         <Image
-          source={require("../assets/Images/Logo.png")}
+          source={require("../../../assets/Images/Logo.png")}
           style={styles.logo}
           resizeMode="contain"
         />
