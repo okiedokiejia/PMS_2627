@@ -16,12 +16,19 @@ import { getLogsSince, type DailyLog } from "../../lib/dailyLogs";
 import {
   formatAverage,
   getChartData,
+  getHabits,
+  getHighStressStreak,
+  getPatterns,
   getPeriodStartDate,
   getSummary,
+  MIN_LOGS_FOR_PATTERNS,
   type Period,
 } from "../../lib/progressStats";
 import SectionCard from "../../components/sectionCard";
 import LineChart from "../../components/lineChart";
+import HabitBar from "../../components/habitBar";
+import InsightCard from "../../components/insightCard";
+import StressAlertCard from "../../components/stressAlertCard";
 
 const PERIOD_OPTIONS = [
   { value: "week", label: "Semana" },
@@ -61,6 +68,9 @@ export default function Progress() {
 
   const summary = getSummary(logs, period);
   const chartData = getChartData(logs, period);
+  const habits = getHabits(logs);
+  const patterns = getPatterns(logs);
+  const stressStreak = getHighStressStreak(logs);
 
   // Conteúdo principal, conforme o estado
   const renderContent = () => {
@@ -149,6 +159,14 @@ export default function Progress() {
 
       {renderContent()}
 
+      {/* ALERTA DE STRESS ELEVADO (3 ou mais dias seguidos) */}
+      {stressStreak >= 3 && (
+        <StressAlertCard
+          days={stressStreak}
+          onChat={() => router.navigate("/chat")}
+        />
+      )}
+
       {/* GRÁFICO HUMOR E STRESS */}
       <SectionCard title="Humor e stress">
         <LineChart
@@ -165,6 +183,28 @@ export default function Progress() {
           {period === "fiveMonths" && " Cada ponto é a média de uma semana."}
         </Text>
       </SectionCard>
+
+      {/* HÁBITOS */}
+      <SectionCard title="Os teus hábitos">
+        {habits.map((habit) => (
+          <HabitBar
+            key={habit.label}
+            label={habit.label}
+            percentage={habit.percentage}
+          />
+        ))}
+      </SectionCard>
+
+      {/* PADRÕES */}
+      <InsightCard
+        title="Padrões identificados"
+        insights={patterns}
+        emptyMessage={
+          logs.length < MIN_LOGS_FOR_PATTERNS
+            ? `Precisamos de pelo menos ${MIN_LOGS_FOR_PATTERNS} registos para encontrar padrões. Continua a registar o teu dia!`
+            : "Ainda não encontrámos padrões claros neste período. Experimenta ver um período maior."
+        }
+      />
     </ScrollView>
   );
 }

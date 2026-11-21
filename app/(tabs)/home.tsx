@@ -1,6 +1,7 @@
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { StyleSheet, Text, View, ScrollView } from "react-native";
+import { router } from "expo-router";
 import { useEffect, useState } from "react";
 import { supabase } from "../../lib/supabase";
 import HeaderActions from "../../components/headerActions";
@@ -52,13 +53,19 @@ export default function Home() {
 
       {/* PRECISAS DE DESABAFAR */}
       <View style={styles.section}>
-        <ChatCard />
+        <ChatCard onPress={() => router.navigate("/chat")} />
       </View>
 
       {/* ATALHOS: REGISTAR DIA E EVOLUÇÃO */}
       <View style={[styles.section, styles.actionsRow]}>
-        <ActionCard title="Registar o meu dia" />
-        <ActionCard title="Veja a sua evolução" />
+        <ActionCard
+          title="Registar o meu dia"
+          onPress={() => router.navigate("/daily-log")}
+        />
+        <ActionCard
+          title="Veja a sua evolução"
+          onPress={() => router.navigate("/progress")}
+        />
       </View>
 
       {/* META DE HOJE - Por enquanto está apenas em texto !!*/}
@@ -67,7 +74,10 @@ export default function Home() {
       </View>
 
       {/* DIREITOS DO CUIDADOR - Por enquanto está apenas em texto !!*/}
-      <InfoBanner text="Conhece os teus direitos como cuidador/a informal" />
+      <InfoBanner
+        text="Conhece os teus direitos como cuidador/a informal"
+        onPress={() => router.navigate("/resources")}
+      />
     </ScrollView>
   );
 }

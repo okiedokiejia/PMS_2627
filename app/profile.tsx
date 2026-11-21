@@ -47,7 +47,7 @@ type AlertState = {
   onConfirm?: () => void;
 };
 
-// Iniciais do nome para o avatar (ex.: "Paula Silva" -> "PS")
+// Iniciais do nome para o avatar
 function getInitials(name: string) {
   const parts = name.trim().split(/\s+/).filter(Boolean);
 
