@@ -1,5 +1,14 @@
+/* Chatbot api 
+*
+*  Defines API behaviour and routes for handling user messages and generating 
+*  empathetic responses using Google Gemini AI.
+*
+*/
+
+
 import { GoogleGenAI } from "@google/genai";
 
+// Define the structure of a chat message exported to interface
 export interface ChatMessage {
   role: "user" | "model";
   parts: { text: string }[];
@@ -18,6 +27,13 @@ Guidelines:
   * SNS 24 Psychological Counseling: 808 24 24 24 (option 4, 24/7, free)
 `;
 
+/*
+*  POST /api/chatbot
+*   
+*  Accepts a user message and optional chat history, sends it to the Google Gemini AI model, 
+*  and returns an empathetic response.
+*   
+*/
 export async function POST(request: Request) {
   try {
     const apiKey = process.env.GEMINI_API_KEY;
@@ -40,7 +56,7 @@ export async function POST(request: Request) {
     }
 
     const chat = ai.chats.create({
-      model: "gemini-3.8-flash",
+      model: "gemini-3.5-flash-lite",
       history,
       config: {
         systemInstruction: SYSTEM_PROMPT,

@@ -120,16 +120,21 @@ export default function CaregiverChatScreen() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          messages: updatedMessages.map(({ role, text }) => ({ role, text })),
+          message: trimmed,
+          history: messages.map(({ role, text }) => ({
+            role,
+            parts: [{ text }],
+          })),
         }),
       });
 
+      const data = await response.json();
       if (!response.ok) {
-        throw new Error("Could not reach your support companion right now.");
+        throw new Error(
+          data.error || "Could not reach your support companion right now."
+        );
       }
 
-      // Adjust `data.reply` / `data.text` to match what your API page returns
-      const data = await response.json();
       const replyText =
         data.reply || data.text || data.message || "I'm here with you.";
 
