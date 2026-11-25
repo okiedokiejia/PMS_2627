@@ -123,3 +123,168 @@ function getChartLabel(
     ? MONTH_NAMES[current.getMonth()]
     : "";
 }
+
+// HABITOS
+
+// Percentagem de respostas "Sim" a uma pergunta (null se ninguém respondeu)
+function getYesPercentage(answers: (string | null)[]) {
+  const answered = answers.filter((answer) => answer !== null);
+
+  if (answered.length === 0) {
+    return null;
+  }
+
+  const yesCount = answered.filter((answer) => answer === "yes").length;
+  return Math.round((yesCount / answered.length) * 100);
+}
+
+// Hábitos do período (percentagem de dias com resposta "Sim")
+export function getHabits(logs: DailyLog[]) {
+  return [
+    {
+      label: "Noites bem dormidas",
+      percentage: getYesPercentage(logs.map((log) => log.sleptWell)),
+    },
+    {
+      label: "Dias com tempo para ti",
+      percentage: getYesPercentage(logs.map((log) => log.selfTime)),
+    },
+    {
+      label: "Dias com ajuda a cuidar",
+      percentage: getYesPercentage(logs.map((log) => log.hadHelp)),
+    },
+  ];
+}
+
+// PADROES
+
+// Número mínimo de registos para procurar padrões
+export const MIN_LOGS_FOR_PATTERNS = 7;
+
+// Diferença mínima entre médias para considerar que há um padrão
+const PATTERN_THRESHOLD = 0.75;
+
+// Mínimo de registos em cada grupo comparado
+const MIN_GROUP_SIZE = 2;
+
+// Expressões para os dias da semana (0 = domingo)
+const WEEKDAY_PHRASES = [
+  "aos domingos",
+  "às segundas-feiras",
+  "às terças-feiras",
+  "às quartas-feiras",
+  "às quintas-feiras",
+  "às sextas-feiras",
+  "aos sábados",
+];
+
+// Diferença entre a média de dois grupos (null se algum for pequeno demais)
+function compareGroups(groupA: number[], groupB: number[]) {
+  if (groupA.length < MIN_GROUP_SIZE || groupB.length < MIN_GROUP_SIZE) {
+    return null;
+  }
+
+  return average(groupA)! - average(groupB)!;
+}
+
+// Dia da semana com o stress mais alto (se for claramente acima da média)
+function findStressfulWeekday(logs: DailyLog[]) {
+  const overallStress = average(logs.map((log) => log.stress))!;
+  let worstDay: number | null = null;
+  let worstAverage = 0;
+
+  for (let weekday = 0; weekday < 7; weekday++) {
+    const dayStress = logs
+      .filter((log) => parseDateString(log.date).getDay() === weekday)
+      .map((log) => log.stress);
+
+    if (dayStress.length < MIN_GROUP_SIZE) {
+      continue;
+    }
+
+    const dayAverage = average(dayStress)!;
+
+    if (dayAverage > worstAverage) {
+      worstAverage = dayAverage;
+      worstDay = weekday;
+    }
+  }
+
+  if (worstDay === null || worstAverage - overallStress < PATTERN_THRESHOLD) {
+    return null;
+  }
+
+  return worstDay;
+}
+
+// Padrões encontrados nos registos (frases para mostrar ao utilizador)
+export function getPatterns(logs: DailyLog[]) {
+  if (logs.length < MIN_LOGS_FOR_PATTERNS) {
+    return [];
+  }
+
+  const patterns: string[] = [];
+
+  // 1. Dia da semana com mais stress
+  const weekday = findStressfulWeekday(logs);
+  if (weekday !== null) {
+    patterns.push(`O teu stress é mais elevado ${WEEKDAY_PHRASES[weekday]}.`);
+  }
+
+  // 2. Sono e humor
+  const sleepDifference = compareGroups(
+    logs.filter((log) => log.sleptWell === "yes").map((log) => log.mood),
+    logs.filter((log) => log.sleptWell === "no").map((log) => log.mood),
+  );
+  if (sleepDifference !== null && sleepDifference >= PATTERN_THRESHOLD) {
+    patterns.push("Nos dias em que dormes bem, o teu humor é mais alto.");
+  }
+
+  // 3. Ajuda e stress
+  const helpDifference = compareGroups(
+    logs.filter((log) => log.hadHelp === "no").map((log) => log.stress),
+    logs.filter((log) => log.hadHelp === "yes").map((log) => log.stress),
+  );
+  if (helpDifference !== null && helpDifference >= PATTERN_THRESHOLD) {
+    patterns.push(
+      "Nos dias em que tens ajuda a cuidar, o teu stress é mais baixo.",
+    );
+  }
+
+  // 4. Tempo para si e humor
+  const selfTimeDifference = compareGroups(
+    logs.filter((log) => log.selfTime === "yes").map((log) => log.mood),
+    logs.filter((log) => log.selfTime === "no").map((log) => log.mood),
+  );
+  if (selfTimeDifference !== null && selfTimeDifference >= PATTERN_THRESHOLD) {
+    patterns.push("Quando tens tempo para ti, o teu humor melhora.");
+  }
+
+  return patterns;
+}
+
+// ALERTA DE STRESS
+
+// Nível de stress a partir do qual é considerado elevado (4 = Alto)
+const HIGH_STRESS_LEVEL = 4;
+
+// Número de dias seguidos com stress elevado, a contar de hoje (ou de ontem,
+// se ainda não houver registo hoje). Um dia sem registo interrompe a contagem
+export function getHighStressStreak(logs: DailyLog[]) {
+  const logsByDate = new Map(logs.map((log) => [log.date, log]));
+
+  // Começar hoje, ou ontem se hoje ainda não foi registado
+  let daysAgo = logsByDate.has(getDateStringDaysAgo(0)) ? 0 : 1;
+  let streak = 0;
+
+  while (true) {
+    const log = logsByDate.get(getDateStringDaysAgo(daysAgo));
+
+    if (!log || log.stress < HIGH_STRESS_LEVEL) {
+      return streak;
+    }
+
+    streak++;
+    daysAgo++;
+  }
+}
