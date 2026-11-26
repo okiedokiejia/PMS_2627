@@ -12,13 +12,15 @@ import GoalCard from "../../components/goalCard";
 import InfoBanner from "../../components/infoBanner";
 import { getFormattedToday } from "../../lib/date";
 import { styles } from "../../styles/tabs/home.styles";
+import { getTodayLog } from "../../lib/dailyLogs";
+import { useTodayMood } from "../../context/todayMoodContext";
 
 export default function Home() {
   // Nome do utilizador
   const [name, setName] = useState("");
 
-  // Humor escolhido hoje (1 a 5)
-  const [mood, setMood] = useState<number | null>(null);
+  // Humor escolhido hoje (1 a 5) partilhado com o "Registar"
+  const { mood, setMood } = useTodayMood();
 
   // Busca o nome guardado no registo
   useEffect(() => {
@@ -31,6 +33,24 @@ export default function Home() {
     };
 
     void loadUser();
+  }, []);
+
+  // Mostrar o humor já registado hoje (se ainda não foi escolhido nenhum)
+  useEffect(() => {
+    const loadTodayMood = async () => {
+      try {
+        const log = await getTodayLog();
+
+        if (log) {
+          // Só usa o humor guardado se ainda não foi escolhido nenhum
+          setMood((current) => current ?? log.mood);
+        }
+      } catch {
+        // Sem ligação: a página inicial continua a funcionar sem o humor
+      }
+    };
+
+    void loadTodayMood();
   }, []);
 
   return (
@@ -82,4 +102,3 @@ export default function Home() {
     </ScrollView>
   );
 }
-

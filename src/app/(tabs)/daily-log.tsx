@@ -20,6 +20,7 @@ import LogSavedMessage from "../../components/logSavedMessage";
 import { getFormattedToday } from "../../lib/date";
 import { getTodayLog, saveTodayLog, type Answer } from "../../lib/dailyLogs";
 import { styles } from "../../styles/tabs/daily-log.styles";
+import { useTodayMood } from "../../context/todayMoodContext";
 
 const ANSWER_OPTIONS = [
   { value: "yes", label: "Sim" },
@@ -45,7 +46,7 @@ const NOTE_MAX_LENGTH = 300;
 
 export default function DailyLog() {
   // Estado dos campos do registo
-  const [mood, setMood] = useState<number | null>(null);
+  const { mood, setMood } = useTodayMood();
   const [stress, setStress] = useState<number | null>(null);
   const [sleptWell, setSleptWell] = useState<Answer | null>(null);
   const [feltTired, setFeltTired] = useState<Answer | null>(null);
@@ -88,7 +89,7 @@ export default function DailyLog() {
         const log = await getTodayLog();
 
         if (log) {
-          setMood(log.mood);
+          setMood((current) => current ?? log.mood);
           setStress(log.stress);
           setSleptWell(log.sleptWell);
           setFeltTired(log.feltTired);
@@ -290,4 +291,3 @@ export default function DailyLog() {
     </KeyboardAvoidingView>
   );
 }
-

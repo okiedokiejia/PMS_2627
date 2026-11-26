@@ -2,6 +2,7 @@ import type { ComponentProps } from "react";
 import { View, StyleSheet, type ColorValue } from "react-native";
 import { Tabs } from "expo-router/js-tabs";
 import { Ionicons } from "@react-native-vector-icons/ionicons";
+import { TodayMoodProvider } from "../../context/todayMoodContext";
 
 type TabIconProps = {
   name: ComponentProps<typeof Ionicons>["name"];
@@ -20,74 +21,76 @@ function TabIcon({ name, color, focused }: TabIconProps) {
 
 export default function TabsLayout() {
   return (
-    <Tabs
-      screenOptions={{
-        headerShown: false,
-        tabBarActiveTintColor: "#5886D2",
-        tabBarInactiveTintColor: "#333333",
-        tabBarStyle: styles.tabBar,
-        tabBarLabelStyle: styles.tabBarLabel,
-      }}
-    >
-      {/* INÍCIO */}
-      <Tabs.Screen
-        name="home"
-        options={{
-          title: "Início",
-          tabBarIcon: ({ color, focused }) => (
-            <TabIcon name="home-outline" color={color} focused={focused} />
-          ),
+    <TodayMoodProvider>
+      <Tabs
+        screenOptions={{
+          headerShown: false,
+          tabBarActiveTintColor: "#5886D2",
+          tabBarInactiveTintColor: "#333333",
+          tabBarStyle: styles.tabBar,
+          tabBarLabelStyle: styles.tabBarLabel,
         }}
-      />
+      >
+        {/* INÍCIO */}
+        <Tabs.Screen
+          name="home"
+          options={{
+            title: "Início",
+            tabBarIcon: ({ color, focused }) => (
+              <TabIcon name="home-outline" color={color} focused={focused} />
+            ),
+          }}
+        />
 
-      {/* CONVERSA */}
-      <Tabs.Screen
-        name="chat"
-        options={{
-          title: "Conversa",
-          tabBarIcon: ({ color, focused }) => (
-            <TabIcon
-              name="chatbubbles-outline"
-              color={color}
-              focused={focused}
-            />
-          ),
-        }}
-      />
+        {/* CONVERSA */}
+        <Tabs.Screen
+          name="chat"
+          options={{
+            title: "Conversa",
+            tabBarIcon: ({ color, focused }) => (
+              <TabIcon
+                name="chatbubbles-outline"
+                color={color}
+                focused={focused}
+              />
+            ),
+          }}
+        />
 
-      {/* REGISTAR */}
-      <Tabs.Screen
-        name="daily-log"
-        options={{
-          title: "Registar",
-          tabBarIcon: ({ color, focused }) => (
-            <TabIcon name="create-outline" color={color} focused={focused} />
-          ),
-        }}
-      />
+        {/* REGISTAR */}
+        <Tabs.Screen
+          name="daily-log"
+          options={{
+            title: "Registar",
+            tabBarIcon: ({ color, focused }) => (
+              <TabIcon name="create-outline" color={color} focused={focused} />
+            ),
+          }}
+        />
 
-      {/* EVOLUÇÃO */}
-      <Tabs.Screen
-        name="progress"
-        options={{
-          title: "Evolução",
-          tabBarIcon: ({ color, focused }) => (
-            <TabIcon name="trending-up" color={color} focused={focused} />
-          ),
-        }}
-      />
+        {/* EVOLUÇÃO */}
+        <Tabs.Screen
+          name="progress"
+          options={{
+            title: "Evolução",
+            tabBarIcon: ({ color, focused }) => (
+              <TabIcon name="trending-up" color={color} focused={focused} />
+            ),
+          }}
+        />
 
-      {/* RECURSOS */}
-      <Tabs.Screen
-        name="resources"
-        options={{
-          title: "Recursos",
-          tabBarIcon: ({ color, focused }) => (
-            <TabIcon name="book-outline" color={color} focused={focused} />
-          ),
-        }}
-      />
-    </Tabs>
+        {/* RECURSOS */}
+        <Tabs.Screen
+          name="resources"
+          options={{
+            title: "Recursos",
+            tabBarIcon: ({ color, focused }) => (
+              <TabIcon name="book-outline" color={color} focused={focused} />
+            ),
+          }}
+        />
+      </Tabs>
+    </TodayMoodProvider>
   );
 }
 
