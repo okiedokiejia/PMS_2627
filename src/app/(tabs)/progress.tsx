@@ -25,13 +25,10 @@ import {
 } from "../../lib/progressStats";
 import SectionCard from "../../components/sectionCard";
 import LineChart from "../../components/lineChart";
-<<<<<<< HEAD:src/app/(tabs)/progress.tsx
 import { styles } from "../../styles/tabs/progress.styles";
-=======
 import HabitBar from "../../components/habitBar";
 import InsightCard from "../../components/insightCard";
 import StressAlertCard from "../../components/stressAlertCard";
->>>>>>> a27cd8297d642bada6e1081489d691334ace07e2:app/(tabs)/progress.tsx
 
 const PERIOD_OPTIONS = [
   { value: "week", label: "Semana" },

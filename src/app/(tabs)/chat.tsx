@@ -59,20 +59,20 @@ const API_URL = "/api/chatbot"; // Adjust this path as needed for your project s
 
 const CAREGIVER_PROMPTS = [
   {
-    label: "Exhausted",
-    text: "I feel completely exhausted today and just need someone to listen.",
+    label: "Exaustão",
+    text: "Hoje sinto-me sem forças e só preciso que alguém me ouça.",
   },
   {
-    label: "Feeling guilty",
-    text: "I feel guilty for wanting time for myself. How do I cope with this?",
+    label: "Sentir culpa",
+    text: "Sinto culpa por querer algum tempo para mim. Como posso lidar com isso?",
   },
   {
-    label: "Overwhelmed",
-    text: "Everything feels too heavy right now. Help me take a moment to breathe.",
+    label: "Sobrecarga",
+    text: "Sinto que tudo é demasiado. Ajuda-me a parar um momento e respirar.",
   },
   {
-    label: "Small win",
-    text: "I want to share a small good moment from today.",
+    label: "Pequena conquista",
+    text: "Quero partilhar uma coisa boa que aconteceu hoje, mesmo que pequena.",
   },
 ];
 
@@ -131,12 +131,12 @@ export default function CaregiverChatScreen() {
       const data = await response.json();
       if (!response.ok) {
         throw new Error(
-          data.error || "Could not reach your support companion right now."
+          data.error || "Não foi possível contactar o teu assistente de apoio neste momento."
         );
       }
 
       const replyText =
-        data.reply || data.text || data.message || "I'm here with you.";
+        data.reply || data.text || data.message || "Estou aqui contigo.";
 
       const modelMsg: ChatMessage = {
         id: createId(),
@@ -149,7 +149,7 @@ export default function CaregiverChatScreen() {
     } catch (err) {
       setError(
         (err as Error).message ||
-          "Something went wrong. Take a breath and try again."
+          "Algo correu mal. Respira fundo e tenta novamente."
       );
     } finally {
       setIsLoading(false);
@@ -205,16 +205,17 @@ export default function CaregiverChatScreen() {
       keyboardShouldPersistTaps="handled"
     >
       <View style={styles.welcomeIconCircle}>
-        <ChatIcon name="heart-outline" size={30} color="#4A6B5B" />
+        <ChatIcon name="heart-outline" size={30} color="#5886D2" />
       </View>
 
-      <Text style={styles.welcomeTitle}>You don’t have to carry it all alone</Text>
+      <Text style={styles.welcomeTitle}>Não tens de enfrentar tudo sozinho/a</Text>
       <Text style={styles.welcomeSubtitle}>
-        This is a quiet, judgment-free space for you. Share how your day is
-        going, vent when things are hard, or just take a breather.
+        Este é um espaço tranquilo e sem julgamentos. Partilha como está a correr
+        o teu dia, desabafa quando as coisas forem difíceis ou simplesmente faz
+        uma pausa.
       </Text>
 
-      <Text style={styles.promptsLabel}>Not sure where to start?</Text>
+      <Text style={styles.promptsLabel}>Não sabes por onde começar?</Text>
 
       <View style={styles.promptsGrid}>
         {CAREGIVER_PROMPTS.map((item) => (
@@ -245,7 +246,7 @@ export default function CaregiverChatScreen() {
           <View>
             <Text style={styles.headerTitle}>CareSpace</Text>
             <Text style={styles.headerSubtitle}>
-              Your emotional support companion
+              O teu espaço de apoio emocional
             </Text>
           </View>
         </View>
@@ -256,8 +257,8 @@ export default function CaregiverChatScreen() {
             style={styles.resetButton}
             activeOpacity={0.7}
           >
-            <ChatIcon name="refresh-outline" size={16} color="#4A6B5B" />
-            <Text style={styles.resetText}>Fresh start</Text>
+            <ChatIcon name="refresh-outline" size={16} color="#5886D2" />
+            <Text style={styles.resetText}>Recomeçar</Text>
           </TouchableOpacity>
         )}
       </View>
@@ -285,12 +286,12 @@ export default function CaregiverChatScreen() {
               isLoading ? (
                 <View style={styles.loadingRow}>
                   <View style={styles.avatarBadge}>
-                    <ChatIcon name="leaf-outline" size={16} color="#4A6B5B" />
+                    <ChatIcon name="leaf-outline" size={16} color="#5886D2" />
                   </View>
                   <View style={styles.loadingBubble}>
-                    <ActivityIndicator size="small" color="#5C7C6B" />
+                    <ActivityIndicator size="small" color="#5886D2" />
                     <Text style={styles.loadingText}>
-                      Listening with care...
+                      Estou aqui para te ouvir...
                     </Text>
                   </View>
                 </View>
@@ -314,7 +315,7 @@ export default function CaregiverChatScreen() {
               style={styles.input}
               value={input}
               onChangeText={setInput}
-              placeholder="Share whatever is on your mind..."
+              placeholder="Partilha o que te vai na cabeça..."
               placeholderTextColor="#8F9692"
               multiline
               maxLength={1500}
@@ -333,8 +334,8 @@ export default function CaregiverChatScreen() {
           </View>
 
           <Text style={styles.disclaimer}>
-            Supportive companion only — not a substitute for medical or crisis
-            care.
+            Apoio emocional — não substitui cuidados médicos nem apoio em
+            situações de crise.
           </Text>
         </View>
       </KeyboardAvoidingView>

@@ -27,7 +27,7 @@ export const styles = StyleSheet.create({
     width: 10,
     height: 10,
     borderRadius: 5,
-    backgroundColor: "#5C7C6B",
+    backgroundColor: "#5886D2",
   },
   headerTitle: {
     fontSize: 17,
@@ -52,7 +52,7 @@ export const styles = StyleSheet.create({
   resetText: {
     fontSize: 12,
     fontWeight: "500",
-    color: "#4A6B5B",
+    color: "#5886D2",
   },
 
   /* Welcome / Empty State */
@@ -75,13 +75,13 @@ export const styles = StyleSheet.create({
   welcomeTitle: {
     fontSize: 22,
     fontWeight: "600",
-    color: "#2B332F",
+    color: "#5886D2",
     textAlign: "center",
     lineHeight: 29,
   },
   welcomeSubtitle: {
     fontSize: 14,
-    color: "#66706B",
+    color: "#5886D2",
     textAlign: "center",
     lineHeight: 21,
     marginTop: 8,
@@ -110,12 +110,12 @@ export const styles = StyleSheet.create({
   promptCardTitle: {
     fontSize: 13,
     fontWeight: "600",
-    color: "#4A6B5B",
+    color: "#5886D2",
     marginBottom: 3,
   },
   promptCardText: {
     fontSize: 13,
-    color: "#525B56",
+    color: "#5886D2",
     lineHeight: 18,
   },
 
@@ -153,7 +153,7 @@ export const styles = StyleSheet.create({
     paddingVertical: 11,
   },
   userBubble: {
-    backgroundColor: "#5C7C6B",
+    backgroundColor: "#5886D2",
     borderBottomRightRadius: 6,
   },
   modelBubble: {
@@ -231,8 +231,8 @@ export const styles = StyleSheet.create({
   /* Composer */
   composerWrapper: {
     paddingHorizontal: 14,
-    paddingTop: 8,
-    paddingBottom: 10,
+    paddingTop: 10,
+    paddingBottom: 1,
     backgroundColor: "#FAF8F5",
     borderTopWidth: 1,
     borderTopColor: "#ECE6DD",
@@ -261,7 +261,7 @@ export const styles = StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 18,
-    backgroundColor: "#5C7C6B",
+    backgroundColor: "#5886D2",
     alignItems: "center",
     justifyContent: "center",
   },

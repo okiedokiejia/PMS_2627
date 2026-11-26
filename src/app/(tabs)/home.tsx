@@ -1,11 +1,7 @@
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
-<<<<<<< HEAD:src/app/(tabs)/home.tsx
 import { Text, View, ScrollView } from "react-native";
-=======
-import { StyleSheet, Text, View, ScrollView } from "react-native";
 import { router } from "expo-router";
->>>>>>> a27cd8297d642bada6e1081489d691334ace07e2:app/(tabs)/home.tsx
 import { useEffect, useState } from "react";
 import { supabase } from "../../lib/supabase";
 import HeaderActions from "../../components/headerActions";
