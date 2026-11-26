@@ -4,10 +4,15 @@ import {
   DancingScript_700Bold,
 } from "@expo-google-fonts/dancing-script";
 import { View, Text, Image, TouchableOpacity, StyleSheet } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { router } from "expo-router";
 import { Ionicons } from "@react-native-vector-icons/ionicons";
 
+// Cor principal da aplicação
+const BLUE = "#5886D2";
+
 export default function Index() {
+  const insets = useSafeAreaInsets();
   const [privacyAccepted, setPrivacyAccepted] = useState(false);
 
   const [fontsLoaded] = useFonts({
@@ -19,31 +24,37 @@ export default function Index() {
   }
 
   return (
-    <View style={styles.container}>
-      {/* LOGO */}
-      <Image
-        source={require("../../../assets/Images/Logo.png")}
-        style={styles.logo}
-        resizeMode="contain"
-      />
+    <View
+      style={[
+        styles.screen,
+        { paddingTop: insets.top + 20, paddingBottom: insets.bottom + 25 },
+      ]}
+    >
+      {/* LOGO, NOME E SUBTÍTULO */}
+      <View style={styles.hero}>
+        <Image
+          source={require("../../../assets/Images/Logo.png")}
+          style={styles.logo}
+          resizeMode="contain"
+        />
 
-      {/* NOME DA APLICAÇÃO */}
-      <Text style={styles.title}>Cuidar de quem cuida!</Text>
+        <Text style={styles.title}>{"Cuidar de\nquem cuida!"}</Text>
 
-      <Text style={styles.subtitle}>
-        Um espaço para ti, quem cuidas de quem precisa.
-      </Text>
+        <Text style={styles.subtitle}>
+          Um espaço para ti, que cuidas de quem precisa.
+        </Text>
 
-      {/* CONTEXTO */}
-      <View style={styles.content}>
-        <View style={styles.descriptionContainer}>
-          <Ionicons
-            name="information-circle-outline"
-            size={22}
-            color="#5886D2"
-          />
+        {/* AVISO */}
+        <View style={styles.infoCard}>
+          <View style={styles.iconBox}>
+            <Ionicons
+              name="information-circle-outline"
+              size={22}
+              color={BLUE}
+            />
+          </View>
 
-          <Text style={styles.description}>
+          <Text style={styles.infoText}>
             Esta aplicação é um apoio complementar e não substitui o
             acompanhamento profissional.
           </Text>
@@ -55,11 +66,15 @@ export default function Index() {
         style={styles.privacyContainer}
         onPress={() => setPrivacyAccepted(!privacyAccepted)}
         activeOpacity={0.7}
+        accessibilityRole="checkbox"
+        accessibilityState={{ checked: privacyAccepted }}
       >
         <View
           style={[styles.checkbox, privacyAccepted && styles.checkboxSelected]}
         >
-          {privacyAccepted && <Text style={styles.checkmark}>✓</Text>}
+          {privacyAccepted && (
+            <Ionicons name="checkmark" size={18} color="#FFFFFF" />
+          )}
         </View>
 
         <Text style={styles.privacyText}>
@@ -68,46 +83,57 @@ export default function Index() {
         </Text>
       </TouchableOpacity>
 
-      {/* BOTÃO CRIAR CONTA */}
-      <TouchableOpacity
-        style={[styles.button, !privacyAccepted && styles.buttonDisabled]}
-        disabled={!privacyAccepted}
-        onPress={() => router.push("/register")}
-      >
-        <Text style={styles.buttonText}>Criar conta</Text>
-      </TouchableOpacity>
+      {/* BOTÕES */}
+      <View style={styles.buttons}>
+        <TouchableOpacity
+          style={[styles.button, !privacyAccepted && styles.buttonDisabled]}
+          disabled={!privacyAccepted}
+          onPress={() => router.push("/register")}
+          activeOpacity={0.8}
+        >
+          <Text style={styles.buttonText}>Criar conta</Text>
+        </TouchableOpacity>
 
-      {/* BOTÃO LOGIN */}
-      <TouchableOpacity
-        style={styles.loginButton}
-        onPress={() => router.push("/login")}
-      >
-        <Text style={styles.loginButtonText}>Já tenho conta</Text>
-      </TouchableOpacity>
+        <TouchableOpacity
+          style={styles.loginButton}
+          onPress={() => router.push("/login")}
+          activeOpacity={0.8}
+        >
+          <Text style={styles.loginButtonText}>Já tenho conta</Text>
+        </TouchableOpacity>
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  screen: {
     flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
     paddingHorizontal: 25,
     backgroundColor: "#FFFFFF",
   },
 
+  hero: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    paddingVertical: 16,
+  },
+
   logo: {
-    width: 160,
-    height: 160,
+    width: 140,
+    height: 140,
     marginBottom: 10,
   },
 
   title: {
     fontFamily: "DancingScript_700Bold",
     fontSize: 42,
-    color: "#5886D2",
+    color: BLUE,
     textAlign: "center",
+    // Evitar que a letra fique cortada
+    alignSelf: "stretch",
+    paddingHorizontal: 6,
     marginBottom: 8,
   },
 
@@ -115,52 +141,52 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: "#777777",
     textAlign: "center",
-    marginBottom: 35,
+    lineHeight: 23,
+    maxWidth: 260,
   },
 
-  content: {
-    width: "100%",
-  },
-
-  descriptionContainer: {
+  infoCard: {
+    alignSelf: "stretch",
     flexDirection: "row",
     alignItems: "flex-start",
-    gap: 8,
-    marginBottom: 35,
+    gap: 12,
+    backgroundColor: "#F7F8FA",
+    borderRadius: 16,
+    padding: 16,
+    marginTop: 28,
   },
 
-  description: {
+  iconBox: {
+    width: 24,
+    alignItems: "center",
+  },
+
+  infoText: {
     flex: 1,
     fontSize: 14,
-    color: "#666666",
+    color: "#555555",
     lineHeight: 21,
   },
 
   privacyContainer: {
     flexDirection: "row",
     alignItems: "center",
-    marginBottom: 25,
     gap: 12,
+    marginBottom: 18,
   },
 
   checkbox: {
-    width: 23,
-    height: 23,
-    borderWidth: 1.5,
-    borderColor: "#5886D2",
-    borderRadius: 5,
+    width: 24,
+    height: 24,
+    borderWidth: 2,
+    borderColor: BLUE,
+    borderRadius: 6,
     alignItems: "center",
     justifyContent: "center",
   },
 
   checkboxSelected: {
-    backgroundColor: "#5886D2",
-  },
-
-  checkmark: {
-    color: "#FFFFFF",
-    fontSize: 17,
-    fontWeight: "bold",
+    backgroundColor: BLUE,
   },
 
   privacyText: {
@@ -168,15 +194,18 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: "#666666",
     lineHeight: 20,
+    textAlign: "justify",
+  },
+
+  buttons: {
+    gap: 12,
   },
 
   button: {
-    width: "100%",
-    backgroundColor: "#5886D2",
-    padding: 17,
-    borderRadius: 10,
+    backgroundColor: BLUE,
+    paddingVertical: 16,
+    borderRadius: 30,
     alignItems: "center",
-    marginBottom: 15,
   },
 
   buttonDisabled: {
@@ -185,23 +214,22 @@ const styles = StyleSheet.create({
 
   buttonText: {
     color: "#FFFFFF",
-    fontSize: 17,
+    fontSize: 16,
     fontWeight: "bold",
   },
 
   loginButton: {
-    width: "100%",
     backgroundColor: "#FFFFFF",
     borderWidth: 1.5,
-    borderColor: "#5886D2",
-    padding: 17,
-    borderRadius: 10,
+    borderColor: BLUE,
+    paddingVertical: 16,
+    borderRadius: 30,
     alignItems: "center",
   },
 
   loginButtonText: {
-    color: "#5886D2",
-    fontSize: 17,
+    color: BLUE,
+    fontSize: 16,
     fontWeight: "bold",
   },
 });

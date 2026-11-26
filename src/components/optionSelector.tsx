@@ -28,7 +28,12 @@ export default function OptionSelector<T extends string>({
             onPress={() => onSelect(option.value)}
             activeOpacity={0.7}
           >
-            <Text style={[styles.label, isSelected && styles.labelSelected]}>
+            <Text
+              style={[styles.label, isSelected && styles.labelSelected]}
+              numberOfLines={1}
+              adjustsFontSizeToFit
+              minimumFontScale={0.85}
+            >
               {option.label}
             </Text>
           </TouchableOpacity>
@@ -39,18 +44,20 @@ export default function OptionSelector<T extends string>({
 }
 
 const styles = StyleSheet.create({
+  // Opções na mesma linha
   container: {
     flexDirection: "row",
-    flexWrap: "wrap",
-    gap: 10,
+    gap: 8,
   },
 
   option: {
+    flexGrow: 1,
+    alignItems: "center",
     borderWidth: 1.5,
     borderColor: "#5886D2",
     borderRadius: 20,
     paddingVertical: 8,
-    paddingHorizontal: 18,
+    paddingHorizontal: 12,
     backgroundColor: "#FFFFFF",
   },
 

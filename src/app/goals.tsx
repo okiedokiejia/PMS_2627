@@ -10,16 +10,15 @@ import {
 import { router, useFocusEffect } from "expo-router";
 import { Ionicons } from "@react-native-vector-icons/ionicons";
 import { supabase } from "../lib/supabase";
+import HelpButton from "../components/helpButton";
 import ProfileAvatar from "../components/profileAvatar";
-import CustomAlert from "../components/customAlert";
+import { showToast } from "../lib/toast";
 import { styles } from "../styles/tabs/goals.styles";
 
 type Goal = {
   id: string;
   title: string;
 };
-
-type AlertType = "success" | "error" | "info";
 
 const GOALS: Goal[] = [
   {
@@ -64,31 +63,6 @@ export default function Goals() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState(false);
-
-  const [alertData, setAlertData] = useState<{
-    visible: boolean;
-    title: string;
-    message: string;
-    type: AlertType;
-  }>({
-    visible: false,
-    title: "",
-    message: "",
-    type: "info",
-  });
-
-  const showAlert = (
-    title: string,
-    message: string,
-    type: AlertType,
-  ) => {
-    setAlertData({
-      visible: true,
-      title,
-      message,
-      type,
-    });
-  };
 
   // Carregar as metas guardadas para a semana atual.
   const loadGoals = useCallback(async () => {
@@ -138,9 +112,9 @@ export default function Goals() {
     }
 
     if (selectedGoals.length >= 3) {
-      showAlert(
-        "Limite de metas",
-        "Só podes selecionar até 3 metas por semana.",
+      showToast(
+        "Limite de 3 metas",
+        "Desmarca uma meta para escolheres outra.",
         "info",
       );
       return;
@@ -178,17 +152,13 @@ export default function Goals() {
 
       if (saveError) throw saveError;
 
-      showAlert(
-        "Metas guardadas!",
-        "As tuas metas para esta semana foram guardadas com sucesso.",
-        "success",
-      );
+      showToast("Metas guardadas");
     } catch (error) {
       console.error("Erro ao guardar metas:", error);
 
-      showAlert(
-        "Erro ao guardar",
-        "Não foi possível guardar as tuas metas. Verifica a ligação e tenta novamente.",
+      showToast(
+        "Não foi possível guardar as metas",
+        "Verifica a ligação à internet e tenta novamente.",
         "error",
       );
     } finally {
@@ -213,13 +183,7 @@ export default function Goals() {
 
         <Text style={styles.headerTitle}>Metas</Text>
 
-        <TouchableOpacity
-          style={styles.helpButton}
-          onPress={() => router.push("/ajuda")}
-          activeOpacity={0.75}
-        >
-          <Text style={styles.helpButtonText}>Ajuda</Text>
-        </TouchableOpacity>
+        <HelpButton style={styles.helpButton} />
 
         <TouchableOpacity
           style={styles.profileButton}
@@ -337,20 +301,6 @@ export default function Goals() {
           </TouchableOpacity>
         </View>
       )}
-
-      {/* CONFIRMAÇÕES PERSONALIZADAS */}
-      <CustomAlert
-        visible={alertData.visible}
-        title={alertData.title}
-        message={alertData.message}
-        type={alertData.type}
-        onClose={() =>
-          setAlertData((current) => ({
-            ...current,
-            visible: false,
-          }))
-        }
-      />
     </View>
   );
 }

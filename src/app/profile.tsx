@@ -1,5 +1,5 @@
 
-import { useCallback, useRef, useState, type ComponentProps } from "react";
+import { useCallback, useState, type ComponentProps } from "react";
 import {
   View,
   Text,
@@ -9,7 +9,11 @@ import {
 } from "react-native";
 import { Ionicons } from "@react-native-vector-icons/ionicons";
 import { router, useFocusEffect } from "expo-router";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { supabase } from "../lib/supabase";
+import HelpButton from "../components/helpButton";
+import { deleteOwnAccount } from "../lib/account";
+import { showToast } from "../lib/toast";
 import CustomAlert from "../components/customAlert";
 import { styles } from "../styles/tabs/profile.styles";
 
@@ -59,8 +63,10 @@ type AlertState = {
   visible: boolean;
   title: string;
   message: string;
-  type: "success" | "error" | "info";
+  type: "success" | "error" | "info" | "warning";
   confirmText?: string;
+  cancelText?: string;
+  buttonText?: string;
   onConfirm?: () => void;
 };
 
@@ -76,11 +82,12 @@ function getInitials(name: string) {
 }
 
 export default function Profile() {
+  const insets = useSafeAreaInsets();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
 
-  const accountDeleted = useRef(false);
+  const [deleting, setDeleting] = useState(false);
 
   const [alertData, setAlertData] = useState<AlertState>({
     visible: false,
@@ -91,10 +98,6 @@ export default function Profile() {
 
   const closeAlert = () => {
     setAlertData((current) => ({ ...current, visible: false }));
-
-    if (accountDeleted.current) {
-      router.replace("/");
-    }
   };
 
   useFocusEffect(
@@ -157,7 +160,7 @@ export default function Profile() {
     setAlertData({
       visible: true,
       title: "Terminar sessão?",
-      message: "Terá de iniciar sessão novamente para usar a aplicação.",
+      message: "Vais ter de iniciar sessão novamente para usar a aplicação.",
       type: "info",
       confirmText: "Terminar sessão",
       onConfirm: async () => {
@@ -168,16 +171,16 @@ export default function Profile() {
         if (error) {
           console.error("Erro ao terminar sessão:", error.message);
 
-          setAlertData({
-            visible: true,
-            title: "Erro",
-            message: "Não foi possível terminar a sessão. Tente novamente.",
-            type: "error",
-          });
+          showToast(
+            "Não foi possível terminar a sessão",
+            "Verifica a ligação à internet e tenta novamente.",
+            "error",
+          );
 
           return;
         }
 
+        showToast("Sessão terminada", "Até breve!", "success");
         router.replace("/");
       },
     });
@@ -187,42 +190,42 @@ export default function Profile() {
     setAlertData({
       visible: true,
       title: "Apagar conta?",
-      message:
-        "Esta ação é permanente. A sua conta e todos os seus registos serão eliminados.",
-      type: "error",
+      message: "Todos os teus dados serão eliminados. Esta ação não pode ser desfeita.",
+      type: "warning",
       confirmText: "Apagar conta",
       onConfirm: () => void deleteAccount(),
     });
   };
 
+  // Apagar a conta
   const deleteAccount = async () => {
     closeAlert();
+    setDeleting(true);
 
-    const { error } = await supabase.rpc("delete_own_account");
+    try {
+      await deleteOwnAccount();
+    } catch (error) {
+      console.error("Erro ao apagar conta:", error);
+      setDeleting(false);
 
-    if (error) {
-      console.error("Erro ao apagar conta:", error.code, error.message);
-
-      setAlertData({
-        visible: true,
-        title: "Erro ao apagar conta",
-        message:
-          "Não foi possível apagar a conta. Verifique a ligação e tente novamente.",
-        type: "error",
-      });
+      showToast(
+        "Não foi possível apagar a conta",
+        "Verifica a ligação à internet e tenta novamente.",
+        "error",
+      );
 
       return;
     }
 
-    await supabase.auth.signOut({ scope: "local" });
-    accountDeleted.current = true;
+    showToast(
+      "Conta apagada",
+      "A tua conta e todos os teus dados foram eliminados. Obrigado por teres feito parte do Cuidar de Quem Cuida. Cuida de ti.",
+      "success",
+      6000,
+    );
 
-    setAlertData({
-      visible: true,
-      title: "Conta apagada",
-      message: "A sua conta e os seus dados foram eliminados.",
-      type: "success",
-    });
+    await supabase.auth.signOut({ scope: "local" });
+    router.replace("/");
   };
 
   return (
@@ -240,17 +243,14 @@ export default function Profile() {
 
         <Text style={styles.backTitle}>Perfil</Text>
 
-        <TouchableOpacity
-          style={styles.helpButton}
-          onPress={() => router.push("/ajuda")}
-          activeOpacity={0.75}
-        >
-          <Text style={styles.helpButtonText}>Ajuda</Text>
-        </TouchableOpacity>
+        <HelpButton style={styles.helpButton} />
       </View>
 
       <ScrollView
-        contentContainerStyle={styles.container}
+        contentContainerStyle={[
+          styles.container,
+          { paddingBottom: insets.bottom + 30 },
+        ]}
         showsVerticalScrollIndicator={false}
       >
         {/* AVATAR, NOME E EMAIL */}
@@ -298,11 +298,14 @@ export default function Profile() {
 
         {/* APAGAR CONTA */}
         <TouchableOpacity
-          style={styles.deleteButton}
+          style={[styles.deleteButton, deleting && { opacity: 0.6 }]}
           onPress={handleDeleteAccount}
+          disabled={deleting}
           activeOpacity={0.8}
         >
-          <Text style={styles.buttonText}>Apagar conta</Text>
+          <Text style={styles.buttonText}>
+            {deleting ? "A apagar conta..." : "Apagar conta"}
+          </Text>
         </TouchableOpacity>
       </ScrollView>
 
@@ -312,6 +315,8 @@ export default function Profile() {
         message={alertData.message}
         type={alertData.type}
         confirmText={alertData.confirmText}
+        cancelText={alertData.cancelText}
+        buttonText={alertData.buttonText}
         onConfirm={alertData.onConfirm}
         onClose={closeAlert}
       />

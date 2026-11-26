@@ -15,7 +15,7 @@ import SectionCard from "../../components/sectionCard";
 import MoodSelector from "../../components/moodSelector";
 import LevelSelector from "../../components/levelSelector";
 import OptionSelector from "../../components/optionSelector";
-import CustomAlert from "../../components/customAlert";
+import { showToast } from "../../lib/toast";
 import LogSavedMessage from "../../components/logSavedMessage";
 import { getFormattedToday } from "../../lib/date";
 import { getTodayLog, saveTodayLog, type Answer } from "../../lib/dailyLogs";
@@ -64,17 +64,6 @@ export default function DailyLog() {
     }, []),
   );
 
-  // Estado do CustomAlert
-  const [alertData, setAlertData] = useState({
-    visible: false,
-    title: "",
-    message: "",
-  });
-
-  const showError = (title: string, message: string) => {
-    setAlertData({ visible: true, title, message });
-  };
-
   // Carregar o registo de hoje, se já existir
   useEffect(() => {
     const loadTodayLog = async () => {
@@ -92,9 +81,10 @@ export default function DailyLog() {
           setAlreadyLogged(true);
         }
       } catch (error) {
-        showError(
-          "Erro ao carregar",
-          "Não foi possível carregar o registo de hoje.",
+        showToast(
+          "Não foi possível carregar o registo de hoje",
+          "Verifica a ligação à internet e tenta novamente.",
+          "error",
         );
       } finally {
         setLoadingLog(false);
@@ -128,9 +118,10 @@ export default function DailyLog() {
       setAlreadyLogged(true);
       setShowSaved(true);
     } catch (error) {
-      showError(
-        "Erro ao guardar",
-        "Não foi possível guardar o registo. Verifique a ligação e tente novamente.",
+      showToast(
+        "Não foi possível guardar o registo",
+        "Verifica a ligação à internet e tenta novamente.",
+        "error",
       );
     } finally {
       setSaving(false);
@@ -272,15 +263,6 @@ export default function DailyLog() {
           </Text>
         )}
       </ScrollView>
-
-      {/* CUSTOM ALERT */}
-      <CustomAlert
-        visible={alertData.visible}
-        title={alertData.title}
-        message={alertData.message}
-        type="error"
-        onClose={() => setAlertData({ ...alertData, visible: false })}
-      />
     </KeyboardAvoidingView>
   );
 }

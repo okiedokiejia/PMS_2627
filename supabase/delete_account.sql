@@ -1,19 +1,26 @@
--- Apagar a própria conta (os registos em daily_logs são apagados em cascata)
+-- Apagar a conta do utilizador e todos os seus dados
 create or replace function public.delete_own_account()
 returns void
 language plpgsql
 security definer
 set search_path = ''
 as $$
+declare
+  current_user_id uuid := auth.uid();
 begin
-  if auth.uid() is null then
+  if current_user_id is null then
     raise exception 'Utilizador não autenticado';
   end if;
 
-  delete from auth.users where id = auth.uid();
+  -- Apagar as metas e os registos diários
+  delete from public.weekly_goals where user_id = current_user_id;
+  delete from public.daily_logs where user_id = current_user_id;
+
+  -- Apagar a conta
+  delete from auth.users where id = current_user_id;
 end;
 $$;
 
--- Só utilizadores com sessão iniciada podem chamar a função
+-- Segurança: só quem tem sessão iniciada pode apagar a própria conta
 revoke execute on function public.delete_own_account() from public, anon;
 grant execute on function public.delete_own_account() to authenticated;

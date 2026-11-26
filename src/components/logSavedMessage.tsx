@@ -90,7 +90,7 @@ const styles = StyleSheet.create({
   button: {
     width: "100%",
     backgroundColor: "#5886D2",
-    padding: 17,
+    paddingVertical: 16,
     borderRadius: 30,
     alignItems: "center",
     marginBottom: 15,
@@ -98,7 +98,7 @@ const styles = StyleSheet.create({
 
   buttonText: {
     color: "#FFFFFF",
-    fontSize: 17,
+    fontSize: 16,
     fontWeight: "bold",
   },
 
@@ -107,14 +107,14 @@ const styles = StyleSheet.create({
     backgroundColor: "#FFFFFF",
     borderWidth: 1.5,
     borderColor: "#5886D2",
-    padding: 17,
+    paddingVertical: 16,
     borderRadius: 30,
     alignItems: "center",
   },
 
   secondaryButtonText: {
     color: "#5886D2",
-    fontSize: 17,
+    fontSize: 16,
     fontWeight: "bold",
   },
 });

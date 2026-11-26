@@ -39,7 +39,7 @@ export default function HistoryItem({ log, onEdit }: HistoryItemProps) {
     },
     { label: "Sono", value: sleepLabel },
     { label: "Cansaço", value: getTiredLabel(log.feltTired) },
-    { label: "Tempo para si", value: getSelfTimeLabel(log.selfTime) },
+    { label: "Tempo para ti", value: getSelfTimeLabel(log.selfTime) },
     { label: "Ajuda", value: getHelpLabel(log.hadHelp) },
   ].filter((detail) => detail.value !== null);
 
@@ -150,7 +150,7 @@ const styles = StyleSheet.create({
   viewButton: {
     borderWidth: 1.5,
     borderColor: "#5886D2",
-    borderRadius: 10,
+    borderRadius: 20,
     paddingVertical: 5,
     paddingHorizontal: 14,
   },

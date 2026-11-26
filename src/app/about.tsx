@@ -1,11 +1,24 @@
 
-import { View, Text, ScrollView, TouchableOpacity } from "react-native";
+import { View, Text, ScrollView, TouchableOpacity, Image } from "react-native";
+import {
+  useFonts,
+  DancingScript_700Bold,
+} from "@expo-google-fonts/dancing-script";
 import { router } from "expo-router";
 import { Ionicons } from "@react-native-vector-icons/ionicons";
 import ProfileAvatar from "../components/profileAvatar";
+import HelpButton from "../components/helpButton";
 import { styles } from "../styles/tabs/about.styles";
 
 export default function About() {
+  const [fontsLoaded] = useFonts({
+    DancingScript_700Bold,
+  });
+
+  if (!fontsLoaded) {
+    return null;
+  }
+
   return (
     <View style={styles.screen}>
       {/* CABEÇALHO FIXO */}
@@ -21,13 +34,7 @@ export default function About() {
 
         <Text style={styles.backTitle}>Sobre a aplicação</Text>
 
-        <TouchableOpacity
-          style={styles.helpButton}
-          onPress={() => router.push("/ajuda")}
-          activeOpacity={0.75}
-        >
-          <Text style={styles.helpButtonText}>Ajuda</Text>
-        </TouchableOpacity>
+        <HelpButton style={styles.helpButton} />
 
         <TouchableOpacity
           style={styles.profileButton}
@@ -46,9 +53,11 @@ export default function About() {
       >
         {/* IDENTIDADE DA APLICAÇÃO */}
         <View style={styles.appHeader}>
-          <View style={styles.appIcon}>
-            <Ionicons name="heart-outline" size={42} color="#5886D2" />
-          </View>
+          <Image
+            source={require("../../assets/Images/Logo.png")}
+            style={styles.appLogo}
+            resizeMode="contain"
+          />
 
           <Text style={styles.appName}>Cuidar de quem cuida!</Text>
           <Text style={styles.appSubtitle}>
@@ -59,7 +68,9 @@ export default function About() {
         {/* MISSÃO */}
         <View style={styles.card}>
           <View style={styles.sectionHeader}>
-            <Ionicons name="heart-outline" size={23} color="#5886D2" />
+            <View style={styles.iconBox}>
+              <Ionicons name="heart-outline" size={22} color="#5886D2" />
+            </View>
             <Text style={styles.sectionTitle}>A nossa missão</Text>
           </View>
 
@@ -78,12 +89,16 @@ export default function About() {
         {/* FUNCIONALIDADES */}
         <View style={styles.card}>
           <View style={styles.sectionHeader}>
-            <Ionicons name="apps-outline" size={23} color="#5886D2" />
+            <View style={styles.iconBox}>
+              <Ionicons name="apps-outline" size={22} color="#5886D2" />
+            </View>
             <Text style={styles.sectionTitle}>O que podes encontrar?</Text>
           </View>
 
           <View style={styles.feature}>
-            <Ionicons name="clipboard-outline" size={22} color="#5886D2" />
+            <View style={styles.iconBox}>
+              <Ionicons name="create-outline" size={22} color="#5886D2" />
+            </View>
             <View style={styles.featureInfo}>
               <Text style={styles.featureTitle}>Registo diário</Text>
               <Text style={styles.featureDescription}>
@@ -94,7 +109,9 @@ export default function About() {
           </View>
 
           <View style={styles.feature}>
-            <Ionicons name="stats-chart-outline" size={22} color="#5886D2" />
+            <View style={styles.iconBox}>
+              <Ionicons name="trending-up" size={22} color="#5886D2" />
+            </View>
             <View style={styles.featureInfo}>
               <Text style={styles.featureTitle}>
                 Acompanhamento da evolução
@@ -107,11 +124,13 @@ export default function About() {
           </View>
 
           <View style={styles.feature}>
-            <Ionicons
-              name="chatbubble-ellipses-outline"
-              size={22}
-              color="#5886D2"
-            />
+            <View style={styles.iconBox}>
+              <Ionicons
+                name="chatbubbles-outline"
+                size={22}
+                color="#5886D2"
+              />
+            </View>
             <View style={styles.featureInfo}>
               <Text style={styles.featureTitle}>Espaço para desabafar</Text>
               <Text style={styles.featureDescription}>
@@ -122,7 +141,9 @@ export default function About() {
           </View>
 
           <View style={styles.feature}>
-            <Ionicons name="book-outline" size={22} color="#5886D2" />
+            <View style={styles.iconBox}>
+              <Ionicons name="book-outline" size={22} color="#5886D2" />
+            </View>
             <View style={styles.featureInfo}>
               <Text style={styles.featureTitle}>Recursos e informação</Text>
               <Text style={styles.featureDescription}>
@@ -133,7 +154,9 @@ export default function About() {
           </View>
 
           <View style={styles.feature}>
-            <Ionicons name="flag-outline" size={22} color="#5886D2" />
+            <View style={styles.iconBox}>
+              <Ionicons name="flag-outline" size={22} color="#5886D2" />
+            </View>
             <View style={styles.featureInfo}>
               <Text style={styles.featureTitle}>Metas pessoais</Text>
               <Text style={styles.featureDescription}>
@@ -145,11 +168,13 @@ export default function About() {
 
         {/* NOTA FINAL */}
         <View style={styles.notice}>
-          <Ionicons
-            name="information-circle-outline"
-            size={21}
-            color="#5886D2"
-          />
+          <View style={styles.noticeIcon}>
+            <Ionicons
+              name="information-circle-outline"
+              size={22}
+              color="#5886D2"
+            />
+          </View>
 
           <Text style={styles.noticeText}>
             Esta aplicação é uma ferramenta de apoio ao bem-estar dos cuidadores

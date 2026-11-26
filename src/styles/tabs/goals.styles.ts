@@ -32,19 +32,7 @@ export const styles = StyleSheet.create({
   },
 
   helpButton: {
-    backgroundColor: "#FCE9E7",
-    borderWidth: 1,
-    borderColor: "#E8A49D",
-    borderRadius: 20,
-    paddingVertical: 7,
-    paddingHorizontal: 15,
     marginRight: 10,
-  },
-
-  helpButtonText: {
-    fontSize: 13,
-    fontWeight: "600",
-    color: "#C66F68",
   },
 
   profileButton: {
@@ -142,15 +130,15 @@ export const styles = StyleSheet.create({
 
   retryButton: {
     backgroundColor: "#5886D2",
-    borderRadius: 10,
-    paddingVertical: 11,
+    borderRadius: 20,
+    paddingVertical: 10,
     paddingHorizontal: 20,
     marginTop: 15,
   },
 
   retryButtonText: {
     color: "#FFFFFF",
-    fontWeight: "600",
+    fontWeight: "bold",
     fontSize: 14,
   },
 
@@ -170,7 +158,7 @@ export const styles = StyleSheet.create({
 
   saveButton: {
     backgroundColor: "#5886D2",
-    borderRadius: 13,
+    borderRadius: 30,
     paddingVertical: 16,
     alignItems: "center",
     justifyContent: "center",
@@ -182,7 +170,7 @@ export const styles = StyleSheet.create({
 
   saveButtonText: {
     color: "#FFFFFF",
-    fontSize: 15,
-    fontWeight: "700",
+    fontSize: 16,
+    fontWeight: "bold",
   },
 });

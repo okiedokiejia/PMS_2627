@@ -12,7 +12,9 @@ import {
 import { Ionicons } from "@react-native-vector-icons/ionicons";
 import { router } from "expo-router";
 import { supabase } from "../lib/supabase";
+import HelpButton from "../components/helpButton";
 import CustomAlert from "../components/customAlert";
+import { showToast } from "../lib/toast";
 import { styles } from "../styles/tabs/notifications.styles";
 
 type NotificationPreferences = {
@@ -90,7 +92,7 @@ export default function Notifications() {
       setAlertData({
         visible: true,
         title: "Hora inválida",
-        message: "Introduza uma hora válida no formato HH:MM (ex.: 20:00).",
+        message: "Introduz uma hora válida no formato HH:MM (ex.: 20:00).",
         type: "error",
       });
       return;
@@ -109,21 +111,15 @@ export default function Notifications() {
     if (error) {
       console.error("Erro ao guardar notificações:", error.message);
 
-      setAlertData({
-        visible: true,
-        title: "Erro",
-        message: "Não foi possível guardar as preferências. Tente novamente.",
-        type: "error",
-      });
+      showToast(
+        "Não foi possível guardar as preferências",
+        "Verifica a ligação à internet e tenta novamente.",
+        "error",
+      );
       return;
     }
 
-    setAlertData({
-      visible: true,
-      title: "Preferências guardadas",
-      message: "As suas preferências de notificações foram atualizadas.",
-      type: "success",
-    });
+    showToast("Preferências guardadas");
   };
 
   const closeAlert = () => {
@@ -154,13 +150,7 @@ export default function Notifications() {
 
         <Text style={styles.backTitle}>Notificações</Text>
 
-        <TouchableOpacity
-          style={styles.helpButton}
-          onPress={() => router.push("/ajuda")}
-          activeOpacity={0.75}
-        >
-          <Text style={styles.helpButtonText}>Ajuda</Text>
-        </TouchableOpacity>
+        <HelpButton style={styles.helpButton} />
       </View>
 
       <ScrollView
@@ -168,7 +158,7 @@ export default function Notifications() {
         showsVerticalScrollIndicator={false}
       >
         <Text style={styles.description}>
-          Personalize os lembretes que pretende receber da aplicação.
+          Personaliza os lembretes que queres receber da aplicação.
         </Text>
 
         {/* ATIVAR NOTIFICAÇÕES */}
@@ -178,7 +168,7 @@ export default function Notifications() {
               Ativar notificações
             </Text>
             <Text style={styles.optionDescription}>
-              Ative ou desative todos os lembretes da aplicação.
+              Ativa ou desativa todos os lembretes da aplicação.
             </Text>
           </View>
 
@@ -200,7 +190,7 @@ export default function Notifications() {
             <View style={styles.optionTextContainer}>
               <Text style={styles.optionTitle}>Registo diário</Text>
               <Text style={styles.optionDescription}>
-                Lembrete para registar como correu o seu dia.
+                Lembrete para registar como correu o teu dia.
               </Text>
             </View>
 
@@ -221,7 +211,7 @@ export default function Notifications() {
             <View style={styles.optionTextContainer}>
               <Text style={styles.optionTitle}>Metas semanais</Text>
               <Text style={styles.optionDescription}>
-                Lembrete para acompanhar as suas metas.
+                Lembrete para acompanhar as tuas metas.
               </Text>
             </View>
 
@@ -242,7 +232,7 @@ export default function Notifications() {
             <View style={styles.optionTextContainer}>
               <Text style={styles.optionTitle}>Pausas e autocuidado</Text>
               <Text style={styles.optionDescription}>
-                Lembrete para fazer uma pausa e cuidar de si.
+                Lembrete para fazer uma pausa e cuidar de ti.
               </Text>
             </View>
 
@@ -270,7 +260,7 @@ export default function Notifications() {
           <View style={styles.timeTextContainer}>
             <Text style={styles.optionTitle}>Hora preferida</Text>
             <Text style={styles.optionDescription}>
-              Escolha a hora a que pretende receber os lembretes.
+              Escolhe a hora a que queres receber os lembretes.
             </Text>
           </View>
 

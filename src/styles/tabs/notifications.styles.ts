@@ -36,19 +36,7 @@ export const styles = StyleSheet.create({
   },
 
   helpButton: {
-    backgroundColor: "#FCE9E7",
-    borderWidth: 1,
-    borderColor: "#E8A49D",
-    borderRadius: 20,
-    paddingVertical: 7,
-    paddingHorizontal: 15,
     marginRight: 10,
-  },
-
-  helpButtonText: {
-    fontSize: 13,
-    fontWeight: "600",
-    color: "#C66F68",
   },
 
   container: {
@@ -165,7 +153,7 @@ export const styles = StyleSheet.create({
 
   saveButton: {
     backgroundColor: "#5886D2",
-    padding: 16,
+    paddingVertical: 16,
     borderRadius: 30,
     alignItems: "center",
     marginTop: 5,

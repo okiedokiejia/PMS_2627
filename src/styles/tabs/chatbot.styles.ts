@@ -8,6 +8,21 @@ export const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: "#FAF8F5",
   },
+  // Igual ao cabeçalho das outras páginas
+  pageHeader: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    paddingHorizontal: 25,
+    paddingTop: 20,
+    paddingBottom: 15,
+    backgroundColor: "#FAF8F5",
+  },
+  pageTitle: {
+    fontSize: 24,
+    fontWeight: "bold",
+    color: "#000000",
+  },
   header: {
     flexDirection: "row",
     alignItems: "center",
@@ -47,7 +62,7 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 6,
     borderRadius: 16,
-    backgroundColor: "#EBF1ED",
+    backgroundColor: "#E3EBF8",
   },
   resetText: {
     fontSize: 12,
@@ -67,7 +82,7 @@ export const styles = StyleSheet.create({
     width: 62,
     height: 62,
     borderRadius: 31,
-    backgroundColor: "#E9F0EC",
+    backgroundColor: "#E3EBF8",
     alignItems: "center",
     justifyContent: "center",
     marginBottom: 18,
@@ -137,13 +152,9 @@ export const styles = StyleSheet.create({
   modelRow: {
     justifyContent: "flex-start",
   },
-  avatarBadge: {
+  botAvatar: {
     width: 30,
     height: 30,
-    borderRadius: 15,
-    backgroundColor: "#E9F0EC",
-    alignItems: "center",
-    justifyContent: "center",
     marginBottom: 2,
   },
   bubble: {
@@ -232,7 +243,7 @@ export const styles = StyleSheet.create({
   composerWrapper: {
     paddingHorizontal: 14,
     paddingTop: 10,
-    paddingBottom: 1,
+    paddingBottom: 8,
     backgroundColor: "#FAF8F5",
     borderTopWidth: 1,
     borderTopColor: "#ECE6DD",
@@ -266,7 +277,7 @@ export const styles = StyleSheet.create({
     justifyContent: "center",
   },
   sendButtonDisabled: {
-    backgroundColor: "#C5D0CA",
+    backgroundColor: "#B9C9E6",
   },
   disclaimer: {
     fontSize: 11,

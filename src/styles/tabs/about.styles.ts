@@ -30,19 +30,7 @@ export const styles = StyleSheet.create({
   },
 
   helpButton: {
-    backgroundColor: "#FCE9E7",
-    borderWidth: 1,
-    borderColor: "#E8A49D",
-    borderRadius: 20,
-    paddingVertical: 7,
-    paddingHorizontal: 15,
     marginRight: 10,
-  },
-
-  helpButtonText: {
-    fontSize: 13,
-    fontWeight: "600",
-    color: "#C66F68",
   },
 
   profileButton: {
@@ -70,27 +58,25 @@ export const styles = StyleSheet.create({
     marginTop: 10,
   },
 
-  appIcon: {
-    width: 85,
-    height: 85,
-    borderRadius: 24,
-    backgroundColor: "#F0F5FC",
-    alignItems: "center",
-    justifyContent: "center",
-    marginBottom: 14,
+  appLogo: {
+    width: 100,
+    height: 100,
+    marginBottom: 10,
   },
 
   appName: {
-    fontSize: 22,
-    fontWeight: "700",
-    color: "#25344A",
+    fontFamily: "DancingScript_700Bold",
+    fontSize: 38,
+    color: "#5886D2",
     textAlign: "center",
+    alignSelf: "stretch",
   },
 
   appSubtitle: {
-    fontSize: 14,
+    fontSize: 16,
     color: "#777777",
     textAlign: "center",
+    lineHeight: 23,
     marginTop: 6,
   },
 
@@ -98,16 +84,22 @@ export const styles = StyleSheet.create({
     backgroundColor: "#FFFFFF",
     borderWidth: 1,
     borderColor: "#E8E8E8",
-    borderRadius: 14,
-    padding: 17,
+    borderRadius: 16,
+    padding: 18,
     marginBottom: 16,
+    gap: 14,
   },
 
   sectionHeader: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 9,
-    marginBottom: 14,
+    gap: 12,
+  },
+
+  // Largura fixa para alinhar os textos
+  iconBox: {
+    width: 24,
+    alignItems: "center",
   },
 
   sectionTitle: {
@@ -120,13 +112,12 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 22,
     color: "#666666",
-    marginBottom: 10,
+    marginLeft: 36,
   },
 
   feature: {
     flexDirection: "row",
     alignItems: "flex-start",
-    marginBottom: 18,
     gap: 12,
   },
 
@@ -150,17 +141,22 @@ export const styles = StyleSheet.create({
   notice: {
     flexDirection: "row",
     alignItems: "flex-start",
-    backgroundColor: "#F0F5FC",
-    borderRadius: 12,
-    padding: 14,
-    gap: 10,
+    backgroundColor: "#F7F8FA",
+    borderRadius: 16,
+    padding: 16,
+    gap: 12,
+  },
+
+  noticeIcon: {
+    width: 24,
+    alignItems: "center",
   },
 
   noticeText: {
     flex: 1,
-    fontSize: 12,
-    lineHeight: 19,
-    color: "#596779",
+    fontSize: 14,
+    lineHeight: 21,
+    color: "#555555",
   },
 
   footer: {

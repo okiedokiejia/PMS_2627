@@ -5,12 +5,14 @@ export const styles = StyleSheet.create({
     flexGrow: 1,
     justifyContent: "center",
     padding: 25,
+    // Espaço para o cabeçalho
+    paddingTop: 80,
     backgroundColor: "#FFFFFF",
   },
 
   logo: {
-    width: 120,
-    height: 120,
+    width: 80,
+    height: 80,
     alignSelf: "center",
     marginBottom: 10,
   },
@@ -59,8 +61,8 @@ export const styles = StyleSheet.create({
 
   button: {
     backgroundColor: "#5886D2",
-    padding: 17,
-    borderRadius: 10,
+    paddingVertical: 16,
+    borderRadius: 30,
     alignItems: "center",
     marginTop: 10,
   },

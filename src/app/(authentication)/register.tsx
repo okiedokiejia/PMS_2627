@@ -61,7 +61,7 @@ export default function Register() {
   // Função para lidar com o registo
   const handleRegister = async () => {
     if (!name.trim() || !email.trim() || !password || !confirmPassword) {
-      showAlert("Campos em falta", "Preencha todos os campos.", "error");
+      showAlert("Campos em falta", "Preenche todos os campos.", "error");
       return;
     }
 
@@ -77,7 +77,7 @@ export default function Register() {
     if (password !== confirmPassword) {
       showAlert(
         "Palavras-passe diferentes",
-        "As palavras-passe que introduziu não coincidem.",
+        "As palavras-passe que introduziste não coincidem.",
         "error",
       );
       return;
@@ -97,7 +97,11 @@ export default function Register() {
       });
 
       if (error) {
-        showAlert("Erro ao criar conta", getAuthErrorMessage(error), "error");
+        showAlert(
+          "Não foi possível criar a conta",
+          getAuthErrorMessage(error),
+          "error",
+        );
         return;
       }
 
@@ -105,7 +109,7 @@ export default function Register() {
       if (data.user && data.user.identities?.length === 0) {
         showAlert(
           "Email já registado",
-          "Este email já está associado a uma conta. Inicie sessão ou recupere a sua palavra-passe.",
+          "Este email já está associado a uma conta. Inicia sessão ou recupera a tua palavra-passe.",
           "error",
         );
         return;
@@ -113,23 +117,23 @@ export default function Register() {
 
       if (data.session) {
         showAlert(
-          "Conta criada!",
-          "O seu registo foi efetuado com sucesso.",
+          "Conta criada",
+          "O teu registo foi feito com sucesso.",
           "success",
           () => router.replace("/home"),
         );
       } else {
         showAlert(
           "Quase lá!",
-          "A sua conta foi criada. Consulte o seu email para confirmar o registo.",
+          "A tua conta foi criada. Consulta o teu email para confirmar o registo.",
           "success",
           () => router.replace("/login"),
         );
       }
     } catch (error) {
       showAlert(
-        "Erro inesperado",
-        "Não foi possível criar a conta. Tente novamente.",
+        "Não foi possível criar a conta",
+        "Tenta novamente.",
         "error",
       );
     } finally {
@@ -175,9 +179,7 @@ export default function Register() {
         {/* TÍTULO */}
         <Text style={styles.title}>Cuidar de quem cuida!</Text>
 
-        <Text style={styles.subtitle}>
-          Preencha os seus dados para criar uma conta
-        </Text>
+        <Text style={styles.subtitle}>Cria a tua conta</Text>
 
         {/* NOME */}
         <TextInput

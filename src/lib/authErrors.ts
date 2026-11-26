@@ -7,35 +7,35 @@ const MESSAGES: Record<string, string> = {
   // Login
   invalid_credentials: "O email ou a palavra-passe estão incorretos.",
   email_not_confirmed:
-    "Ainda não confirmou o seu email. Abra o email que lhe enviámos e carregue no link de confirmação.",
-  user_banned: "Esta conta está bloqueada. Contacte o suporte.",
+    "Ainda não confirmaste o teu email. Abre o email que te enviámos e carrega no link de confirmação.",
+  user_banned: "Esta conta está bloqueada. Contacta o suporte.",
 
   // Registo
   user_already_exists: "Este email já está associado a uma conta.",
   email_exists: "Este email já está associado a uma conta.",
   weak_password:
-    "A palavra-passe é demasiado fraca. Escolha uma palavra-passe mais longa, com letras e números.",
+    "A palavra-passe é demasiado fraca. Escolhe uma palavra-passe mais longa, com letras e números.",
   email_address_invalid: "O endereço de email não é válido.",
-  validation_failed: "Verifique se os dados introduzidos estão corretos.",
+  validation_failed: "Verifica se os dados introduzidos estão corretos.",
   signup_disabled: "De momento não é possível criar novas contas.",
 
   // Recuperação e alteração da palavra-passe
   same_password: "A nova palavra-passe tem de ser diferente da anterior.",
   user_not_found: "Não existe nenhuma conta associada a este email.",
   otp_expired:
-    "O link expirou ou já foi utilizado. Peça um novo email de recuperação.",
+    "O link expirou ou já foi utilizado. Pede um novo email de recuperação.",
 
   // Sessão
-  session_not_found: "A sua sessão expirou. Inicie sessão novamente.",
-  session_expired: "A sua sessão expirou. Inicie sessão novamente.",
-  refresh_token_not_found: "A sua sessão expirou. Inicie sessão novamente.",
-  bad_jwt: "A sua sessão expirou. Inicie sessão novamente.",
+  session_not_found: "A tua sessão expirou. Inicia sessão novamente.",
+  session_expired: "A tua sessão expirou. Inicia sessão novamente.",
+  refresh_token_not_found: "A tua sessão expirou. Inicia sessão novamente.",
+  bad_jwt: "A tua sessão expirou. Inicia sessão novamente.",
 
   // Limites de pedidos
   over_email_send_rate_limit:
-    "Foram enviados demasiados emails. Aguarde algum tempo antes de tentar novamente.",
+    "Foram enviados demasiados emails. Aguarda algum tempo antes de tentar novamente.",
   over_request_rate_limit:
-    "Demasiadas tentativas. Aguarde alguns minutos e tente novamente.",
+    "Demasiadas tentativas. Aguarda alguns minutos e tenta novamente.",
 };
 
 // Reconhece a mensagem em inglês quando o erro não tem código
@@ -48,11 +48,11 @@ const MESSAGE_PATTERNS: [RegExp, string][] = [
   [/expired|invalid.*link/i, MESSAGES.otp_expired],
   [/rate limit/i, MESSAGES.over_request_rate_limit],
   [/invalid.*email|email.*invalid/i, MESSAGES.email_address_invalid],
-  [/network|fetch/i, "Não foi possível contactar o servidor. Verifique a ligação à internet."],
+  [/network|fetch/i, "Não foi possível contactar o servidor. Verifica a ligação à internet."],
 ];
 
 // Mensagem para erros não reconhecidos
-const DEFAULT_MESSAGE = "Ocorreu um erro inesperado. Tente novamente.";
+const DEFAULT_MESSAGE = "Ocorreu um erro inesperado. Tenta novamente.";
 
 // Devolve a mensagem em português a mostrar ao utilizador
 export function getAuthErrorMessage(error: AuthError | Error | null): string {
@@ -62,7 +62,7 @@ export function getAuthErrorMessage(error: AuthError | Error | null): string {
 
   // Falha de rede ou servidor indisponível
   if (error.name === "AuthRetryableFetchError") {
-    return "Não foi possível contactar o servidor. Verifique a ligação à internet.";
+    return "Não foi possível contactar o servidor. Verifica a ligação à internet.";
   }
 
   const code = "code" in error ? error.code : undefined;

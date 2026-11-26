@@ -14,10 +14,12 @@ import * as ImagePicker from "expo-image-picker";
 import { File } from "expo-file-system";
 import { router } from "expo-router";
 import { supabase } from "../lib/supabase";
+import HelpButton from "../components/helpButton";
 import CustomAlert from "../components/customAlert";
+import { showToast } from "../lib/toast";
 import { styles } from "../styles/tabs/edit-profile.styles";
 
-type AlertType = "success" | "error" | "info";
+type AlertType = "success" | "error" | "info" | "warning";
 
 export default function EditProfile() {
   const [name, setName] = useState("");
@@ -250,37 +252,22 @@ export default function EditProfile() {
       setAvatarUrl(signedData.signedUrl);
 
       // 5. Eliminar todas as fotografias antigas, mantendo apenas a atual.
-      let cleanupFailed = false;
-
       try {
         await deleteUserPhotosExcept(newPath);
       } catch (cleanupError) {
-        cleanupFailed = true;
         console.error(
           "A nova fotografia foi guardada, mas não foi possível limpar todos os ficheiros antigos:",
           cleanupError,
         );
       }
 
-      if (cleanupFailed) {
-        showAlert(
-          "Fotografia atualizada",
-          "A nova fotografia foi guardada, mas não foi possível eliminar todas as fotografias antigas. Podes tentar novamente mais tarde.",
-          "info",
-        );
-      } else {
-        showAlert(
-          "Fotografia atualizada!",
-          "A tua fotografia foi atualizada. Apenas a fotografia atual ficou guardada.",
-          "success",
-        );
-      }
+      showToast("Fotografia atualizada");
     } catch (error) {
       console.error("Erro ao atualizar fotografia:", error);
 
-      showAlert(
-        "Erro",
-        "Não foi possível atualizar a fotografia. Tenta novamente.",
+      showToast(
+        "Não foi possível atualizar a fotografia",
+        "Verifica a ligação à internet e tenta novamente.",
         "error",
       );
     } finally {
@@ -293,7 +280,7 @@ export default function EditProfile() {
     showAlert(
       "Remover fotografia?",
       "A fotografia de perfil será removida e todas as fotografias guardadas na tua pasta serão eliminadas. Esta ação não pode ser revertida.",
-      "error",
+      "warning",
       () => void removePhoto(),
       "Remover",
     );
@@ -326,26 +313,18 @@ export default function EditProfile() {
           cleanupError,
         );
 
-        showAlert(
-          "Remoção parcial",
-          "A fotografia já foi removida do perfil, mas não foi possível eliminar todos os ficheiros antigos. Tenta novamente mais tarde.",
-          "error",
-        );
+        showToast("Fotografia removida");
 
         return;
       }
 
-      showAlert(
-        "Fotografia removida",
-        "A fotografia foi removida e os ficheiros associados foram eliminados.",
-        "success",
-      );
+      showToast("Fotografia removida");
     } catch (error) {
       console.error("Erro ao remover fotografia:", error);
 
-      showAlert(
-        "Erro",
-        "Não foi possível remover a fotografia. Tenta novamente.",
+      showToast(
+        "Não foi possível remover a fotografia",
+        "Verifica a ligação à internet e tenta novamente.",
         "error",
       );
     } finally {
@@ -379,18 +358,14 @@ export default function EditProfile() {
 
       setName(trimmedName);
 
-      showAlert(
-        "Alterações guardadas!",
-        "Os teus dados foram atualizados com sucesso.",
-        "success",
-        () => router.back(),
-      );
+      showToast("Nome atualizado");
+      router.back();
     } catch (error) {
       console.error("Erro ao atualizar nome:", error);
 
-      showAlert(
-        "Erro",
-        "Não foi possível atualizar os teus dados. Tenta novamente.",
+      showToast(
+        "Não foi possível guardar o nome",
+        "Verifica a ligação à internet e tenta novamente.",
         "error",
       );
     } finally {
@@ -419,13 +394,7 @@ export default function EditProfile() {
 
         <Text style={styles.backTitle}>Editar perfil</Text>
 
-        <TouchableOpacity
-          style={styles.helpButton}
-          onPress={() => router.push("/ajuda")}
-          activeOpacity={0.75}
-        >
-          <Text style={styles.helpButtonText}>Ajuda</Text>
-        </TouchableOpacity>
+        <HelpButton style={styles.helpButton} />
       </View>
 
       <ScrollView
@@ -463,7 +432,7 @@ export default function EditProfile() {
             disabled={saving}
             activeOpacity={0.7}
           >
-            <Ionicons name="trash-outline" size={17} color="#C66F68" />
+            <Ionicons name="trash-outline" size={17} color="#E8663D" />
             <Text style={styles.removePhotoButtonText}>
               Remover fotografia
             </Text>
@@ -478,7 +447,7 @@ export default function EditProfile() {
             style={styles.input}
             value={name}
             onChangeText={setName}
-            placeholder="Introduza o seu nome"
+            placeholder="Introduz o teu nome"
             placeholderTextColor="#999999"
             autoCapitalize="words"
             maxLength={60}

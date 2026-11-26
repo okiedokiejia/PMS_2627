@@ -84,7 +84,7 @@ export default function Home() {
           onPress={() => router.navigate("/daily-log")}
         />
         <ActionCard
-          title="Veja a sua evolução"
+          title="Vê a tua evolução"
           onPress={() => router.navigate("/progress")}
         />
       </View>

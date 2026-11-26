@@ -40,7 +40,7 @@ const CONTACTS: Contact[] = [
     title: "Emergência",
     subtitle: "112 – Perigo imediato",
     icon: "call-outline",
-    iconColor: "#E05A5A",
+    iconColor: "#C0533A",
     iconBackground: "#FCEAEA",
     phone: "112",
   },
@@ -88,7 +88,7 @@ export default function Ajuda() {
     } catch {
       showAlert(
         "Não foi possível ligar",
-        `Marque o número ${contact.subtitle.split(" – ")[0]} no seu telemóvel.`,
+        `Marca o número ${contact.subtitle.split(" – ")[0]} no teu telemóvel.`,
         "error",
       );
     }

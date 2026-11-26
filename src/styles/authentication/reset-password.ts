@@ -57,8 +57,8 @@ export const styles = StyleSheet.create({
 
   button: {
     backgroundColor: "#5886D2",
-    padding: 17,
-    borderRadius: 10,
+    paddingVertical: 16,
+    borderRadius: 30,
     alignItems: "center",
     marginTop: 10,
   },

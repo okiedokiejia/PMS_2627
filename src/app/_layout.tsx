@@ -2,7 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import { Stack, useRouter, useSegments } from "expo-router";
 import * as Linking from "expo-linking";
 import type { Session } from "@supabase/supabase-js";
+import { View } from "react-native";
 import { supabase } from "../lib/supabase";
+import Toast from "../components/toast";
 
 export default function RootLayout() {
   const router = useRouter();
@@ -150,5 +152,12 @@ export default function RootLayout() {
     };
   }, [router]);
 
-  return <Stack screenOptions={{ headerShown: false }} />;
+  return (
+    <View style={{ flex: 1 }}>
+      <Stack screenOptions={{ headerShown: false }} />
+
+      {/* AVISOS FLUTUANTES */}
+      <Toast />
+    </View>
+  );
 }

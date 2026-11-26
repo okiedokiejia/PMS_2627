@@ -2,6 +2,7 @@ import React, { useRef, useState } from "react";
 import {
   ActivityIndicator,
   FlatList,
+  Image,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
@@ -12,17 +13,19 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import HeaderActions from "../../components/headerActions";
 import { styles } from "../../styles/tabs/chatbot.styles";
 
 type ChatIconName =
-  | "leaf-outline"
   | "heart-outline"
   | "refresh-outline"
   | "alert-circle-outline"
   | "arrow-up";
 
+// Logótipo da aplicação, ao lado das respostas do assistente
+const LOGO = require("../../../assets/Images/Logo.png");
+
 const CHAT_ICON_GLYPHS: Record<ChatIconName, string> = {
-  "leaf-outline": "❧",
   "heart-outline": "♡",
   "refresh-outline": "↻",
   "alert-circle-outline": "ⓘ",
@@ -165,9 +168,7 @@ export default function CaregiverChatScreen() {
         style={[styles.messageRow, isUser ? styles.userRow : styles.modelRow]}
       >
         {!isUser && (
-          <View style={styles.avatarBadge}>
-            <ChatIcon name="leaf-outline" size={16} color="#4A6B5B" />
-          </View>
+          <Image source={LOGO} style={styles.botAvatar} />
         )}
 
         <View
@@ -236,8 +237,14 @@ export default function CaregiverChatScreen() {
   );
 
   return (
-    <SafeAreaView style={styles.safeArea} edges={["top", "bottom"]}>
+    <SafeAreaView style={styles.safeArea} edges={["top"]}>
       <StatusBar barStyle="dark-content" />
+
+      {/* CABEÇALHO */}
+      <View style={styles.pageHeader}>
+        <Text style={styles.pageTitle}>Conversar</Text>
+        <HeaderActions />
+      </View>
 
       {/* Warm Header */}
       <View style={styles.header}>
@@ -285,9 +292,7 @@ export default function CaregiverChatScreen() {
             ListFooterComponent={
               isLoading ? (
                 <View style={styles.loadingRow}>
-                  <View style={styles.avatarBadge}>
-                    <ChatIcon name="leaf-outline" size={16} color="#5886D2" />
-                  </View>
+                  <Image source={LOGO} style={styles.botAvatar} />
                   <View style={styles.loadingBubble}>
                     <ActivityIndicator size="small" color="#5886D2" />
                     <Text style={styles.loadingText}>

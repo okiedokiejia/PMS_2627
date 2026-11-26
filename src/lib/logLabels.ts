@@ -11,27 +11,27 @@ export const STRESS_LABELS = [
 ] as const;
 
 const SLEEP_LABELS: Record<Answer, string> = {
-  yes: "Dormiu bem",
-  partial: "Dormiu mais ou menos",
-  no: "Dormiu mal",
+  yes: "Dormiste bem",
+  partial: "Dormiste mais ou menos",
+  no: "Dormiste mal",
 };
 
 const TIRED_LABELS: Record<Answer, string> = {
-  yes: "Sentiu-se cansado/a",
-  partial: "Sentiu-se um pouco cansado/a",
-  no: "Não se sentiu cansado/a",
+  yes: "Sentiste-te cansado/a",
+  partial: "Sentiste-te um pouco cansado/a",
+  no: "Não te sentiste cansado/a",
 };
 
 const SELF_TIME_LABELS: Record<Answer, string> = {
-  yes: "Teve tempo para si",
-  partial: "Teve algum tempo para si",
-  no: "Não teve tempo para si",
+  yes: "Tiveste tempo para ti",
+  partial: "Tiveste algum tempo para ti",
+  no: "Não tiveste tempo para ti",
 };
 
 const HELP_LABELS: Record<Answer, string> = {
-  yes: "Teve ajuda a cuidar",
-  partial: "Teve alguma ajuda a cuidar",
-  no: "Não teve ajuda a cuidar",
+  yes: "Tiveste ajuda a cuidar",
+  partial: "Tiveste alguma ajuda a cuidar",
+  no: "Não tiveste ajuda a cuidar",
 };
 
 // Devolve o texto da resposta, ou null se a pergunta não foi respondida

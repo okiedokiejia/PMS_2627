@@ -53,7 +53,7 @@ export default function Login() {
     if (!email.trim() || !password) {
       showAlert(
         "Campos em falta",
-        "Preencha o email e a palavra-passe.",
+        "Preenche o email e a palavra-passe.",
         "error",
       );
       return;
@@ -69,7 +69,7 @@ export default function Login() {
 
       if (error) {
         showAlert(
-          "Erro ao iniciar sessão",
+          "Não foi possível iniciar sessão",
           getAuthErrorMessage(error),
           "error",
         );
@@ -79,8 +79,8 @@ export default function Login() {
       // Confirmar que existe uma sessão válida
       if (!data.session || !data.user) {
         showAlert(
-          "Erro ao iniciar sessão",
-          "Não foi possível validar a sua sessão.",
+          "Não foi possível iniciar sessão",
+          "Não foi possível validar a tua sessão.",
           "error",
         );
         return;
@@ -89,8 +89,8 @@ export default function Login() {
       router.replace("/home");
     } catch (error) {
       showAlert(
-        "Erro inesperado",
-        "Não foi possível iniciar sessão. Tente novamente.",
+        "Não foi possível iniciar sessão",
+        "Tenta novamente.",
         "error",
       );
     } finally {
@@ -135,7 +135,7 @@ export default function Login() {
         {/* TÍTULO */}
         <Text style={styles.title}>Cuidar de quem cuida!</Text>
 
-        <Text style={styles.subtitle}>Inicie sessão na sua conta</Text>
+        <Text style={styles.subtitle}>Inicia sessão na tua conta</Text>
 
         {/* EMAIL */}
         <TextInput

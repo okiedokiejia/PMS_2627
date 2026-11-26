@@ -136,6 +136,53 @@ export default function Progress() {
             backgroundColor="#FAF5DC"
           />
         </View>
+
+        {/* ALERTA DE STRESS ELEVADO (3 ou mais dias seguidos) */}
+        {stressStreak >= 3 && (
+          <StressAlertCard
+            days={stressStreak}
+            onChat={() => router.navigate("/chat")}
+          />
+        )}
+
+        {/* GRÁFICO HUMOR E STRESS */}
+        <SectionCard title="Humor e stress">
+          <LineChart
+            labels={chartData.labels}
+            series={[
+              { label: "Humor", color: "#5E9E3A", values: chartData.mood },
+              { label: "Stress", color: "#C0533A", values: chartData.stress },
+            ]}
+          />
+
+          <Text style={styles.chartCaption}>
+            Escala de 1 a 5. No humor, mais alto é melhor; no stress, mais alto é
+            pior.
+            {period === "fiveMonths" && " Cada ponto é a média de uma semana."}
+          </Text>
+        </SectionCard>
+
+        {/* HÁBITOS */}
+        <SectionCard title="Os teus hábitos">
+          {habits.map((habit) => (
+            <HabitBar
+              key={habit.label}
+              label={habit.label}
+              percentage={habit.percentage}
+            />
+          ))}
+        </SectionCard>
+
+        {/* PADRÕES */}
+        <InsightCard
+          title="Padrões identificados"
+          insights={patterns}
+          emptyMessage={
+            logs.length < MIN_LOGS_FOR_PATTERNS
+              ? `Precisamos de pelo menos ${MIN_LOGS_FOR_PATTERNS} registos para encontrar padrões. Continua a registar o teu dia!`
+              : "Ainda não encontrámos padrões claros neste período. Experimenta ver um período maior."
+          }
+        />
       </>
     );
   };
@@ -158,53 +205,6 @@ export default function Progress() {
       </View>
 
       {renderContent()}
-
-      {/* ALERTA DE STRESS ELEVADO (3 ou mais dias seguidos) */}
-      {stressStreak >= 3 && (
-        <StressAlertCard
-          days={stressStreak}
-          onChat={() => router.navigate("/chat")}
-        />
-      )}
-
-      {/* GRÁFICO HUMOR E STRESS */}
-      <SectionCard title="Humor e stress">
-        <LineChart
-          labels={chartData.labels}
-          series={[
-            { label: "Humor", color: "#5E9E3A", values: chartData.mood },
-            { label: "Stress", color: "#C0533A", values: chartData.stress },
-          ]}
-        />
-
-        <Text style={styles.chartCaption}>
-          Escala de 1 a 5. No humor, mais alto é melhor; no stress, mais alto é
-          pior.
-          {period === "fiveMonths" && " Cada ponto é a média de uma semana."}
-        </Text>
-      </SectionCard>
-
-      {/* HÁBITOS */}
-      <SectionCard title="Os teus hábitos">
-        {habits.map((habit) => (
-          <HabitBar
-            key={habit.label}
-            label={habit.label}
-            percentage={habit.percentage}
-          />
-        ))}
-      </SectionCard>
-
-      {/* PADRÕES */}
-      <InsightCard
-        title="Padrões identificados"
-        insights={patterns}
-        emptyMessage={
-          logs.length < MIN_LOGS_FOR_PATTERNS
-            ? `Precisamos de pelo menos ${MIN_LOGS_FOR_PATTERNS} registos para encontrar padrões. Continua a registar o teu dia!`
-            : "Ainda não encontrámos padrões claros neste período. Experimenta ver um período maior."
-        }
-      />
     </ScrollView>
   );
 }

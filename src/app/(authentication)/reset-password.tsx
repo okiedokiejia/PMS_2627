@@ -60,7 +60,7 @@ export default function ResetPassword() {
     if (!password || !confirmPassword) {
       showAlert(
         "Campos em falta",
-        "Preencha os dois campos.",
+        "Preenche os dois campos.",
         "error"
       );
       return;
@@ -92,13 +92,17 @@ export default function ResetPassword() {
       });
 
       if (error) {
-        showAlert("Erro", getAuthErrorMessage(error), "error");
+        showAlert(
+          "Não foi possível atualizar a palavra-passe",
+          getAuthErrorMessage(error),
+          "error",
+        );
         return;
       }
 
       showAlert(
-        "Palavra-passe atualizada!",
-        "Já pode iniciar sessão com a sua nova palavra-passe.",
+        "Palavra-passe atualizada",
+        "Já podes iniciar sessão com a tua nova palavra-passe.",
         "success",
         async () => {
           await supabase.auth.signOut();
@@ -107,8 +111,8 @@ export default function ResetPassword() {
       );
     } catch (error) {
       showAlert(
-        "Erro inesperado",
-        "Não foi possível atualizar a palavra-passe. Tente novamente.",
+        "Não foi possível atualizar a palavra-passe",
+        "Tenta novamente.",
         "error"
       );
     } finally {
@@ -147,12 +151,12 @@ export default function ResetPassword() {
         <Text style={styles.title}>Cuidar de quem cuida!</Text>
 
         <Text style={styles.subtitle}>
-          Defina uma nova palavra-passe
+          Define uma nova palavra-passe
         </Text>
 
         <Text style={styles.description}>
-          Introduza e confirme a sua nova palavra-passe para recuperar o acesso
-          à sua conta.
+          Introduz e confirma a tua nova palavra-passe para recuperares o acesso
+          à tua conta.
         </Text>
 
         {/* NOVA PALAVRA-PASSE */}

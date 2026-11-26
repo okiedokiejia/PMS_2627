@@ -5,7 +5,7 @@ type CustomAlertProps = {
   visible: boolean;
   title: string;
   message: string;
-  type?: "success" | "error" | "info";
+  type?: "success" | "error" | "info" | "warning";
   buttonText?: string;
   onClose: () => void;
   // Se definido, mostra os botões Confirmar e Cancelar
@@ -26,18 +26,26 @@ export default function CustomAlert({
   confirmText = "Confirmar",
   cancelText = "Cancelar",
 }: CustomAlertProps) {
-  const icon =
-    type === "success"
-      ? "checkmark-circle"
-      : type === "error"
-        ? "close-circle"
-        : "information-circle";
+  const icon = {
+    success: "checkmark-circle",
+    error: "close-circle",
+    info: "information-circle",
+    warning: "warning",
+  }[type] as "checkmark-circle" | "close-circle" | "information-circle" | "warning";
 
-  const iconColor =
-    type === "success" ? "#4CAF50" : type === "error" ? "#E05A5A" : "#5886D2";
+  const iconColor = {
+    success: "#4CAF50",
+    error: "#C0533A",
+    info: "#5886D2",
+    warning: "#E8663D",
+  }[type];
 
-  const iconBackground =
-    type === "success" ? "#E8F5E9" : type === "error" ? "#FCEAEA" : "#E8F0FC";
+  const iconBackground = {
+    success: "#E8F5E9",
+    error: "#FCEAEA",
+    info: "#E8F0FC",
+    warning: "#FDECE5",
+  }[type];
 
   return (
     <Modal
@@ -65,7 +73,8 @@ export default function CustomAlert({
               <TouchableOpacity
                 style={[
                   styles.button,
-                  type === "error" && styles.buttonDanger,
+                  (type === "error" || type === "warning") &&
+                    styles.buttonDanger,
                 ]}
                 onPress={onConfirm}
                 activeOpacity={0.8}
@@ -143,14 +152,14 @@ const styles = StyleSheet.create({
   button: {
     width: "100%",
     backgroundColor: "#5886D2",
-    paddingVertical: 14,
+    paddingVertical: 16,
     borderRadius: 30,
     alignItems: "center",
   },
 
   buttonText: {
     color: "#FFFFFF",
-    fontSize: 15,
+    fontSize: 16,
     fontWeight: "bold",
   },
 
@@ -160,17 +169,17 @@ const styles = StyleSheet.create({
 
   cancelButton: {
     width: "100%",
-    paddingVertical: 14,
+    paddingVertical: 16,
     borderRadius: 30,
     alignItems: "center",
     marginTop: 10,
-    borderWidth: 2,
+    borderWidth: 1.5,
     borderColor: "#5886D2",
   },
 
   cancelButtonText: {
     color: "#5886D2",
-    fontSize: 15,
+    fontSize: 16,
     fontWeight: "bold",
   },
 });

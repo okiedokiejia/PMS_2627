@@ -52,7 +52,7 @@ export default function Recuperate() {
     if (!email.trim()) {
       showAlert(
         "Email em falta",
-        "Introduza o seu endereço de email.",
+        "Introduz o teu endereço de email.",
         "error",
       );
       return;
@@ -62,7 +62,7 @@ export default function Recuperate() {
 
     if (!hostUri) {
       showAlert(
-        "Erro",
+        "Não foi possível enviar o email",
         "Não foi possível obter o endereço do Expo Go.",
         "error",
       );
@@ -87,18 +87,26 @@ export default function Recuperate() {
 
       if (error) {
         console.log("ERRO SUPABASE:", error.message);
-        showAlert("Erro", getAuthErrorMessage(error), "error");
+        showAlert(
+          "Não foi possível enviar o email",
+          getAuthErrorMessage(error),
+          "error",
+        );
         return;
       }
 
       showAlert(
-        "Email enviado!",
-        "Se existir uma conta associada a este endereço, receberá instruções para redefinir a sua palavra-passe. Verifique o spam se não encontrar o email na caixa de entrada.",
+        "Email enviado",
+        "Se existir uma conta associada a este endereço, vais receber instruções para redefinir a tua palavra-passe. Verifica o spam se não encontrares o email na caixa de entrada.",
         "success",
       );
     } catch (error) {
       console.error("ERRO:", error);
-      showAlert("Erro", "Não foi possível contactar o servidor.", "error");
+      showAlert(
+        "Não foi possível enviar o email",
+        "Verifica a ligação à internet e tenta novamente.",
+        "error",
+      );
     } finally {
       setLoading(false);
     }
@@ -144,12 +152,12 @@ export default function Recuperate() {
         {/* TÍTULO */}
         <Text style={styles.title}>Cuidar de quem cuida!</Text>
 
-        <Text style={styles.subtitle}>Esqueceu-se da palavra-passe?</Text>
+        <Text style={styles.subtitle}>Esqueceste-te da palavra-passe?</Text>
 
         {/* INFORMAÇÃO */}
         <Text style={styles.description}>
-          Introduza o endereço de email associado à sua conta. Enviaremos as
-          instruções necessárias para redefinir a sua palavra-passe.
+          Introduz o endereço de email associado à tua conta. Vamos enviar-te as
+          instruções para redefinires a tua palavra-passe.
         </Text>
 
         {/* EMAIL */}
@@ -174,7 +182,7 @@ export default function Recuperate() {
         </TouchableOpacity>
 
         {/* VOLTAR AO LOGIN */}
-        <Text style={styles.footer}>Já tem a sua palavra-passe?</Text>
+        <Text style={styles.footer}>Lembraste-te da palavra-passe?</Text>
 
         <Link href="/login" style={styles.link}>
           Iniciar sessão

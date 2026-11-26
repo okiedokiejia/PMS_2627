@@ -73,7 +73,7 @@ export async function saveTodayLog(log: DailyLogInput) {
   const { data: userData, error: userError } = await supabase.auth.getUser();
 
   if (userError || !userData.user) {
-    throw new Error("Sessão expirada. Inicie sessão novamente.");
+    throw new Error("Sessão expirada. Inicia sessão novamente.");
   }
 
   const { error } = await supabase.from("daily_logs").upsert(

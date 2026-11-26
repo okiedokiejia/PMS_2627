@@ -77,7 +77,7 @@ export const styles = StyleSheet.create({
   button: {
     width: "100%",
     backgroundColor: "#5886D2",
-    padding: 17,
+    paddingVertical: 16,
     borderRadius: 30,
     alignItems: "center",
     marginTop: 10,
@@ -89,7 +89,7 @@ export const styles = StyleSheet.create({
 
   buttonText: {
     color: "#FFFFFF",
-    fontSize: 17,
+    fontSize: 16,
     fontWeight: "bold",
   },
 

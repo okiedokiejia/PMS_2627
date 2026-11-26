@@ -140,10 +140,10 @@ export const styles = StyleSheet.create({
   },
 
   secondaryButton: {
-    borderWidth: 2,
+    borderWidth: 1.5,
     borderColor: "#5886D2",
     backgroundColor: "#FFFFFF",
-    padding: 15,
+    paddingVertical: 16,
     borderRadius: 30,
     alignItems: "center",
   },
