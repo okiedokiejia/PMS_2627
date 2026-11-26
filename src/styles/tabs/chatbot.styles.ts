@@ -81,7 +81,7 @@ export const styles = StyleSheet.create({
   },
   welcomeSubtitle: {
     fontSize: 14,
-    color: "#5886D2",
+    color: "#000000",
     textAlign: "center",
     lineHeight: 21,
     marginTop: 8,
@@ -115,7 +115,7 @@ export const styles = StyleSheet.create({
   },
   promptCardText: {
     fontSize: 13,
-    color: "#5886D2",
+    color: "#000000",
     lineHeight: 18,
   },
 
