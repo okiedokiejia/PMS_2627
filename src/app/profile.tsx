@@ -19,7 +19,7 @@ type MenuOption = {
   id: string;
   label: string;
   icon: IconName;
-  route?: "/history" | "/edit-profile" | "/goals" | "/about";
+  route?: "/edit-profile" | "/history" | "/goals" | "/notifications" | "/about";
 };
 
 const MENU_OPTIONS: MenuOption[] = [
@@ -45,6 +45,7 @@ const MENU_OPTIONS: MenuOption[] = [
     id: "notifications",
     label: "Notificações",
     icon: "notifications-outline",
+    route: "/notifications",
   },
   {
     id: "about",
