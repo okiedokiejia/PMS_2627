@@ -62,13 +62,27 @@ export default function Login() {
     setLoading(true);
 
     try {
-      const { error } = await supabase.auth.signInWithPassword({
-        email: email.trim(),
-        password: password,
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email: email.trim().toLowerCase(),
+        password,
       });
 
       if (error) {
-        showAlert("Erro ao iniciar sessão", getAuthErrorMessage(error), "error");
+        showAlert(
+          "Erro ao iniciar sessão",
+          getAuthErrorMessage(error),
+          "error",
+        );
+        return;
+      }
+
+      // Confirmar que existe uma sessão válida
+      if (!data.session || !data.user) {
+        showAlert(
+          "Erro ao iniciar sessão",
+          "Não foi possível validar a sua sessão.",
+          "error",
+        );
         return;
       }
 
@@ -104,7 +118,7 @@ export default function Login() {
       >
         <TouchableOpacity
           style={styles.backButton}
-          onPress={() => router.back()}
+          onPress={() => router.back()} 
         >
           <Ionicons name="arrow-back" size={30} color="#000000" />
         </TouchableOpacity>
@@ -189,4 +203,3 @@ export default function Login() {
     </KeyboardAvoidingView>
   );
 }
-

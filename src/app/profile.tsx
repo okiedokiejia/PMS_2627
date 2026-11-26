@@ -96,10 +96,20 @@ export default function Profile() {
   // Carrega o nome e o email da sessão atual
   useEffect(() => {
     const loadUser = async () => {
-      const { data } = await supabase.auth.getUser();
+      const { data, error } = await supabase.auth.getUser();
 
-      setName(data.user?.user_metadata?.full_name ?? "");
-      setEmail(data.user?.email ?? "");
+      if (error || !data.user) {
+        router.replace("/");
+        return;
+      }
+
+      const user = data.user;
+
+      const fullName = user.user_metadata?.full_name ?? "";
+
+      setName(fullName.trim() || user.email?.split("@")[0] || "Utilizador");
+
+      setEmail(user.email ?? "");
     };
 
     void loadUser();
@@ -120,6 +130,7 @@ export default function Profile() {
   };
 
   // Pede confirmação, termina a sessão e redireciona para o login
+
   const handleLogout = () => {
     setAlertData({
       visible: true,
@@ -129,8 +140,23 @@ export default function Profile() {
       confirmText: "Terminar sessão",
       onConfirm: async () => {
         closeAlert();
-        await supabase.auth.signOut();
-        router.replace("/login");
+
+        const { error } = await supabase.auth.signOut();
+
+        if (error) {
+          console.error("Erro ao terminar sessão:", error.message);
+
+          setAlertData({
+            visible: true,
+            title: "Erro",
+            message: "Não foi possível terminar a sessão. Tente novamente.",
+            type: "error",
+          });
+
+          return;
+        }
+
+        router.replace("/");
       },
     });
   };
