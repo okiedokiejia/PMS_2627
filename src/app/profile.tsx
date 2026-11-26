@@ -13,7 +13,7 @@ type MenuOption = {
   id: string;
   label: string;
   icon: IconName;
-  route?: "/history" | "/edit-profile";
+  route?: "/history" | "/edit-profile" | "/goals" | "/about";
 };
 
 // Opções do menu
@@ -30,7 +30,12 @@ const MENU_OPTIONS: MenuOption[] = [
     icon: "time-outline",
     route: "/history",
   },
-  { id: "goals", label: "As minhas metas", icon: "flag-outline" },
+  {
+    id: "goals",
+    label: "As minhas metas",
+    icon: "flag-outline",
+    route: "/goals",
+  },
   {
     id: "notifications",
     label: "Notificações",
@@ -40,6 +45,7 @@ const MENU_OPTIONS: MenuOption[] = [
     id: "about",
     label: "Sobre a aplicação",
     icon: "information-circle-outline",
+    route: "/about",
   },
 ];
 
