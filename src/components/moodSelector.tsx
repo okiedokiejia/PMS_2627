@@ -1,29 +1,6 @@
 import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
 import { MaterialDesignIcons } from "@react-native-vector-icons/material-design-icons";
-
-// Opções de humor (1 = Muito mal, 5 = Muito bem)
-const MOODS = [
-  {
-    value: 1,
-    label: "Muito mal",
-    icon: "emoticon-frown-outline",
-    color: "#D9534F",
-  },
-  { value: 2, label: "Mal", icon: "emoticon-sad-outline", color: "#E07A3F" },
-  {
-    value: 3,
-    label: "Razoável",
-    icon: "emoticon-neutral-outline",
-    color: "#E3C93B",
-  },
-  { value: 4, label: "Bem", icon: "emoticon-happy-outline", color: "#9CC26A" },
-  {
-    value: 5,
-    label: "Muito bem",
-    icon: "emoticon-excited-outline",
-    color: "#5DB847",
-  },
-] as const;
+import { MOODS } from "../lib/moods";
 
 type MoodSelectorProps = {
   selectedMood: number | null;

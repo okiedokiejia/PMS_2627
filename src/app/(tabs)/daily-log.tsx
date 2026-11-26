@@ -21,6 +21,7 @@ import { getFormattedToday } from "../../lib/date";
 import { getTodayLog, saveTodayLog, type Answer } from "../../lib/dailyLogs";
 import { styles } from "../../styles/tabs/daily-log.styles";
 import { useTodayMood } from "../../context/todayMoodContext";
+import { STRESS_LABELS } from "../../lib/logLabels";
 
 const ANSWER_OPTIONS = [
   { value: "yes", label: "Sim" },
@@ -31,14 +32,6 @@ const ANSWER_OPTIONS = [
 const HELP_OPTIONS = [
   { value: "yes", label: "Sim" },
   { value: "no", label: "Não" },
-] as const;
-
-const STRESS_LABELS = [
-  "Muito baixo",
-  "Baixo",
-  "Moderado",
-  "Alto",
-  "Muito alto",
 ] as const;
 
 // Número máximo de caracteres da nota
