@@ -8,9 +8,9 @@ import {
 } from "react-native";
 import { Ionicons } from "@react-native-vector-icons/ionicons";
 import { router } from "expo-router";
-import { supabase } from "../../lib/supabase";
-import CustomAlert from "../../components/customAlert";
-import { styles } from "../../styles/tabs/profile.styles";
+import { supabase } from "../lib/supabase";
+import CustomAlert from "../components/customAlert";
+import { styles } from "../styles/tabs/profile.styles";
 
 type IconName = ComponentProps<typeof Ionicons>["name"];
 
@@ -250,4 +250,3 @@ export default function Profile() {
     </View>
   );
 }
-

@@ -12,7 +12,7 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { styles } from "../../styles/tabs/chatbot.styles"; 
+import { styles } from "../../styles/tabs/chatbot.styles";
 
 type ChatIconName =
   | "leaf-outline"
@@ -131,7 +131,8 @@ export default function CaregiverChatScreen() {
       const data = await response.json();
       if (!response.ok) {
         throw new Error(
-          data.error || "Não foi possível contactar o teu assistente de apoio neste momento."
+          data.error ||
+            "Não foi possível contactar o teu assistente de apoio neste momento.",
         );
       }
 
@@ -149,7 +150,7 @@ export default function CaregiverChatScreen() {
     } catch (err) {
       setError(
         (err as Error).message ||
-          "Algo correu mal. Respira fundo e tenta novamente."
+          "Algo correu mal. Respira fundo e tenta novamente.",
       );
     } finally {
       setIsLoading(false);
@@ -161,10 +162,7 @@ export default function CaregiverChatScreen() {
 
     return (
       <View
-        style={[
-          styles.messageRow,
-          isUser ? styles.userRow : styles.modelRow,
-        ]}
+        style={[styles.messageRow, isUser ? styles.userRow : styles.modelRow]}
       >
         {!isUser && (
           <View style={styles.avatarBadge}>
@@ -208,11 +206,13 @@ export default function CaregiverChatScreen() {
         <ChatIcon name="heart-outline" size={30} color="#5886D2" />
       </View>
 
-      <Text style={styles.welcomeTitle}>Não tens de enfrentar tudo sozinho/a</Text>
+      <Text style={styles.welcomeTitle}>
+        Não tens de enfrentar tudo sozinho/a
+      </Text>
       <Text style={styles.welcomeSubtitle}>
-        Este é um espaço tranquilo e sem julgamentos. Partilha como está a correr
-        o teu dia, desabafa quando as coisas forem difíceis ou simplesmente faz
-        uma pausa.
+        Este é um espaço tranquilo e sem julgamentos. Partilha como está a
+        correr o teu dia, desabafa quando as coisas forem difíceis ou
+        simplesmente faz uma pausa.
       </Text>
 
       <Text style={styles.promptsLabel}>Não sabes por onde começar?</Text>
@@ -237,7 +237,7 @@ export default function CaregiverChatScreen() {
 
   return (
     <SafeAreaView style={styles.safeArea} edges={["top", "bottom"]}>
-      <StatusBar barStyle="dark-content"  />
+      <StatusBar barStyle="dark-content" />
 
       {/* Warm Header */}
       <View style={styles.header}>
@@ -342,4 +342,3 @@ export default function CaregiverChatScreen() {
     </SafeAreaView>
   );
 }
-

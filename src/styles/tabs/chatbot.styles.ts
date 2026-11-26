@@ -255,7 +255,7 @@ export const styles = StyleSheet.create({
     color: "#2B332F",
     maxHeight: 110,
     paddingTop: 6,
-    paddingBottom:  6,
+    paddingBottom: 6,
   },
   sendButton: {
     width: 36,

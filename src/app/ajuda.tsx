@@ -6,19 +6,19 @@ import {
   TouchableOpacity,
   ScrollView,
   Image,
-  type ImageSourcePropType
+  type ImageSourcePropType,
 } from "react-native";
 import { router } from "expo-router";
 import * as Linking from "expo-linking";
 import { Ionicons } from "@react-native-vector-icons/ionicons";
-import CustomAlert from "../../components/customAlert";
-import { styles } from "../../styles/tabs/resources.styles";
+import CustomAlert from "../components/customAlert";
+import { styles } from "../styles/tabs/resources.styles";
 
 type Contact = {
   id: string;
   title: string;
   subtitle: string;
-  icon?: ComponentProps<typeof Ionicons>["name"]
+  icon?: ComponentProps<typeof Ionicons>["name"];
   image?: ImageSourcePropType;
   iconColor: string;
   iconBackground: string;
@@ -30,7 +30,7 @@ const CONTACTS: Contact[] = [
     id: "sns24",
     title: "SNS 24",
     subtitle: "808 24 24 24",
-    image: require("../../../assets/Images/SNS_Logo.png"),
+    image: require("../../assets/Images/SNS_Logo.png"),
     iconColor: "#4CAF50",
     iconBackground: "#E8F5E9",
     phone: "808242424",
@@ -75,11 +75,7 @@ export default function Ajuda() {
   const handleCall = async (contact: Contact) => {
     // Apoio emocional ainda sem página
     if (!contact.phone) {
-      showAlert(
-        "Em breve",
-        "?",
-        "info",
-      );
+      showAlert("Em breve", "?", "info");
       return;
     }
 
@@ -136,11 +132,19 @@ export default function Ajuda() {
                 { backgroundColor: contact.iconBackground },
               ]}
             >
-                {contact.image ? (
-                    <Image source={contact.image} style={styles.iconImage} resizeMode="contain" />
-                ) : (
-                    <Ionicons name={contact.icon!} size={24} color={contact.iconColor} />
-                )}
+              {contact.image ? (
+                <Image
+                  source={contact.image}
+                  style={styles.iconImage}
+                  resizeMode="contain"
+                />
+              ) : (
+                <Ionicons
+                  name={contact.icon!}
+                  size={24}
+                  color={contact.iconColor}
+                />
+              )}
             </View>
 
             <View style={styles.cardText}>
@@ -186,4 +190,3 @@ export default function Ajuda() {
     </View>
   );
 }
-
