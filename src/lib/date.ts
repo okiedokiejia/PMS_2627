@@ -53,3 +53,20 @@ export const MONTH_NAMES = [
   "nov",
   "dez",
 ];
+
+// Data de um registo para mostrar no histórico
+// (ex.: "Hoje, 26 de nov", "Ontem, 25 de nov", "Seg, 23 de nov")
+export function formatLogDate(dateString: string) {
+  const date = parseDateString(dateString);
+  const dayAndMonth = `${date.getDate()} de ${MONTH_NAMES[date.getMonth()]}`;
+
+  if (dateString === getTodayDateString()) {
+    return `Hoje, ${dayAndMonth}`;
+  }
+
+  if (dateString === getDateStringDaysAgo(1)) {
+    return `Ontem, ${dayAndMonth}`;
+  }
+
+  return `${WEEKDAY_NAMES[date.getDay()]}, ${dayAndMonth}`;
+}

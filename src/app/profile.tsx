@@ -19,12 +19,18 @@ type MenuOption = {
   id: string;
   label: string;
   icon: IconName;
+  route?: "/history";
 };
 
 // Opções do menu (páginas ainda por implementar)
 const MENU_OPTIONS: MenuOption[] = [
   { id: "edit", label: "Editar dados pessoais", icon: "person-outline" },
-  { id: "history", label: "Histórico de atividades", icon: "time-outline" },
+  {
+    id: "history",
+    label: "Histórico de atividades",
+    icon: "time-outline",
+    route: "/history",
+  },
   { id: "goals", label: "As minhas metas", icon: "flag-outline" },
   {
     id: "notifications",
@@ -101,6 +107,10 @@ export default function Profile() {
 
   // Informa que a página selecionada ainda não está disponível
   const handleOptionPress = (option: MenuOption) => {
+    if (option.route) {
+      router.push(option.route);
+      return;
+    }
     setAlertData({
       visible: true,
       title: "Em breve",
