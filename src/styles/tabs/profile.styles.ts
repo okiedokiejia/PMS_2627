@@ -1,3 +1,4 @@
+
 import { StyleSheet } from "react-native";
 
 export const styles = StyleSheet.create({
@@ -6,29 +7,57 @@ export const styles = StyleSheet.create({
     backgroundColor: "#FFFFFF",
   },
 
-  container: {
-    flexGrow: 1,
-    paddingHorizontal: 25,
-    paddingTop: 115,
-    paddingBottom: 40,
+  // Cabeçalho fixo
+  header: {
+    height: 110,
+    paddingTop: 45,
+    paddingHorizontal: 15,
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: "#FFFFFF",
   },
 
   backButton: {
-    position: "absolute",
-    top: 55,
-    left: 15,
-    zIndex: 1,
-    padding: 10,
+    padding: 7,
+    marginRight: 8,
   },
 
   backTitle: {
-    position: "absolute",
-    top: 68,
-    left: 65,
-    zIndex: 1,
+    flex: 1,
     fontSize: 17,
     fontWeight: "600",
     color: "#000000",
+  },
+
+  helpButton: {
+    backgroundColor: "#FCE9E7",
+    borderWidth: 1,
+    borderColor: "#E8A49D",
+    borderRadius: 20,
+    paddingVertical: 7,
+    paddingHorizontal: 15,
+    marginRight: 10,
+  },
+
+  helpButtonText: {
+    fontSize: 13,
+    fontWeight: "600",
+    color: "#C66F68",
+  },
+
+  profileButton: {
+    width: 36,
+    height: 36,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+
+  // Conteúdo
+  container: {
+    flexGrow: 1,
+    paddingHorizontal: 25,
+    paddingTop: 20,
+    paddingBottom: 40,
   },
 
   userInfo: {
@@ -46,6 +75,13 @@ export const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     marginBottom: 12,
+    overflow: "hidden",
+  },
+
+  avatarImage: {
+    width: "100%",
+    height: "100%",
+    borderRadius: 45,
   },
 
   avatarText: {

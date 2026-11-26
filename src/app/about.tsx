@@ -1,6 +1,8 @@
+
 import { View, Text, ScrollView, TouchableOpacity } from "react-native";
 import { router } from "expo-router";
 import { Ionicons } from "@react-native-vector-icons/ionicons";
+import ProfileAvatar from "../components/profileAvatar";
 import { styles } from "../styles/tabs/about.styles";
 
 export default function About() {
@@ -14,13 +16,29 @@ export default function About() {
             router.canGoBack() ? router.back() : router.replace("/profile")
           }
         >
-          <Ionicons name="arrow-back" size={30} color="#000000" />
+          <Ionicons name="arrow-back" size={26} color="#222222" />
         </TouchableOpacity>
 
         <Text style={styles.backTitle}>Sobre a aplicação</Text>
+
+        <TouchableOpacity
+          style={styles.helpButton}
+          onPress={() => router.push("/ajuda")}
+          activeOpacity={0.75}
+        >
+          <Text style={styles.helpButtonText}>Ajuda</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          style={styles.profileButton}
+          onPress={() => router.push("/profile")}
+          activeOpacity={0.75}
+        >
+          <ProfileAvatar size={34} />
+        </TouchableOpacity>
       </View>
 
-      {/* APENAS ESTA PARTE FAZ SCROLL */}
+      {/* CONTEÚDO COM SCROLL */}
       <ScrollView
         style={styles.scrollView}
         contentContainerStyle={styles.container}
@@ -41,6 +59,7 @@ export default function About() {
         {/* MISSÃO */}
         <View style={styles.card}>
           <View style={styles.sectionHeader}>
+            <Ionicons name="heart-outline" size={23} color="#5886D2" />
             <Text style={styles.sectionTitle}>A nossa missão</Text>
           </View>
 

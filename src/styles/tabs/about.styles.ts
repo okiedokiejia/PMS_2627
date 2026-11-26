@@ -7,6 +7,7 @@ export const styles = StyleSheet.create({
     backgroundColor: "#FFFFFF",
   },
 
+  // Cabeçalho fixo
   header: {
     height: 110,
     paddingTop: 45,
@@ -17,16 +18,41 @@ export const styles = StyleSheet.create({
   },
 
   backButton: {
-    padding: 10,
+    padding: 7,
+    marginRight: 8,
   },
 
   backTitle: {
+    flex: 1,
     fontSize: 17,
     fontWeight: "600",
     color: "#000000",
-    marginLeft: 10,
   },
 
+  helpButton: {
+    backgroundColor: "#FCE9E7",
+    borderWidth: 1,
+    borderColor: "#E8A49D",
+    borderRadius: 20,
+    paddingVertical: 7,
+    paddingHorizontal: 15,
+    marginRight: 10,
+  },
+
+  helpButtonText: {
+    fontSize: 13,
+    fontWeight: "600",
+    color: "#C66F68",
+  },
+
+  profileButton: {
+    width: 36,
+    height: 36,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+
+  // ScrollView
   scrollView: {
     flex: 1,
   },

@@ -1,5 +1,12 @@
+
 import { useCallback, useRef, useState, type ComponentProps } from "react";
-import { View, Text, TouchableOpacity, ScrollView, Image } from "react-native";
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  ScrollView,
+  Image,
+} from "react-native";
 import { Ionicons } from "@react-native-vector-icons/ionicons";
 import { router, useFocusEffect } from "expo-router";
 import { supabase } from "../lib/supabase";
@@ -8,7 +15,6 @@ import { styles } from "../styles/tabs/profile.styles";
 
 type IconName = ComponentProps<typeof Ionicons>["name"];
 
-// Opção do menu do perfil
 type MenuOption = {
   id: string;
   label: string;
@@ -16,7 +22,6 @@ type MenuOption = {
   route?: "/history" | "/edit-profile" | "/goals" | "/about";
 };
 
-// Opções do menu
 const MENU_OPTIONS: MenuOption[] = [
   {
     id: "edit",
@@ -49,7 +54,6 @@ const MENU_OPTIONS: MenuOption[] = [
   },
 ];
 
-// Estado do alerta
 type AlertState = {
   visible: boolean;
   title: string;
@@ -59,13 +63,10 @@ type AlertState = {
   onConfirm?: () => void;
 };
 
-// Iniciais do nome para o avatar
 function getInitials(name: string) {
   const parts = name.trim().split(/\s+/).filter(Boolean);
 
-  if (parts.length === 0) {
-    return "";
-  }
+  if (parts.length === 0) return "";
 
   const first = parts[0][0];
   const last = parts.length > 1 ? parts[parts.length - 1][0] : "";
@@ -74,15 +75,12 @@ function getInitials(name: string) {
 }
 
 export default function Profile() {
-  // Dados da conta autenticada
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
 
-  // Indica se a conta já foi apagada
   const accountDeleted = useRef(false);
 
-  // Estado do alerta
   const [alertData, setAlertData] = useState<AlertState>({
     visible: false,
     title: "",
@@ -90,7 +88,6 @@ export default function Profile() {
     type: "info",
   });
 
-  // Fecha o alerta
   const closeAlert = () => {
     setAlertData((current) => ({ ...current, visible: false }));
 
@@ -99,7 +96,6 @@ export default function Profile() {
     }
   };
 
-  // Carrega os dados sempre que o perfil fica visível
   useFocusEffect(
     useCallback(() => {
       const loadUser = async () => {
@@ -114,20 +110,24 @@ export default function Profile() {
         const fullName = user.user_metadata?.full_name ?? "";
 
         setName(fullName.trim() || user.email?.split("@")[0] || "Utilizador");
-
         setEmail(user.email ?? "");
+
         const avatarPath = user.user_metadata?.avatar_path;
 
         if (avatarPath) {
-          const { data, error } = await supabase.storage
-            .from("profile-photos")
-            .createSignedUrl(avatarPath, 3600);
+          const { data: signedData, error: signedError } =
+            await supabase.storage
+              .from("profile-photos")
+              .createSignedUrl(avatarPath, 3600);
 
-          if (error) {
-            console.error("Erro ao carregar fotografia:", error.message);
+          if (signedError) {
+            console.error(
+              "Erro ao carregar fotografia:",
+              signedError.message,
+            );
             setAvatarUrl(null);
           } else {
-            setAvatarUrl(data.signedUrl);
+            setAvatarUrl(signedData.signedUrl);
           }
         } else {
           setAvatarUrl(null);
@@ -138,7 +138,6 @@ export default function Profile() {
     }, []),
   );
 
-  // Informa que a página selecionada ainda não está disponível
   const handleOptionPress = (option: MenuOption) => {
     if (option.route) {
       router.push(option.route);
@@ -153,7 +152,6 @@ export default function Profile() {
     });
   };
 
-  // Terminar sessão
   const handleLogout = () => {
     setAlertData({
       visible: true,
@@ -184,7 +182,6 @@ export default function Profile() {
     });
   };
 
-  // Apagar conta
   const handleDeleteAccount = () => {
     setAlertData({
       visible: true,
@@ -197,7 +194,6 @@ export default function Profile() {
     });
   };
 
-  // Chama a função delete_own_account no Supabase
   const deleteAccount = async () => {
     closeAlert();
 
@@ -217,7 +213,6 @@ export default function Profile() {
       return;
     }
 
-    // Limpa apenas a sessão guardada no dispositivo
     await supabase.auth.signOut({ scope: "local" });
     accountDeleted.current = true;
 
@@ -231,17 +226,27 @@ export default function Profile() {
 
   return (
     <View style={styles.screen}>
-      {/* BOTÃO VOLTAR */}
-      <TouchableOpacity
-        style={styles.backButton}
-        onPress={() =>
-          router.canGoBack() ? router.back() : router.replace("/home")
-        }
-      >
-        <Ionicons name="arrow-back" size={30} color="#000000" />
-      </TouchableOpacity>
+      {/* CABEÇALHO FIXO */}
+      <View style={styles.header}>
+        <TouchableOpacity
+          style={styles.backButton}
+          onPress={() =>
+            router.canGoBack() ? router.back() : router.replace("/home")
+          }
+        >
+          <Ionicons name="arrow-back" size={26} color="#222222" />
+        </TouchableOpacity>
 
-      <Text style={styles.backTitle}>Perfil</Text>
+        <Text style={styles.backTitle}>Perfil</Text>
+
+        <TouchableOpacity
+          style={styles.helpButton}
+          onPress={() => router.push("/ajuda")}
+          activeOpacity={0.75}
+        >
+          <Text style={styles.helpButtonText}>Ajuda</Text>
+        </TouchableOpacity>
+      </View>
 
       <ScrollView
         contentContainerStyle={styles.container}
@@ -251,14 +256,7 @@ export default function Profile() {
         <View style={styles.userInfo}>
           <View style={styles.avatar}>
             {avatarUrl ? (
-              <Image
-                source={{ uri: avatarUrl }}
-                style={{
-                  width: "100%",
-                  height: "100%",
-                  borderRadius: 45,
-                }}
-              />
+              <Image source={{ uri: avatarUrl }} style={styles.avatarImage} />
             ) : name ? (
               <Text style={styles.avatarText}>{getInitials(name)}</Text>
             ) : (
@@ -307,7 +305,6 @@ export default function Profile() {
         </TouchableOpacity>
       </ScrollView>
 
-      {/* ALERTA */}
       <CustomAlert
         visible={alertData.visible}
         title={alertData.title}

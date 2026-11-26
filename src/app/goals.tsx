@@ -10,137 +10,190 @@ import {
 import { router, useFocusEffect } from "expo-router";
 import { Ionicons } from "@react-native-vector-icons/ionicons";
 import { supabase } from "../lib/supabase";
+import ProfileAvatar from "../components/profileAvatar";
+import CustomAlert from "../components/customAlert";
 import { styles } from "../styles/tabs/goals.styles";
 
-type GoalLog = {
-  log_date: string;
-  self_time: string | null;
-  slept_well: string | null;
+type Goal = {
+  id: string;
+  title: string;
 };
 
-function formatDate(date: Date) {
+type AlertType = "success" | "error" | "info";
+
+const GOALS: Goal[] = [
+  {
+    id: "daily_log",
+    title: "Registar o meu dia todos os dias",
+  },
+  {
+    id: "breathing",
+    title: "Fazer um exercício de respiração num dia",
+  },
+  {
+    id: "trusted_person",
+    title: "Falar com alguém de confiança",
+  },
+  {
+    id: "read_resource",
+    title: "Ler um recurso",
+  },
+  {
+    id: "chatbot",
+    title: "Conversar 2 horas com o chatbot na semana",
+  },
+];
+
+// Devolve a segunda-feira da semana atual.
+function getWeekStart() {
+  const date = new Date();
+  const day = date.getDay();
+  const difference = day === 0 ? 6 : day - 1;
+
+  date.setDate(date.getDate() - difference);
+
   const year = date.getFullYear();
   const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
+  const dayOfMonth = String(date.getDate()).padStart(2, "0");
 
-  return `${year}-${month}-${day}`;
+  return `${year}-${month}-${dayOfMonth}`;
 }
 
-const WEEKLY_TARGET = 5;
-
 export default function Goals() {
-  const [logs, setLogs] = useState<GoalLog[]>([]);
+  const [selectedGoals, setSelectedGoals] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
   const [error, setError] = useState(false);
+
+  const [alertData, setAlertData] = useState<{
+    visible: boolean;
+    title: string;
+    message: string;
+    type: AlertType;
+  }>({
+    visible: false,
+    title: "",
+    message: "",
+    type: "info",
+  });
+
+  const showAlert = (
+    title: string,
+    message: string,
+    type: AlertType,
+  ) => {
+    setAlertData({
+      visible: true,
+      title,
+      message,
+      type,
+    });
+  };
+
+  // Carregar as metas guardadas para a semana atual.
+  const loadGoals = useCallback(async () => {
+    setLoading(true);
+    setError(false);
+
+    try {
+      const {
+        data: { user },
+        error: userError,
+      } = await supabase.auth.getUser();
+
+      if (userError) throw userError;
+      if (!user) throw new Error("Utilizador não autenticado.");
+
+      const { data, error: goalsError } = await supabase
+        .from("weekly_goals")
+        .select("selected_goals")
+        .eq("user_id", user.id)
+        .eq("week_start", getWeekStart())
+        .maybeSingle();
+
+      if (goalsError) throw goalsError;
+
+      setSelectedGoals(data?.selected_goals ?? []);
+    } catch (error) {
+      console.error("Erro ao carregar metas:", error);
+      setError(true);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
 
   useFocusEffect(
     useCallback(() => {
-      const loadLogs = async () => {
-        setLoading(true);
-        setError(false);
-
-        try {
-          const today = new Date();
-          const startDate = new Date();
-          startDate.setDate(today.getDate() - 6);
-
-          const { data, error } = await supabase
-            .from("daily_logs")
-            .select("log_date, self_time, slept_well")
-            .gte("log_date", formatDate(startDate))
-            .lte("log_date", formatDate(today))
-            .order("log_date", { ascending: true });
-
-          if (error) {
-            throw error;
-          }
-
-          setLogs(data ?? []);
-        } catch (error) {
-          console.error("Erro ao carregar metas:", error);
-          setError(true);
-        } finally {
-          setLoading(false);
-        }
-      };
-
-      void loadLogs();
-    }, []),
+      void loadGoals();
+    }, [loadGoals]),
   );
 
-  const selfTimeDays = logs.filter(
-    (log) => log.self_time === "yes",
-  ).length;
+  // Selecionar ou desselecionar uma meta.
+  const toggleGoal = (goalId: string) => {
+    if (selectedGoals.includes(goalId)) {
+      setSelectedGoals((current) =>
+        current.filter((id) => id !== goalId),
+      );
+      return;
+    }
 
-  const sleepDays = logs.filter(
-    (log) => log.slept_well === "yes",
-  ).length;
+    if (selectedGoals.length >= 3) {
+      showAlert(
+        "Limite de metas",
+        "Só podes selecionar até 3 metas por semana.",
+        "info",
+      );
+      return;
+    }
 
-  const getPercentage = (completed: number) =>
-    Math.min((completed / WEEKLY_TARGET) * 100, 100);
+    setSelectedGoals((current) => [...current, goalId]);
+  };
 
-  const renderGoal = (
-    icon: "cafe-outline" | "moon-outline",
-    title: string,
-    description: string,
-    completed: number,
-    color: string,
-  ) => {
-    const percentage = getPercentage(completed);
-    const reached = completed >= WEEKLY_TARGET;
+  // Guardar as metas selecionadas no Supabase.
+  const handleSave = async () => {
+    setSaving(true);
 
-    return (
-      <View style={styles.goalCard}>
-        <View style={styles.goalHeader}>
-          <View style={[styles.goalIcon, { backgroundColor: `${color}18` }]}>
-            <Ionicons name={icon} size={25} color={color} />
-          </View>
+    try {
+      const {
+        data: { user },
+        error: userError,
+      } = await supabase.auth.getUser();
 
-          <View style={styles.goalInfo}>
-            <Text style={styles.goalTitle}>{title}</Text>
-            <Text style={styles.goalDescription}>{description}</Text>
-          </View>
-        </View>
+      if (userError) throw userError;
+      if (!user) throw new Error("Utilizador não autenticado.");
 
-        <View style={styles.progressInfo}>
-          <Text style={styles.progressText}>
-            {completed}/{WEEKLY_TARGET} dias
-          </Text>
+      const { error: saveError } = await supabase
+        .from("weekly_goals")
+        .upsert(
+          {
+            user_id: user.id,
+            week_start: getWeekStart(),
+            selected_goals: selectedGoals,
+            updated_at: new Date().toISOString(),
+          },
+          {
+            onConflict: "user_id,week_start",
+          },
+        );
 
-          <Text style={styles.progressPercentage}>
-            {Math.round(percentage)}%
-          </Text>
-        </View>
+      if (saveError) throw saveError;
 
-        <View style={styles.progressBackground}>
-          <View
-            style={[
-              styles.progressFill,
-              {
-                width: `${percentage}%`,
-                backgroundColor: color,
-              },
-            ]}
-          />
-        </View>
+      showAlert(
+        "Metas guardadas!",
+        "As tuas metas para esta semana foram guardadas com sucesso.",
+        "success",
+      );
+    } catch (error) {
+      console.error("Erro ao guardar metas:", error);
 
-        <View style={styles.goalFooter}>
-          <Ionicons
-            name={reached ? "checkmark-circle" : "information-circle-outline"}
-            size={16}
-            color={reached ? "#4E8A2E" : "#777777"}
-          />
-
-          <Text
-            style={[styles.goalFooterText, reached && styles.completedText]}
-          >
-            {reached
-              ? "Objetivo semanal alcançado!"
-              : "Continua a cuidar de ti, ao teu ritmo."}
-          </Text>
-        </View>
-      </View>
-    );
+      showAlert(
+        "Erro ao guardar",
+        "Não foi possível guardar as tuas metas. Verifica a ligação e tenta novamente.",
+        "error",
+      );
+    } finally {
+      setSaving(false);
+    }
   };
 
   return (
@@ -150,40 +203,41 @@ export default function Goals() {
         <TouchableOpacity
           style={styles.backButton}
           onPress={() =>
-            router.canGoBack() ? router.back() : router.replace("/profile")
+            router.canGoBack()
+              ? router.back()
+              : router.replace("/profile")
           }
         >
-          <Ionicons name="arrow-back" size={30} color="#000000" />
+          <Ionicons name="arrow-back" size={26} color="#222222" />
         </TouchableOpacity>
 
-        <Text style={styles.backTitle}>As minhas metas</Text>
+        <Text style={styles.headerTitle}>Metas</Text>
+
+        <TouchableOpacity
+          style={styles.helpButton}
+          onPress={() => router.push("/ajuda")}
+          activeOpacity={0.75}
+        >
+          <Text style={styles.helpButtonText}>Ajuda</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          style={styles.profileButton}
+          onPress={() => router.push("/profile")}
+          activeOpacity={0.75}
+        >
+          <ProfileAvatar size={34} />
+        </TouchableOpacity>
       </View>
 
-      {/* APENAS ESTA PARTE FAZ SCROLL */}
+      {/* CONTEÚDO COM SCROLL */}
       <ScrollView
-        style={styles.scrollView}
         contentContainerStyle={styles.container}
         showsVerticalScrollIndicator={false}
       >
-        <View style={styles.intro}>
-          <View style={styles.introIcon}>
-            <Ionicons name="heart-outline" size={30} color="#5886D2" />
-          </View>
-
-          <Text style={styles.introTitle}>
-            Não te esqueças de cuidar de ti.
-          </Text>
-
-          <Text style={styles.introText}>
-            Pequenos momentos de autocuidado também fazem a diferença. Acompanha
-            os teus hábitos e dá valor a cada pequeno passo.
-          </Text>
-        </View>
-
-        <View style={styles.sectionHeader}>
-          <Text style={styles.sectionTitle}>Objetivos semanais</Text>
-          <Text style={styles.periodLabel}>Últimos 7 dias</Text>
-        </View>
+        <Text style={styles.introText}>
+          Escolhe até 3 metas para esta semana. Pequenos passos também contam.
+        </Text>
 
         {loading ? (
           <View style={styles.centered}>
@@ -191,70 +245,112 @@ export default function Goals() {
           </View>
         ) : error ? (
           <View style={styles.centered}>
-            <Ionicons name="cloud-offline-outline" size={40} color="#C0533A" />
+            <Ionicons
+              name="cloud-offline-outline"
+              size={38}
+              color="#C0533A"
+            />
 
-            <Text style={styles.emptyText}>
-              Não foi possível carregar as tuas metas. Verifica a ligação e
-              tenta novamente.
+            <Text style={styles.errorText}>
+              Não foi possível carregar as tuas metas.
             </Text>
 
             <TouchableOpacity
               style={styles.retryButton}
-              onPress={() => router.replace("/goals")}
+              onPress={() => void loadGoals()}
             >
-              <Text style={styles.retryButtonText}>Tentar novamente</Text>
+              <Text style={styles.retryButtonText}>
+                Tentar novamente
+              </Text>
             </TouchableOpacity>
           </View>
         ) : (
           <>
-            {renderGoal(
-              "cafe-outline",
-              "Dedicar tempo a mim",
-              "Reservar momentos para fazer algo por ti.",
-              selfTimeDays,
-              "#5886D2",
-            )}
+            <View style={styles.goalsList}>
+              {GOALS.map((goal) => {
+                const selected = selectedGoals.includes(goal.id);
 
-            {renderGoal(
-              "moon-outline",
-              "Cuidar do meu descanso",
-              "Dar prioridade ao descanso e ao sono.",
-              sleepDays,
-              "#8A72B8",
-            )}
+                return (
+                  <TouchableOpacity
+                    key={goal.id}
+                    style={[
+                      styles.goalCard,
+                      selected && styles.goalCardSelected,
+                    ]}
+                    onPress={() => toggleGoal(goal.id)}
+                    activeOpacity={0.75}
+                  >
+                    <View
+                      style={[
+                        styles.checkbox,
+                        selected && styles.checkboxSelected,
+                      ]}
+                    >
+                      {selected && (
+                        <Ionicons
+                          name="checkmark"
+                          size={18}
+                          color="#FFFFFF"
+                        />
+                      )}
+                    </View>
 
-            {logs.length === 0 && (
-              <View style={styles.emptyCard}>
-                <Ionicons name="calendar-outline" size={30} color="#5886D2" />
+                    <Text
+                      style={[
+                        styles.goalText,
+                        selected && styles.goalTextSelected,
+                      ]}
+                    >
+                      {goal.title}
+                    </Text>
+                  </TouchableOpacity>
+                );
+              })}
+            </View>
 
-                <Text style={styles.emptyTitle}>
-                  Ainda não tens registos esta semana.
-                </Text>
-
-                <Text style={styles.emptyText}>
-                  Regista o teu dia para começares a acompanhar os teus hábitos
-                  e o teu progresso.
-                </Text>
-
-                <TouchableOpacity
-                  style={styles.registerButton}
-                  onPress={() => router.navigate("/daily-log")}
-                >
-                  <Text style={styles.registerButtonText}>
-                    Registar o meu dia
-                  </Text>
-                </TouchableOpacity>
-              </View>
-            )}
-
-            <Text style={styles.note}>
-              O progresso é calculado automaticamente com base nas respostas dos
-              teus registos diários. Só os dias em que respondeste "Sim" contam
-              para estes objetivos.
+            <Text style={styles.selectionCount}>
+              {selectedGoals.length} de 3 selecionadas
             </Text>
           </>
         )}
       </ScrollView>
+
+      {/* BOTÃO FIXO NO FUNDO */}
+      {!loading && !error && (
+        <View style={styles.footer}>
+          <TouchableOpacity
+            style={[
+              styles.saveButton,
+              saving && styles.saveButtonDisabled,
+            ]}
+            onPress={handleSave}
+            disabled={saving}
+            activeOpacity={0.8}
+          >
+            {saving ? (
+              <ActivityIndicator color="#FFFFFF" />
+            ) : (
+              <Text style={styles.saveButtonText}>
+                Guardar metas
+              </Text>
+            )}
+          </TouchableOpacity>
+        </View>
+      )}
+
+      {/* CONFIRMAÇÕES PERSONALIZADAS */}
+      <CustomAlert
+        visible={alertData.visible}
+        title={alertData.title}
+        message={alertData.message}
+        type={alertData.type}
+        onClose={() =>
+          setAlertData((current) => ({
+            ...current,
+            visible: false,
+          }))
+        }
+      />
     </View>
   );
 }

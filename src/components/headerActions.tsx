@@ -1,6 +1,6 @@
 import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
-import { Ionicons } from "@react-native-vector-icons/ionicons";
 import { router } from "expo-router";
+import ProfileAvatar from "./profileAvatar";
 
 type HeaderActionsProps = {
   onHelpPress?: () => void;
@@ -27,7 +27,7 @@ export default function HeaderActions({
         onPress={onProfilePress ?? (() => router.push("/profile"))}
         activeOpacity={0.7}
       >
-        <Ionicons name="person-circle" size={42} color="#5886D2" />
+        <ProfileAvatar size={42} />
       </TouchableOpacity>
     </View>
   );

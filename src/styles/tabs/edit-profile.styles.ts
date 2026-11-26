@@ -14,28 +14,49 @@ export const styles = StyleSheet.create({
     backgroundColor: "#FFFFFF",
   },
 
+  // Cabeçalho fixo
+  header: {
+    height: 110,
+    paddingTop: 45,
+    paddingHorizontal: 15,
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: "#FFFFFF",
+  },
+
   backButton: {
-    position: "absolute",
-    top: 55,
-    left: 15,
-    zIndex: 1,
-    padding: 10,
+    padding: 7,
+    marginRight: 8,
   },
 
   backTitle: {
-    position: "absolute",
-    top: 68,
-    left: 65,
-    zIndex: 1,
+    flex: 1,
     fontSize: 17,
     fontWeight: "600",
     color: "#000000",
   },
 
+  helpButton: {
+    backgroundColor: "#FCE9E7",
+    borderWidth: 1,
+    borderColor: "#E8A49D",
+    borderRadius: 20,
+    paddingVertical: 7,
+    paddingHorizontal: 15,
+    marginRight: 10,
+  },
+
+  helpButtonText: {
+    fontSize: 13,
+    fontWeight: "600",
+    color: "#C66F68",
+  },
+
+  // Conteúdo
   container: {
     flexGrow: 1,
     paddingHorizontal: 25,
-    paddingTop: 125,
+    paddingTop: 20,
     paddingBottom: 40,
   },
 
@@ -73,6 +94,25 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: "600",
     color: "#5886D2",
+  },
+
+  removePhotoButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 7,
+    marginTop: 2,
+    padding: 8,
+  },
+
+  removePhotoButtonText: {
+    fontSize: 13,
+    fontWeight: "600",
+    color: "#C66F68",
+  },
+
+  photoButtonDisabled: {
+    opacity: 0.5,
   },
 
   inputSection: {
@@ -121,6 +161,10 @@ export const styles = StyleSheet.create({
     borderRadius: 30,
     alignItems: "center",
     marginTop: 15,
+  },
+
+  saveButtonDisabled: {
+    opacity: 0.65,
   },
 
   saveButtonText: {
