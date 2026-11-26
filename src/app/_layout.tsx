@@ -83,13 +83,6 @@ export default function RootLayout() {
       const parsedUrl = Linking.parse(normalizedUrl);
       const params = parsedUrl.queryParams;
 
-      console.log("========== DEEP LINK ==========");
-      console.log("URL RECEBIDO:", url?.split("?")[0].split("#")[0]);
-      console.log("PATH:", parsedUrl.path);
-      console.log("PARAMETROS:", Object.keys(params ?? {}));
-      console.log("TEM CODE:", typeof params?.code === "string");
-      console.log("TIPO:", params?.type);
-
       const code = params?.code;
       const accessToken = params?.access_token;
       const refreshToken = params?.refresh_token;
@@ -110,11 +103,9 @@ export default function RootLayout() {
 
       try {
         if (hasCode) {
-          console.log("A TENTAR TROCAR O CODE POR SESSAO...");
 
           const { error } = await supabase.auth.exchangeCodeForSession(code);
 
-          console.log("RESULTADO DA TROCA:", error?.message ?? "SUCESSO");
 
           if (error) {
             console.error("Erro ao validar código:", error.message);

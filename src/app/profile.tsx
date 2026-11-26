@@ -1,13 +1,7 @@
-import { useEffect, useRef, useState, type ComponentProps } from "react";
-import {
-  View,
-  Text,
-  TouchableOpacity,
-  ScrollView,
-  StyleSheet,
-} from "react-native";
+import { useCallback, useRef, useState, type ComponentProps } from "react";
+import { View, Text, TouchableOpacity, ScrollView, Image } from "react-native";
 import { Ionicons } from "@react-native-vector-icons/ionicons";
-import { router } from "expo-router";
+import { router, useFocusEffect } from "expo-router";
 import { supabase } from "../lib/supabase";
 import CustomAlert from "../components/customAlert";
 import { styles } from "../styles/tabs/profile.styles";
@@ -19,12 +13,17 @@ type MenuOption = {
   id: string;
   label: string;
   icon: IconName;
-  route?: "/history";
+  route?: "/history" | "/edit-profile";
 };
 
-// Opções do menu (páginas ainda por implementar)
+// Opções do menu
 const MENU_OPTIONS: MenuOption[] = [
-  { id: "edit", label: "Editar dados pessoais", icon: "person-outline" },
+  {
+    id: "edit",
+    label: "Editar dados pessoais",
+    icon: "person-outline",
+    route: "/edit-profile",
+  },
   {
     id: "history",
     label: "Histórico de atividades",
@@ -44,7 +43,7 @@ const MENU_OPTIONS: MenuOption[] = [
   },
 ];
 
-// Estado do alerta (com onConfirm passa a confirmação)
+// Estado do alerta
 type AlertState = {
   visible: boolean;
   title: string;
@@ -72,11 +71,12 @@ export default function Profile() {
   // Dados da conta autenticada
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
 
   // Indica se a conta já foi apagada
   const accountDeleted = useRef(false);
 
-  // Estado do alerta (informativo ou de confirmação)
+  // Estado do alerta
   const [alertData, setAlertData] = useState<AlertState>({
     visible: false,
     title: "",
@@ -84,7 +84,7 @@ export default function Profile() {
     type: "info",
   });
 
-  // Fecha o alerta (após apagar a conta, volta ao ecrã inicial)
+  // Fecha o alerta
   const closeAlert = () => {
     setAlertData((current) => ({ ...current, visible: false }));
 
@@ -93,27 +93,44 @@ export default function Profile() {
     }
   };
 
-  // Carrega o nome e o email da sessão atual
-  useEffect(() => {
-    const loadUser = async () => {
-      const { data, error } = await supabase.auth.getUser();
+  // Carrega os dados sempre que o perfil fica visível
+  useFocusEffect(
+    useCallback(() => {
+      const loadUser = async () => {
+        const { data, error } = await supabase.auth.getUser();
 
-      if (error || !data.user) {
-        router.replace("/");
-        return;
-      }
+        if (error || !data.user) {
+          router.replace("/");
+          return;
+        }
 
-      const user = data.user;
+        const user = data.user;
+        const fullName = user.user_metadata?.full_name ?? "";
 
-      const fullName = user.user_metadata?.full_name ?? "";
+        setName(fullName.trim() || user.email?.split("@")[0] || "Utilizador");
 
-      setName(fullName.trim() || user.email?.split("@")[0] || "Utilizador");
+        setEmail(user.email ?? "");
+        const avatarPath = user.user_metadata?.avatar_path;
 
-      setEmail(user.email ?? "");
-    };
+        if (avatarPath) {
+          const { data, error } = await supabase.storage
+            .from("profile-photos")
+            .createSignedUrl(avatarPath, 3600);
 
-    void loadUser();
-  }, []);
+          if (error) {
+            console.error("Erro ao carregar fotografia:", error.message);
+            setAvatarUrl(null);
+          } else {
+            setAvatarUrl(data.signedUrl);
+          }
+        } else {
+          setAvatarUrl(null);
+        }
+      };
+
+      void loadUser();
+    }, []),
+  );
 
   // Informa que a página selecionada ainda não está disponível
   const handleOptionPress = (option: MenuOption) => {
@@ -121,6 +138,7 @@ export default function Profile() {
       router.push(option.route);
       return;
     }
+
     setAlertData({
       visible: true,
       title: "Em breve",
@@ -129,8 +147,7 @@ export default function Profile() {
     });
   };
 
-  // Pede confirmação, termina a sessão e redireciona para o login
-
+  // Terminar sessão
   const handleLogout = () => {
     setAlertData({
       visible: true,
@@ -161,7 +178,7 @@ export default function Profile() {
     });
   };
 
-  // Pede confirmação e apaga a conta e os registos do utilizador
+  // Apagar conta
   const handleDeleteAccount = () => {
     setAlertData({
       visible: true,
@@ -182,6 +199,7 @@ export default function Profile() {
 
     if (error) {
       console.error("Erro ao apagar conta:", error.code, error.message);
+
       setAlertData({
         visible: true,
         title: "Erro ao apagar conta",
@@ -189,10 +207,11 @@ export default function Profile() {
           "Não foi possível apagar a conta. Verifique a ligação e tente novamente.",
         type: "error",
       });
+
       return;
     }
 
-    // A conta já não existe: limpa apenas a sessão guardada no dispositivo
+    // Limpa apenas a sessão guardada no dispositivo
     await supabase.auth.signOut({ scope: "local" });
     accountDeleted.current = true;
 
@@ -225,7 +244,16 @@ export default function Profile() {
         {/* AVATAR, NOME E EMAIL */}
         <View style={styles.userInfo}>
           <View style={styles.avatar}>
-            {name ? (
+            {avatarUrl ? (
+              <Image
+                source={{ uri: avatarUrl }}
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  borderRadius: 45,
+                }}
+              />
+            ) : name ? (
               <Text style={styles.avatarText}>{getInitials(name)}</Text>
             ) : (
               <Ionicons name="person" size={40} color="#5886D2" />
