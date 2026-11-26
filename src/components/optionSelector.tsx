@@ -47,7 +47,7 @@ const styles = StyleSheet.create({
 
   option: {
     borderWidth: 1.5,
-    borderColor: "#DDDDDD",
+    borderColor: "#5886D2",
     borderRadius: 20,
     paddingVertical: 8,
     paddingHorizontal: 18,
@@ -61,7 +61,7 @@ const styles = StyleSheet.create({
 
   label: {
     fontSize: 15,
-    color: "#333333",
+    color: "#5886D2",
   },
 
   labelSelected: {

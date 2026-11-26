@@ -16,7 +16,7 @@ export default function ActionCard({ title, onPress }: ActionCardProps) {
       <Ionicons
         name="arrow-forward"
         size={22}
-        color="#000000"
+        color="#FFFFFF"
         style={styles.arrow}
       />
     </TouchableOpacity>
@@ -27,7 +27,7 @@ const styles = StyleSheet.create({
   card: {
     flex: 1,
     minHeight: 100,
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#5886D2",
     borderWidth: 1,
     borderColor: "#E5E5E5",
     borderRadius: 20,
@@ -43,7 +43,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 16,
     fontWeight: "bold",
-    color: "#000000",
+    color: "#FFFFFF",
   },
 
   arrow: {
