@@ -22,6 +22,8 @@ import {
 } from "../../lib/resources";
 import { showToast } from "../../lib/toast";
 import { styles } from "../../styles/tabs/resource-detail.styles";
+import BackArrow from "../../components/backArrow";
+import { headerStyles } from "../../styles/header.styles";
 
 export default function ResourceDetail() {
   const insets = useSafeAreaInsets();
@@ -221,10 +223,10 @@ export default function ResourceDetail() {
       {/* CABEÇALHO FIXO */}
       <View style={styles.header}>
         <TouchableOpacity style={styles.backButton} onPress={goBack}>
-          <Ionicons name="arrow-back" size={26} color="#222222" />
+          <BackArrow />
         </TouchableOpacity>
 
-        <Text style={styles.backTitle}>Recurso</Text>
+        <Text style={[headerStyles.title, styles.backTitle]}>Recurso</Text>
 
         <HelpButton style={styles.helpButton} />
 

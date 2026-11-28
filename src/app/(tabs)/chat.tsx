@@ -14,6 +14,7 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import HeaderActions from "../../components/headerActions";
+import TabPageTitle from "../../components/tabPageTitle";
 import { styles } from "../../styles/tabs/chatbot.styles";
 
 type ChatIconName =
@@ -242,7 +243,7 @@ export default function CaregiverChatScreen() {
 
       {/* CABEÇALHO */}
       <View style={styles.pageHeader}>
-        <Text style={styles.pageTitle}>Conversar</Text>
+        <TabPageTitle title="Conversar" />
         <HeaderActions />
       </View>
 

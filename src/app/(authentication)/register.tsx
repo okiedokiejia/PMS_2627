@@ -20,6 +20,8 @@ import {
 } from "react-native";
 
 import { styles } from "../../styles/authentication/register.styles";
+import BackArrow from "../../components/backArrow";
+import { headerStyles } from "../../styles/header.styles";
 
 export default function Register() {
   // Estado dos campos de entrada
@@ -164,10 +166,10 @@ export default function Register() {
           style={styles.backButton}
           onPress={() => router.back()}
         >
-          <Ionicons name="arrow-back" size={30} color="#000000" />
+          <BackArrow />
         </TouchableOpacity>
 
-        <Text style={styles.backTitle}>Criar conta</Text>
+        <Text style={[headerStyles.title, styles.backTitle]}>Criar conta</Text>
 
         {/* LOGO */}
         <Image

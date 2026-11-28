@@ -20,6 +20,8 @@ import {
 } from "react-native";
 
 import { styles } from "../../styles/authentication/login.styles";
+import BackArrow from "../../components/backArrow";
+import { headerStyles } from "../../styles/header.styles";
 
 export default function Login() {
   const [email, setEmail] = useState("");
@@ -120,10 +122,10 @@ export default function Login() {
           style={styles.backButton}
           onPress={() => router.back()} 
         >
-          <Ionicons name="arrow-back" size={30} color="#000000" />
+          <BackArrow />
         </TouchableOpacity>
 
-        <Text style={styles.backTitle}>Entrar</Text>
+        <Text style={[headerStyles.title, styles.backTitle]}>Entrar</Text>
 
         {/* LOGO */}
         <Image

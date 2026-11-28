@@ -23,12 +23,9 @@ export const styles = StyleSheet.create({
 
   backTitle: {
     position: "absolute",
-    top: 68,
-    left: 65,
+    top: 64,
+    left: 62,
     zIndex: 1,
-    fontSize: 17,
-    fontWeight: "600",
-    color: "#000000",
   },
 
   banner: {

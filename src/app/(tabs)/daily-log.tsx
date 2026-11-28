@@ -11,6 +11,7 @@ import {
 } from "react-native";
 import { router, useFocusEffect } from "expo-router";
 import HeaderActions from "../../components/headerActions";
+import TabPageTitle from "../../components/tabPageTitle";
 import SectionCard from "../../components/sectionCard";
 import MoodSelector from "../../components/moodSelector";
 import LevelSelector from "../../components/levelSelector";
@@ -143,12 +144,17 @@ export default function DailyLog() {
       <View style={styles.savedContainer}>
         {/* CABEÇALHO */}
         <View style={styles.header}>
-          <Text style={styles.title}>Registar o dia</Text>
+          <TabPageTitle title="Registar o dia" />
           <HeaderActions />
         </View>
 
         <LogSavedMessage
-          onViewProgress={() => router.navigate("/progress")}
+          onViewProgress={() =>
+            router.navigate({
+              pathname: "/progress",
+              params: { from: "/daily-log" },
+            })
+          }
           onGoHome={() => router.navigate("/home")}
         />
       </View>
@@ -166,7 +172,7 @@ export default function DailyLog() {
       >
         {/* CABEÇALHO */}
         <View style={styles.header}>
-          <Text style={styles.title}>Registar o dia</Text>
+          <TabPageTitle title="Registar o dia" />
           <HeaderActions />
         </View>
 

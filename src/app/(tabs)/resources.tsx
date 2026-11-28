@@ -10,6 +10,7 @@ import {
 import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
 import { Ionicons } from "@react-native-vector-icons/ionicons";
 import HeaderActions from "../../components/headerActions";
+import TabPageTitle from "../../components/tabPageTitle";
 import {
   CATEGORIES,
   getCategory,
@@ -230,7 +231,7 @@ export default function Resources() {
     >
       {/* CABEÇALHO */}
       <View style={styles.header}>
-        <Text style={styles.title}>Recursos</Text>
+        <TabPageTitle title="Recursos" />
         <HeaderActions />
       </View>
 

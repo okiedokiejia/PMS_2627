@@ -18,11 +18,6 @@ export const styles = StyleSheet.create({
     paddingBottom: 15,
     backgroundColor: "#FAF8F5",
   },
-  pageTitle: {
-    fontSize: 24,
-    fontWeight: "bold",
-    color: "#000000",
-  },
   header: {
     flexDirection: "row",
     alignItems: "center",

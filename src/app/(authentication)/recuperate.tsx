@@ -3,7 +3,6 @@ import {
   useFonts,
   DancingScript_700Bold,
 } from "@expo-google-fonts/dancing-script";
-import { Ionicons } from "@react-native-vector-icons/ionicons";
 import { router, Link } from "expo-router";
 import { supabase } from "../../lib/supabase";
 import { getAuthErrorMessage } from "../../lib/authErrors";
@@ -21,6 +20,8 @@ import {
 } from "react-native";
 
 import { styles } from "../../styles/authentication/recuperate.styles";
+import BackArrow from "../../components/backArrow";
+import { headerStyles } from "../../styles/header.styles";
 
 export default function Recuperate() {
   const [email, setEmail] = useState("");
@@ -137,10 +138,10 @@ export default function Recuperate() {
             router.canGoBack() ? router.back() : router.replace("/index")
           }
         >
-          <Ionicons name="arrow-back" size={30} color="#000000" />
+          <BackArrow />
         </TouchableOpacity>
 
-        <Text style={styles.backTitle}>Recuperar conta</Text>
+        <Text style={[headerStyles.title, styles.backTitle]}>Recuperar conta</Text>
 
         {/* LOGO */}
         <Image

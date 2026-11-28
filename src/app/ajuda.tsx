@@ -13,6 +13,8 @@ import * as Linking from "expo-linking";
 import { Ionicons } from "@react-native-vector-icons/ionicons";
 import CustomAlert from "../components/customAlert";
 import { styles } from "../styles/tabs/ajuda.styles";
+import BackArrow from "../components/backArrow";
+import { headerStyles } from "../styles/header.styles";
 
 type Contact = {
   id: string;
@@ -99,10 +101,10 @@ export default function Ajuda() {
           router.canGoBack() ? router.back() : router.replace("/home")
         }
       >
-        <Ionicons name="arrow-back" size={30} color="#000000" />
+        <BackArrow />
       </TouchableOpacity>
 
-      <Text style={styles.backTitle}>Ajuda</Text>
+      <Text style={[headerStyles.title, styles.backTitle]}>Ajuda</Text>
 
       <ScrollView
         contentContainerStyle={styles.container}

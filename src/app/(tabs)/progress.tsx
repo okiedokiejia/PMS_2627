@@ -9,6 +9,7 @@ import {
 import { router, useFocusEffect } from "expo-router";
 import { Ionicons } from "@react-native-vector-icons/ionicons";
 import HeaderActions from "../../components/headerActions";
+import TabPageTitle from "../../components/tabPageTitle";
 import SegmentedControl from "../../components/segmentedControl";
 import StatCard from "../../components/statCard";
 import { getLogsSince, type DailyLog } from "../../lib/dailyLogs";
@@ -191,7 +192,7 @@ export default function Progress() {
     <ScrollView contentContainerStyle={styles.container}>
       {/* CABEÇALHO */}
       <View style={styles.header}>
-        <Text style={styles.title}>Evolução</Text>
+        <TabPageTitle title="Evolução" />
         <HeaderActions />
       </View>
 

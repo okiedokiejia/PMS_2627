@@ -16,6 +16,8 @@ import { deleteOwnAccount } from "../lib/account";
 import { showToast } from "../lib/toast";
 import CustomAlert from "../components/customAlert";
 import { styles } from "../styles/tabs/profile.styles";
+import BackArrow from "../components/backArrow";
+import { headerStyles } from "../styles/header.styles";
 
 type IconName = ComponentProps<typeof Ionicons>["name"];
 
@@ -243,10 +245,10 @@ export default function Profile() {
             router.canGoBack() ? router.back() : router.replace("/home")
           }
         >
-          <Ionicons name="arrow-back" size={26} color="#222222" />
+          <BackArrow />
         </TouchableOpacity>
 
-        <Text style={styles.backTitle}>Perfil</Text>
+        <Text style={[headerStyles.title, styles.backTitle]}>Perfil</Text>
 
         <HelpButton style={styles.helpButton} />
       </View>

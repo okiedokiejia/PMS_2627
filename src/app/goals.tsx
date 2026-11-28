@@ -14,6 +14,8 @@ import HelpButton from "../components/helpButton";
 import ProfileAvatar from "../components/profileAvatar";
 import { showToast } from "../lib/toast";
 import { styles } from "../styles/tabs/goals.styles";
+import BackArrow from "../components/backArrow";
+import { headerStyles } from "../styles/header.styles";
 
 type Goal = {
   id: string;
@@ -178,10 +180,10 @@ export default function Goals() {
               : router.replace("/profile")
           }
         >
-          <Ionicons name="arrow-back" size={26} color="#222222" />
+          <BackArrow />
         </TouchableOpacity>
 
-        <Text style={styles.headerTitle}>Metas</Text>
+        <Text style={[headerStyles.title, styles.headerTitle]}>Metas</Text>
 
         <HelpButton style={styles.helpButton} />
 

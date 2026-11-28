@@ -18,6 +18,8 @@ import HelpButton from "../components/helpButton";
 import CustomAlert from "../components/customAlert";
 import { showToast } from "../lib/toast";
 import { styles } from "../styles/tabs/edit-profile.styles";
+import BackArrow from "../components/backArrow";
+import { headerStyles } from "../styles/header.styles";
 
 type AlertType = "success" | "error" | "info" | "warning";
 
@@ -389,10 +391,10 @@ export default function EditProfile() {
           style={styles.backButton}
           onPress={() => router.back()}
         >
-          <Ionicons name="arrow-back" size={26} color="#222222" />
+          <BackArrow />
         </TouchableOpacity>
 
-        <Text style={styles.backTitle}>Editar perfil</Text>
+        <Text style={[headerStyles.title, styles.backTitle]}>Editar perfil</Text>
 
         <HelpButton style={styles.helpButton} />
       </View>

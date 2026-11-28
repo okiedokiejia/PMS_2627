@@ -16,6 +16,8 @@ import HelpButton from "../components/helpButton";
 import CustomAlert from "../components/customAlert";
 import { showToast } from "../lib/toast";
 import { styles } from "../styles/tabs/notifications.styles";
+import BackArrow from "../components/backArrow";
+import { headerStyles } from "../styles/header.styles";
 
 type NotificationPreferences = {
   enabled: boolean;
@@ -145,10 +147,10 @@ export default function Notifications() {
           style={styles.backButton}
           onPress={() => router.back()}
         >
-          <Ionicons name="arrow-back" size={26} color="#222222" />
+          <BackArrow />
         </TouchableOpacity>
 
-        <Text style={styles.backTitle}>Notificações</Text>
+        <Text style={[headerStyles.title, styles.backTitle]}>Notificações</Text>
 
         <HelpButton style={styles.helpButton} />
       </View>

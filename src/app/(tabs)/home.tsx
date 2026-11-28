@@ -74,18 +74,26 @@ export default function Home() {
 
       {/* PRECISAS DE DESABAFAR */}
       <View style={styles.section}>
-        <ChatCard onPress={() => router.navigate("/chat")} />
+        <ChatCard
+          onPress={() =>
+            router.navigate({ pathname: "/chat", params: { from: "/home" } })
+          }
+        />
       </View>
 
       {/* ATALHOS: REGISTAR DIA E EVOLUÇÃO */}
       <View style={[styles.section, styles.actionsRow]}>
         <ActionCard
           title="Registar o meu dia"
-          onPress={() => router.navigate("/daily-log")}
+          onPress={() =>
+            router.navigate({ pathname: "/daily-log", params: { from: "/home" } })
+          }
         />
         <ActionCard
           title="Vê a tua evolução"
-          onPress={() => router.navigate("/progress")}
+          onPress={() =>
+            router.navigate({ pathname: "/progress", params: { from: "/home" } })
+          }
         />
       </View>
 
@@ -100,7 +108,7 @@ export default function Home() {
         onPress={() =>
           router.navigate({
             pathname: "/resources",
-            params: { category: "rights" },
+            params: { category: "rights", from: "/home" },
           })
         }
       />

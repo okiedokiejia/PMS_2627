@@ -29,11 +29,6 @@ export const styles = StyleSheet.create({
     marginBottom: 6,
   },
 
-  title: {
-    fontSize: 24,
-    fontWeight: "bold",
-    color: "#000000",
-  },
 
   date: {
     fontSize: 13,

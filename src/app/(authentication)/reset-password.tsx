@@ -20,6 +20,8 @@ import {
 } from "react-native";
 
 import { styles } from "../../styles/authentication/reset-password";
+import BackArrow from "../../components/backArrow";
+import { headerStyles } from "../../styles/header.styles";
 
 export default function ResetPassword() {
   const [password, setPassword] = useState("");
@@ -137,10 +139,10 @@ export default function ResetPassword() {
           style={styles.backButton}
           onPress={() => router.replace("/login")}
         >
-          <Ionicons name="arrow-back" size={30} color="#000000" />
+          <BackArrow />
         </TouchableOpacity>
 
-        <Text style={styles.backTitle}>Nova palavra-passe</Text>
+        <Text style={[headerStyles.title, styles.backTitle]}>Nova palavra-passe</Text>
 
         <Image
           source={require("../../../assets/Images/Logo.png")}

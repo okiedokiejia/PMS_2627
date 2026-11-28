@@ -15,6 +15,8 @@ import { getLogsSince, type DailyLog } from "../lib/dailyLogs";
 import { getPeriodStartDate } from "../lib/progressStats";
 import { getTodayDateString } from "../lib/date";
 import { styles } from "../styles/tabs/history.styles";
+import BackArrow from "../components/backArrow";
+import { headerStyles } from "../styles/header.styles";
 
 type HistoryPeriod = "week" | "month";
 
@@ -109,7 +111,11 @@ export default function History() {
             log={log}
             onEdit={
               log.date === today
-                ? () => router.navigate("/daily-log")
+                ? () =>
+                    router.navigate({
+                      pathname: "/daily-log",
+                      params: { from: "/history" },
+                    })
                 : undefined
             }
           />
@@ -132,10 +138,10 @@ export default function History() {
             router.canGoBack() ? router.back() : router.replace("/home")
           }
         >
-          <Ionicons name="arrow-back" size={28} color="#000000" />
+          <BackArrow />
         </TouchableOpacity>
 
-        <Text style={styles.title}>Histórico</Text>
+        <Text style={[headerStyles.title, styles.title]}>Histórico</Text>
 
         <HeaderActions />
       </View>

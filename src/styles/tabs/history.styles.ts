@@ -26,9 +26,6 @@ export const styles = StyleSheet.create({
 
   title: {
     flex: 1,
-    fontSize: 22,
-    fontWeight: "bold",
-    color: "#000000",
   },
 
   periodSelector: {

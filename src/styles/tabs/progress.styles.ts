@@ -15,11 +15,6 @@ export const styles = StyleSheet.create({
     marginBottom: 20,
   },
 
-  title: {
-    fontSize: 24,
-    fontWeight: "bold",
-    color: "#000000",
-  },
 
   periodSelector: {
     marginBottom: 20,

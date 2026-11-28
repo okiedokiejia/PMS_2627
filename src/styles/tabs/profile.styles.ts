@@ -24,9 +24,6 @@ export const styles = StyleSheet.create({
 
   backTitle: {
     flex: 1,
-    fontSize: 17,
-    fontWeight: "600",
-    color: "#000000",
   },
 
   helpButton: {

@@ -9,6 +9,8 @@ import { Ionicons } from "@react-native-vector-icons/ionicons";
 import ProfileAvatar from "../components/profileAvatar";
 import HelpButton from "../components/helpButton";
 import { styles } from "../styles/tabs/about.styles";
+import BackArrow from "../components/backArrow";
+import { headerStyles } from "../styles/header.styles";
 
 export default function About() {
   const [fontsLoaded] = useFonts({
@@ -29,10 +31,10 @@ export default function About() {
             router.canGoBack() ? router.back() : router.replace("/profile")
           }
         >
-          <Ionicons name="arrow-back" size={26} color="#222222" />
+          <BackArrow />
         </TouchableOpacity>
 
-        <Text style={styles.backTitle}>Sobre a aplicação</Text>
+        <Text style={[headerStyles.title, styles.backTitle]}>Sobre a aplicação</Text>
 
         <HelpButton style={styles.helpButton} />
 

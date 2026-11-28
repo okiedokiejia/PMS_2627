@@ -86,10 +86,7 @@ export const styles = StyleSheet.create({
 
   backTitle: {
     position: "absolute",
-    top: 68,
-    left: 65,
-    fontSize: 17,
-    fontWeight: "600",
-    color: "#000000",
+    top: 64,
+    left: 62,
   },
 });
