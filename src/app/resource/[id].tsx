@@ -237,6 +237,8 @@ export default function ResourceDetail() {
           style={styles.profileButton}
           onPress={() => router.push("/profile")}
           activeOpacity={0.75}
+          accessibilityRole="button"
+          accessibilityLabel="Perfil"
         >
           <ProfileAvatar size={34} />
         </TouchableOpacity>
