@@ -72,17 +72,6 @@ type AlertState = {
   onConfirm?: () => void;
 };
 
-function getInitials(name: string) {
-  const parts = name.trim().split(/\s+/).filter(Boolean);
-
-  if (parts.length === 0) return "";
-
-  const first = parts[0][0];
-  const last = parts.length > 1 ? parts[parts.length - 1][0] : "";
-
-  return (first + last).toUpperCase();
-}
-
 export default function Profile() {
   const insets = useSafeAreaInsets();
   const [name, setName] = useState("");
@@ -264,13 +253,11 @@ export default function Profile() {
       >
         {/* AVATAR, NOME E EMAIL */}
         <View style={styles.userInfo}>
-          <View style={styles.avatar}>
+          <View style={[styles.avatar, !avatarUrl && styles.avatarEmpty]}>
             {avatarUrl ? (
               <Image source={{ uri: avatarUrl }} style={styles.avatarImage} />
-            ) : name ? (
-              <Text style={styles.avatarText}>{getInitials(name)}</Text>
             ) : (
-              <Ionicons name="person" size={40} color="#5886D2" />
+              <Ionicons name="person-circle" size={90} color="#5886D2" />
             )}
           </View>
 

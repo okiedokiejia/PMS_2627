@@ -64,6 +64,11 @@ export const styles = StyleSheet.create({
     overflow: "hidden",
   },
 
+  avatarEmpty: {
+    borderWidth: 0,
+    backgroundColor: "transparent",
+  },
+
   avatarImage: {
     width: "100%",
     height: "100%",

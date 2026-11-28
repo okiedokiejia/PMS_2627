@@ -412,11 +412,11 @@ export default function EditProfile() {
       >
         {/* FOTOGRAFIA DE PERFIL */}
         <View style={styles.avatarSection}>
-          <View style={styles.avatar}>
+          <View style={[styles.avatar, !avatarUrl && styles.avatarEmpty]}>
             {avatarUrl ? (
               <Image source={{ uri: avatarUrl }} style={styles.avatarImage} />
             ) : (
-              <Ionicons name="person" size={45} color="#5886D2" />
+              <Ionicons name="person-circle" size={110} color="#5886D2" />
             )}
           </View>
 

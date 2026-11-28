@@ -64,16 +64,15 @@ export const styles = StyleSheet.create({
     overflow: "hidden",
   },
 
+  avatarEmpty: {
+    borderWidth: 0,
+    backgroundColor: "transparent",
+  },
+
   avatarImage: {
     width: "100%",
     height: "100%",
     borderRadius: 45,
-  },
-
-  avatarText: {
-    fontSize: 30,
-    fontWeight: "bold",
-    color: "#5886D2",
   },
 
   name: {
