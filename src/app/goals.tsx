@@ -11,7 +11,6 @@ import { router, useFocusEffect } from "expo-router";
 import { Ionicons } from "@react-native-vector-icons/ionicons";
 import { supabase } from "../lib/supabase";
 import HelpButton from "../components/helpButton";
-import ProfileAvatar from "../components/profileAvatar";
 import { showToast } from "../lib/toast";
 import { styles } from "../styles/tabs/goals.styles";
 import BackArrow from "../components/backArrow";
@@ -188,14 +187,6 @@ export default function Goals() {
         <Text style={[headerStyles.title, styles.headerTitle]}>Metas</Text>
 
         <HelpButton style={styles.helpButton} />
-
-        <TouchableOpacity
-          style={styles.profileButton}
-          onPress={() => router.push("/profile")}
-          activeOpacity={0.75}
-        >
-          <ProfileAvatar size={34} />
-        </TouchableOpacity>
       </View>
 
       {/* CONTEÚDO COM SCROLL */}

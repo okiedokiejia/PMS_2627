@@ -6,7 +6,6 @@ import {
 } from "@expo-google-fonts/dancing-script";
 import { router } from "expo-router";
 import { Ionicons } from "@react-native-vector-icons/ionicons";
-import ProfileAvatar from "../components/profileAvatar";
 import HelpButton from "../components/helpButton";
 import { styles } from "../styles/tabs/about.styles";
 import BackArrow from "../components/backArrow";
@@ -39,14 +38,6 @@ export default function About() {
         <Text style={[headerStyles.title, styles.backTitle]}>Sobre a aplicação</Text>
 
         <HelpButton style={styles.helpButton} />
-
-        <TouchableOpacity
-          style={styles.profileButton}
-          onPress={() => router.push("/profile")}
-          activeOpacity={0.75}
-        >
-          <ProfileAvatar size={34} />
-        </TouchableOpacity>
       </View>
 
       {/* CONTEÚDO COM SCROLL */}

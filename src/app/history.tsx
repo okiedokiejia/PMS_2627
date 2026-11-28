@@ -8,7 +8,7 @@ import {
 } from "react-native";
 import { router, useFocusEffect } from "expo-router";
 import { Ionicons } from "@react-native-vector-icons/ionicons";
-import HeaderActions from "../components/headerActions";
+import HelpButton from "../components/helpButton";
 import SegmentedControl from "../components/segmentedControl";
 import HistoryItem from "../components/historyItem";
 import { getLogsSince, type DailyLog } from "../lib/dailyLogs";
@@ -153,7 +153,7 @@ export default function History() {
 
         <Text style={[headerStyles.title, styles.title]}>Histórico</Text>
 
-        <HeaderActions />
+        <HelpButton />
       </View>
 
       {/* PERÍODO */}

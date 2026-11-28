@@ -34,10 +34,6 @@ export const styles = StyleSheet.create({
     marginRight: 10,
   },
 
-  profileButton: {
-    alignItems: "center",
-    justifyContent: "center",
-  },
 
   // Conteúdo
   container: {
