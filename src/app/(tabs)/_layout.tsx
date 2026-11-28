@@ -2,6 +2,7 @@ import type { ComponentProps } from "react";
 import { View, StyleSheet, type ColorValue } from "react-native";
 import { Tabs } from "expo-router/js-tabs";
 import { Ionicons } from "@react-native-vector-icons/ionicons";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { TodayMoodProvider } from "../../context/todayMoodContext";
 
 type TabIconProps = {
@@ -20,6 +21,8 @@ function TabIcon({ name, color, focused }: TabIconProps) {
 }
 
 export default function TabsLayout() {
+  const insets = useSafeAreaInsets();
+  const bottomSpace = Math.max(insets.bottom, 8);
   return (
     <TodayMoodProvider>
       <Tabs
@@ -27,7 +30,10 @@ export default function TabsLayout() {
           headerShown: false,
           tabBarActiveTintColor: "#5886D2",
           tabBarInactiveTintColor: "#333333",
-          tabBarStyle: styles.tabBar,
+          tabBarStyle: [
+            styles.tabBar,
+            { height: 60 + bottomSpace, paddingBottom: bottomSpace },
+          ],
           tabBarLabelStyle: styles.tabBarLabel,
         }}
       >
@@ -98,7 +104,6 @@ const styles = StyleSheet.create({
   tabBar: {
     backgroundColor: "#FFFFFF",
     borderTopColor: "#E5E5E5",
-    height: 85,
     paddingTop: 8,
   },
 
