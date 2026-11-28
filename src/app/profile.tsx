@@ -244,6 +244,8 @@ export default function Profile() {
           onPress={() =>
             router.canGoBack() ? router.back() : router.replace("/home")
           }
+          accessibilityRole="button"
+          accessibilityLabel="Voltar"
         >
           <BackArrow />
         </TouchableOpacity>

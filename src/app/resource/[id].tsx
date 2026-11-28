@@ -222,7 +222,10 @@ export default function ResourceDetail() {
     <View style={styles.screen}>
       {/* CABEÇALHO FIXO */}
       <View style={styles.header}>
-        <TouchableOpacity style={styles.backButton} onPress={goBack}>
+        <TouchableOpacity style={styles.backButton} onPress={goBack}
+          accessibilityRole="button"
+          accessibilityLabel="Voltar"
+        >
           <BackArrow />
         </TouchableOpacity>
 

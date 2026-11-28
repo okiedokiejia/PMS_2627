@@ -100,6 +100,8 @@ export default function Ajuda() {
         onPress={() =>
           router.canGoBack() ? router.back() : router.replace("/home")
         }
+        accessibilityRole="button"
+        accessibilityLabel="Voltar"
       >
         <BackArrow />
       </TouchableOpacity>
@@ -158,6 +160,8 @@ export default function Ajuda() {
               style={styles.callButton}
               onPress={() => void handleCall(contact)}
               activeOpacity={0.8}
+              accessibilityRole="button"
+              accessibilityLabel={`Ligar para ${contact.title}`}
             >
               <Text style={styles.callButtonText}>Ligar</Text>
             </TouchableOpacity>

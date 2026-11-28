@@ -21,6 +21,8 @@ export default function HeaderActions({
       <TouchableOpacity
         onPress={onProfilePress ?? (() => router.push("/profile"))}
         activeOpacity={0.7}
+        accessibilityRole="button"
+        accessibilityLabel="Perfil"
       >
         <ProfileAvatar size={42} />
       </TouchableOpacity>

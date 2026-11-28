@@ -137,6 +137,8 @@ export default function Recuperate() {
           onPress={() =>
             router.canGoBack() ? router.back() : router.replace("/index")
           }
+          accessibilityRole="button"
+          accessibilityLabel="Voltar"
         >
           <BackArrow />
         </TouchableOpacity>

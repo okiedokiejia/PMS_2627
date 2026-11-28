@@ -181,6 +181,8 @@ export default function Goals() {
               ? router.back()
               : router.replace("/profile")
           }
+          accessibilityRole="button"
+          accessibilityLabel="Voltar"
         >
           <BackArrow />
         </TouchableOpacity>

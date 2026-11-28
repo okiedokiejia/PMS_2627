@@ -148,6 +148,8 @@ export default function Notifications() {
         <TouchableOpacity
           style={styles.backButton}
           onPress={() => router.back()}
+          accessibilityRole="button"
+          accessibilityLabel="Voltar"
         >
           <BackArrow />
         </TouchableOpacity>

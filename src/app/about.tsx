@@ -32,6 +32,8 @@ export default function About() {
           onPress={() =>
             router.canGoBack() ? router.back() : router.replace("/profile")
           }
+          accessibilityRole="button"
+          accessibilityLabel="Voltar"
         >
           <BackArrow />
         </TouchableOpacity>

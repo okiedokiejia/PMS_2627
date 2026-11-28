@@ -79,7 +79,10 @@ export default function ActivityScreen() {
       >
         {/* CABEÇALHO */}
         <View style={styles.header}>
-          <TouchableOpacity style={styles.backButton} onPress={goBack}>
+          <TouchableOpacity style={styles.backButton} onPress={goBack}
+            accessibilityRole="button"
+            accessibilityLabel="Voltar"
+          >
             <BackArrow />
           </TouchableOpacity>
 

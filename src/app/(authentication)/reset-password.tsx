@@ -135,9 +135,12 @@ export default function ResetPassword() {
         contentContainerStyle={styles.container}
         keyboardShouldPersistTaps="handled"
       >
+        {/* BOTÃO VOLTAR */}
         <TouchableOpacity
           style={styles.backButton}
           onPress={() => router.replace("/login")}
+          accessibilityRole="button"
+          accessibilityLabel="Voltar"
         >
           <BackArrow />
         </TouchableOpacity>

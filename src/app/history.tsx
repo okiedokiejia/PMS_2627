@@ -147,6 +147,8 @@ export default function History() {
           onPress={() =>
             router.canGoBack() ? router.back() : router.replace("/home")
           }
+          accessibilityRole="button"
+          accessibilityLabel="Voltar"
         >
           <BackArrow />
         </TouchableOpacity>
