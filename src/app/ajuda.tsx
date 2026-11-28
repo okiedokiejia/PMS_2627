@@ -12,7 +12,7 @@ import { router } from "expo-router";
 import * as Linking from "expo-linking";
 import { Ionicons } from "@react-native-vector-icons/ionicons";
 import CustomAlert from "../components/customAlert";
-import { styles } from "../styles/tabs/resources.styles";
+import { styles } from "../styles/tabs/ajuda.styles";
 
 type Contact = {
   id: string;

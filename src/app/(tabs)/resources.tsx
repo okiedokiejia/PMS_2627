@@ -1,189 +1,292 @@
-import { useState } from "react";
-import type { ComponentProps } from "react";
+import { useCallback, useEffect, useState } from "react";
 import {
   View,
   Text,
+  TextInput,
   TouchableOpacity,
   ScrollView,
-  Image,
-  type ImageSourcePropType
+  ActivityIndicator,
 } from "react-native";
-import { router } from "expo-router";
-import * as Linking from "expo-linking";
+import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
 import { Ionicons } from "@react-native-vector-icons/ionicons";
-import CustomAlert from "../../components/customAlert";
+import HeaderActions from "../../components/headerActions";
+import {
+  CATEGORIES,
+  getCategory,
+  getFavoriteIds,
+  getResources,
+  type Resource,
+  type ResourceCategory,
+} from "../../lib/resources";
 import { styles } from "../../styles/tabs/resources.styles";
 
-type Contact = {
-  id: string;
-  title: string;
-  subtitle: string;
-  icon?: ComponentProps<typeof Ionicons>["name"]
-  image?: ImageSourcePropType;
-  iconColor: string;
-  iconBackground: string;
-  phone?: string;
-};
+type Filter = ResourceCategory | "all" | "favorites";
 
-const CONTACTS: Contact[] = [
-  {
-    id: "sns24",
-    title: "SNS 24",
-    subtitle: "808 24 24 24",
-    image: require("../../../assets/Images/SNS_Logo.png"),
-    iconColor: "#4CAF50",
-    iconBackground: "#E8F5E9",
-    phone: "808242424",
-  },
-  {
-    id: "emergency",
-    title: "Emergência",
-    subtitle: "112 – Perigo imediato",
-    icon: "call-outline",
-    iconColor: "#C0533A",
-    iconBackground: "#FCEAEA",
-    phone: "112",
-  },
-  {
-    id: "support",
-    title: "Apoio emocional",
-    subtitle: "Outros cuidadores",
-    icon: "people-outline",
-    iconColor: "#5886D2",
-    iconBackground: "#E3EBF8",
-  },
+const FILTERS: { value: Filter; label: string }[] = [
+  { value: "all", label: "Todos" },
+  { value: "favorites", label: "Favoritos" },
+  ...CATEGORIES.map(({ value, label }) => ({ value, label })),
 ];
 
-export default function Ajuda() {
-  // Estado do CustomAlert
-  const [alertData, setAlertData] = useState({
-    visible: false,
-    title: "",
-    message: "",
-    type: "info" as "success" | "error" | "info",
-  });
+// Comparar textos sem distinguir maiúsculas nem acentos
+function normalize(text: string) {
+  return text
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+}
 
-  const showAlert = (
-    title: string,
-    message: string,
-    type: "success" | "error" | "info",
-  ) => {
-    setAlertData({ visible: true, title, message, type });
-  };
+export default function Resources() {
+  const params = useLocalSearchParams<{ category?: ResourceCategory }>();
 
-  // Ligar para um contacto
-  const handleCall = async (contact: Contact) => {
-    // Apoio emocional ainda sem página
-    if (!contact.phone) {
-      showAlert(
-        "Em breve",
-        "?",
-        "info",
-      );
-      return;
+  const [resources, setResources] = useState<Resource[]>([]);
+  const [favoriteIds, setFavoriteIds] = useState<string[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+  const [search, setSearch] = useState("");
+  const [filter, setFilter] = useState<Filter>("all");
+
+  // Abrir já filtrado quando vem de outra página (ex.: direitos do cuidador)
+  useEffect(() => {
+    if (params.category) {
+      setFilter(params.category);
+      // Limpar para voltar a funcionar na próxima vez que se abrir assim
+      router.setParams({ category: undefined });
     }
+  }, [params.category]);
+
+  const loadData = useCallback(async () => {
+    setError(false);
 
     try {
-      await Linking.openURL(`tel:${contact.phone}`);
-    } catch {
-      showAlert(
-        "Não foi possível ligar",
-        `Marca o número ${contact.subtitle.split(" – ")[0]} no teu telemóvel.`,
-        "error",
+      const [allResources, favorites] = await Promise.all([
+        getResources(),
+        getFavoriteIds(),
+      ]);
+
+      setResources(allResources);
+      setFavoriteIds(favorites);
+    } catch (loadError) {
+      console.error("Erro ao carregar recursos:", loadError);
+      setError(true);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  // Atualizar ao voltar à página (os favoritos podem ter mudado)
+  useFocusEffect(
+    useCallback(() => {
+      void loadData();
+    }, [loadData]),
+  );
+
+  const query = normalize(search.trim());
+
+  const visibleResources = resources.filter((resource) => {
+    const matchesFilter =
+      filter === "all" ||
+      (filter === "favorites"
+        ? favoriteIds.includes(resource.id)
+        : resource.category === filter);
+    const matchesSearch =
+      !query ||
+      normalize(resource.title).includes(query) ||
+      normalize(resource.summary).includes(query);
+
+    return matchesFilter && matchesSearch;
+  });
+
+  const renderMessage = (
+    icon: "book-outline" | "bookmark-outline",
+    message: string,
+  ) => (
+    <View style={styles.centered}>
+      <Ionicons name={icon} size={44} color="#5886D2" />
+      <Text style={styles.emptyText}>{message}</Text>
+    </View>
+  );
+
+  const renderContent = () => {
+    if (loading) {
+      return (
+        <View style={styles.centered}>
+          <ActivityIndicator size="large" color="#5886D2" />
+        </View>
       );
     }
-  };
 
-  return (
-    <View style={styles.screen}>
-      {/* BOTÃO VOLTAR */}
-      <TouchableOpacity
-        style={styles.backButton}
-        onPress={() =>
-          router.canGoBack() ? router.back() : router.replace("/home")
-        }
-      >
-        <Ionicons name="arrow-back" size={30} color="#000000" />
-      </TouchableOpacity>
-
-      <Text style={styles.backTitle}>Ajuda</Text>
-
-      <ScrollView
-        contentContainerStyle={styles.container}
-        showsVerticalScrollIndicator={false}
-      >
-        {/* MENSAGEM DE APOIO */}
-        <View style={styles.banner}>
-          <View style={styles.bannerHeader}>
-            <Ionicons name="heart-outline" size={22} color="#C0533A" />
-            <Text style={styles.bannerTitle}>Não estás sozinho/a.</Text>
-          </View>
-
-          <Text style={styles.bannerText}>
-            Parece que estás a passar por um momento muito difícil. Falar com
-            uma pessoa pode ajudar agora.
+    if (error) {
+      return (
+        <View style={styles.centered}>
+          <Ionicons name="cloud-offline-outline" size={44} color="#C0533A" />
+          <Text style={styles.emptyText}>
+            Não foi possível carregar os recursos. Verifica a ligação à internet
+            e tenta novamente.
           </Text>
+
+          <TouchableOpacity
+            style={styles.retryButton}
+            onPress={() => {
+              setLoading(true);
+              void loadData();
+            }}
+            activeOpacity={0.8}
+          >
+            <Text style={styles.retryButtonText}>Tentar novamente</Text>
+          </TouchableOpacity>
         </View>
+      );
+    }
 
-        {/* CONTACTOS */}
-        <Text style={styles.sectionTitle}>Falar com alguém agora</Text>
+    if (resources.length === 0) {
+      return renderMessage("book-outline", "Não existem recursos de momento.");
+    }
 
-        {CONTACTS.map((contact) => (
-          <View key={contact.id} style={styles.card}>
-            <View
-              style={[
-                styles.iconCircle,
-                { backgroundColor: contact.iconBackground },
-              ]}
+    // Sem pesquisa e em "Todos": mostrar as categorias
+    if (filter === "all" && !query) {
+      return (
+        <View style={styles.list}>
+          {CATEGORIES.map((category) => (
+            <TouchableOpacity
+              key={category.value}
+              style={styles.card}
+              onPress={() => setFilter(category.value)}
+              activeOpacity={0.7}
             >
-                {contact.image ? (
-                    <Image source={contact.image} style={styles.iconImage} resizeMode="contain" />
-                ) : (
-                    <Ionicons name={contact.icon!} size={24} color={contact.iconColor} />
-                )}
+              <View style={styles.cardIcon}>
+                <Ionicons name={category.icon} size={22} color="#5886D2" />
+              </View>
+
+              <View style={styles.cardText}>
+                <Text style={styles.cardTitle}>{category.label}</Text>
+                <Text style={styles.cardSummary}>{category.description}</Text>
+              </View>
+
+              <Ionicons name="arrow-forward" size={22} color="#777777" />
+            </TouchableOpacity>
+          ))}
+        </View>
+      );
+    }
+
+    if (visibleResources.length === 0) {
+      if (filter === "favorites" && !query) {
+        return renderMessage(
+          "bookmark-outline",
+          "Ainda não guardaste recursos. Abre um recurso e carrega em \"Guardar nos favoritos\".",
+        );
+      }
+
+      return renderMessage(
+        "book-outline",
+        query
+          ? "Não encontrámos recursos para esta pesquisa."
+          : "Não existem recursos nesta categoria de momento.",
+      );
+    }
+
+    return (
+      <View style={styles.list}>
+        {visibleResources.map((resource) => (
+          <TouchableOpacity
+            key={resource.id}
+            style={styles.card}
+            onPress={() =>
+              router.push({
+                pathname: "/resource/[id]",
+                params: { id: resource.id },
+              })
+            }
+            activeOpacity={0.7}
+          >
+            <View style={styles.cardIcon}>
+              <Ionicons
+                name={getCategory(resource.category).icon}
+                size={22}
+                color="#5886D2"
+              />
             </View>
 
             <View style={styles.cardText}>
-              <Text style={styles.cardTitle}>{contact.title}</Text>
-              <Text style={styles.cardSubtitle}>{contact.subtitle}</Text>
+              <Text style={styles.cardTitle}>{resource.title}</Text>
+              <Text style={styles.cardSummary}>{resource.summary}</Text>
             </View>
 
-            <TouchableOpacity
-              style={styles.callButton}
-              onPress={() => void handleCall(contact)}
-              activeOpacity={0.8}
-            >
-              <Text style={styles.callButtonText}>Ligar</Text>
-            </TouchableOpacity>
-          </View>
+            {favoriteIds.includes(resource.id) && (
+              <Ionicons name="bookmark" size={18} color="#5886D2" />
+            )}
+            <Ionicons name="arrow-forward" size={22} color="#777777" />
+          </TouchableOpacity>
         ))}
+      </View>
+    );
+  };
 
-        <Text style={styles.note}>
-          Este ecrã aparece quando o assistente deteta sinais de risco, ou ao
-          tocar em “Ajuda”.
-        </Text>
+  return (
+    <ScrollView
+      contentContainerStyle={styles.container}
+      keyboardShouldPersistTaps="handled"
+    >
+      {/* CABEÇALHO */}
+      <View style={styles.header}>
+        <Text style={styles.title}>Recursos</Text>
+        <HeaderActions />
+      </View>
 
-        <View style={styles.spacer} />
+      {/* PESQUISA */}
+      <View style={styles.searchBox}>
+        <Ionicons name="search-outline" size={20} color="#888888" />
+        <TextInput
+          style={styles.searchInput}
+          value={search}
+          onChangeText={setSearch}
+          placeholder="Procurar recursos"
+          placeholderTextColor="#999999"
+          returnKeyType="search"
+        />
+        {search.length > 0 && (
+          <TouchableOpacity onPress={() => setSearch("")}>
+            <Ionicons name="close-circle" size={20} color="#BBBBBB" />
+          </TouchableOpacity>
+        )}
+      </View>
 
-        {/* VOLTAR À CONVERSA */}
-        <TouchableOpacity
-          style={styles.secondaryButton}
-          onPress={() => router.navigate("/chat")}
-          activeOpacity={0.8}
-        >
-          <Text style={styles.secondaryButtonText}>Voltar à conversa</Text>
-        </TouchableOpacity>
+      {/* FILTROS */}
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        style={styles.filters}
+        contentContainerStyle={styles.filtersContent}
+      >
+        {FILTERS.map((item) => {
+          const isSelected = filter === item.value;
+
+          return (
+            <TouchableOpacity
+              key={item.value}
+              style={[styles.chip, isSelected && styles.chipSelected]}
+              onPress={() => setFilter(item.value)}
+              activeOpacity={0.7}
+            >
+              {item.value === "favorites" && (
+                <Ionicons
+                  name={isSelected ? "bookmark" : "bookmark-outline"}
+                  size={14}
+                  color={isSelected ? "#FFFFFF" : "#5886D2"}
+                />
+              )}
+              <Text
+                style={[styles.chipText, isSelected && styles.chipTextSelected]}
+              >
+                {item.label}
+              </Text>
+            </TouchableOpacity>
+          );
+        })}
       </ScrollView>
 
-      {/* CUSTOM ALERT */}
-      <CustomAlert
-        visible={alertData.visible}
-        title={alertData.title}
-        message={alertData.message}
-        type={alertData.type}
-        onClose={() => setAlertData({ ...alertData, visible: false })}
-      />
-    </View>
+      {renderContent()}
+    </ScrollView>
   );
 }
-

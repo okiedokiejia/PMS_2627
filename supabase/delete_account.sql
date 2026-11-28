@@ -12,8 +12,9 @@ begin
     raise exception 'Utilizador não autenticado';
   end if;
 
-  -- Apagar as metas e os registos diários
+  -- Apagar as metas, os favoritos e os registos diários
   delete from public.weekly_goals where user_id = current_user_id;
+  delete from public.resource_favorites where user_id = current_user_id;
   delete from public.daily_logs where user_id = current_user_id;
 
   -- Apagar a conta

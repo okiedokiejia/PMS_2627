@@ -44,12 +44,12 @@ export const styles = StyleSheet.create({
   container: {
     flexGrow: 1,
     paddingHorizontal: 25,
-    paddingTop: 20,
+    paddingTop: 10,
   },
 
   userInfo: {
     alignItems: "center",
-    marginBottom: 30,
+    marginBottom: 22,
   },
 
   avatar: {
@@ -90,7 +90,7 @@ export const styles = StyleSheet.create({
   },
 
   menu: {
-    gap: 14,
+    gap: 12,
   },
 
   menuItem: {
@@ -118,7 +118,7 @@ export const styles = StyleSheet.create({
 
   spacer: {
     flex: 1,
-    minHeight: 40,
+    minHeight: 20,
   },
 
   logoutButton: {

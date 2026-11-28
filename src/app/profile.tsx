@@ -231,7 +231,12 @@ export default function Profile() {
   return (
     <View style={styles.screen}>
       {/* CABEÇALHO FIXO */}
-      <View style={styles.header}>
+      <View
+        style={[
+          styles.header,
+          { height: insets.top + 60, paddingTop: insets.top },
+        ]}
+      >
         <TouchableOpacity
           style={styles.backButton}
           onPress={() =>
@@ -249,7 +254,7 @@ export default function Profile() {
       <ScrollView
         contentContainerStyle={[
           styles.container,
-          { paddingBottom: insets.bottom + 30 },
+          { paddingBottom: insets.bottom + 20 },
         ]}
         showsVerticalScrollIndicator={false}
       >

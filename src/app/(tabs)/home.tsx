@@ -97,7 +97,12 @@ export default function Home() {
       {/* DIREITOS DO CUIDADOR - Por enquanto está apenas em texto !!*/}
       <InfoBanner
         text="Conhece os teus direitos como cuidador/a informal"
-        onPress={() => router.navigate("/resources")}
+        onPress={() =>
+          router.navigate({
+            pathname: "/resources",
+            params: { category: "rights" },
+          })
+        }
       />
     </ScrollView>
   );
