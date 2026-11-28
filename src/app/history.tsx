@@ -17,6 +17,7 @@ import { getTodayDateString } from "../lib/date";
 import { styles } from "../styles/tabs/history.styles";
 import BackArrow from "../components/backArrow";
 import { headerStyles } from "../styles/header.styles";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 type HistoryPeriod = "week" | "month";
 
@@ -26,6 +27,7 @@ const PERIOD_OPTIONS = [
 ] as const;
 
 export default function History() {
+  const insets = useSafeAreaInsets();
   // Período escolhido e registos desse período
   const [period, setPeriod] = useState<HistoryPeriod>("week");
   const [logs, setLogs] = useState<DailyLog[]>([]);
@@ -132,7 +134,10 @@ export default function History() {
   return (
     <ScrollView
       style={styles.screen}
-      contentContainerStyle={styles.container}
+      contentContainerStyle={[
+        styles.container,
+        { paddingBottom: insets.bottom + 40 },
+      ]}
       showsVerticalScrollIndicator={false}
     >
       {/* CABEÇALHO */}

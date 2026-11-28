@@ -16,6 +16,7 @@ import { showToast } from "../lib/toast";
 import { styles } from "../styles/tabs/goals.styles";
 import BackArrow from "../components/backArrow";
 import { headerStyles } from "../styles/header.styles";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 type Goal = {
   id: string;
@@ -61,6 +62,7 @@ function getWeekStart() {
 }
 
 export default function Goals() {
+  const insets = useSafeAreaInsets();
   const [selectedGoals, setSelectedGoals] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -198,7 +200,10 @@ export default function Goals() {
 
       {/* CONTEÚDO COM SCROLL */}
       <ScrollView
-        contentContainerStyle={styles.container}
+        contentContainerStyle={[
+          styles.container,
+          { paddingBottom: insets.bottom + 125 },
+        ]}
         showsVerticalScrollIndicator={false}
       >
         <Text style={styles.introText}>
@@ -283,7 +288,7 @@ export default function Goals() {
 
       {/* BOTÃO FIXO NO FUNDO */}
       {!loading && !error && (
-        <View style={styles.footer}>
+        <View style={[styles.footer, { paddingBottom: insets.bottom + 15 }]}>
           <TouchableOpacity
             style={[
               styles.saveButton,

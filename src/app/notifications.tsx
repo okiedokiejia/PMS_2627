@@ -18,6 +18,7 @@ import { showToast } from "../lib/toast";
 import { styles } from "../styles/tabs/notifications.styles";
 import BackArrow from "../components/backArrow";
 import { headerStyles } from "../styles/header.styles";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 type NotificationPreferences = {
   enabled: boolean;
@@ -43,6 +44,7 @@ type AlertState = {
 };
 
 export default function Notifications() {
+  const insets = useSafeAreaInsets();
   const [preferences, setPreferences] =
     useState<NotificationPreferences>(DEFAULT_PREFERENCES);
 
@@ -156,7 +158,10 @@ export default function Notifications() {
       </View>
 
       <ScrollView
-        contentContainerStyle={styles.container}
+        contentContainerStyle={[
+          styles.container,
+          { paddingBottom: insets.bottom + 40 },
+        ]}
         showsVerticalScrollIndicator={false}
       >
         <Text style={styles.description}>

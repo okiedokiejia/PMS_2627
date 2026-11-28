@@ -20,10 +20,12 @@ import { showToast } from "../lib/toast";
 import { styles } from "../styles/tabs/edit-profile.styles";
 import BackArrow from "../components/backArrow";
 import { headerStyles } from "../styles/header.styles";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 type AlertType = "success" | "error" | "info" | "warning";
 
 export default function EditProfile() {
+  const insets = useSafeAreaInsets();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
@@ -400,7 +402,10 @@ export default function EditProfile() {
       </View>
 
       <ScrollView
-        contentContainerStyle={styles.container}
+        contentContainerStyle={[
+          styles.container,
+          { paddingBottom: insets.bottom + 40 },
+        ]}
         showsVerticalScrollIndicator={false}
       >
         {/* FOTOGRAFIA DE PERFIL */}

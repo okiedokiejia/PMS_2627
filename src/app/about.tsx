@@ -11,8 +11,10 @@ import HelpButton from "../components/helpButton";
 import { styles } from "../styles/tabs/about.styles";
 import BackArrow from "../components/backArrow";
 import { headerStyles } from "../styles/header.styles";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 export default function About() {
+  const insets = useSafeAreaInsets();
   const [fontsLoaded] = useFonts({
     DancingScript_700Bold,
   });
@@ -50,7 +52,10 @@ export default function About() {
       {/* CONTEÚDO COM SCROLL */}
       <ScrollView
         style={styles.scrollView}
-        contentContainerStyle={styles.container}
+        contentContainerStyle={[
+          styles.container,
+          { paddingBottom: insets.bottom + 40 },
+        ]}
         showsVerticalScrollIndicator={false}
       >
         {/* IDENTIDADE DA APLICAÇÃO */}
