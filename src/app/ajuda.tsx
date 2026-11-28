@@ -48,12 +48,13 @@ const CONTACTS: Contact[] = [
     phone: "112",
   },
   {
-    id: "support",
-    title: "Apoio emocional",
-    subtitle: "Outros cuidadores",
-    icon: "people-outline",
+    id: "suicide-prevention",
+    title: "Linha 1411",
+    subtitle: "Prevenção do suicídio\nDisponível 24h | Gratuito",
+    icon: "chatbubble-ellipses-outline",
     iconColor: "#5886D2",
     iconBackground: "#E3EBF8",
+    phone: "1411",
   },
 ];
 
@@ -77,7 +78,6 @@ export default function Ajuda() {
 
   // Ligar para um contacto
   const handleCall = async (contact: Contact) => {
-    // Apoio emocional ainda sem página
     if (!contact.phone) {
       showAlert("Em breve", "Este contacto vai estar disponível em breve.", "info");
       return;
