@@ -46,9 +46,6 @@ export const styles = StyleSheet.create({
   },
 
   chip: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 5,
     borderWidth: 1.5,
     borderColor: "#5886D2",
     borderRadius: 20,
@@ -92,9 +89,9 @@ export const styles = StyleSheet.create({
   },
 
   cardIcon: {
-    width: 42,
-    height: 42,
-    borderRadius: 12,
+    width: 48,
+    height: 48,
+    borderRadius: 24,
     backgroundColor: "#E3EBF8",
     alignItems: "center",
     justifyContent: "center",

@@ -172,7 +172,7 @@ export default function Goals() {
   return (
     <View style={styles.screen}>
       {/* CABEÇALHO FIXO */}
-      <View style={styles.header}>
+      <View style={[styles.header, { top: insets.top + 8 }]}>
         <TouchableOpacity
           style={styles.backButton}
           onPress={() =>
@@ -195,7 +195,7 @@ export default function Goals() {
       <ScrollView
         contentContainerStyle={[
           styles.container,
-          { paddingBottom: insets.bottom + 125 },
+          { paddingTop: insets.top + 78, paddingBottom: insets.bottom + 125 },
         ]}
         showsVerticalScrollIndicator={false}
       >

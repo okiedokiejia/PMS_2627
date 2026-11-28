@@ -22,8 +22,10 @@ import {
 import { styles } from "../../styles/authentication/login.styles";
 import BackArrow from "../../components/backArrow";
 import { headerStyles } from "../../styles/header.styles";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 export default function Login() {
+  const insets = useSafeAreaInsets();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [passwordVisible, setPasswordVisible] = useState(false);
@@ -115,11 +117,14 @@ export default function Login() {
       behavior={Platform.OS === "ios" ? "padding" : "height"}
     >
       <ScrollView
-        contentContainerStyle={styles.container}
+        contentContainerStyle={[
+          styles.container,
+          { paddingBottom: insets.bottom + 25 },
+        ]}
         keyboardShouldPersistTaps="handled"
       >
         <TouchableOpacity
-          style={styles.backButton}
+          style={[styles.backButton, { top: insets.top + 7 }]}
           onPress={() => router.back()} 
           accessibilityRole="button"
           accessibilityLabel="Voltar"
@@ -127,7 +132,7 @@ export default function Login() {
           <BackArrow />
         </TouchableOpacity>
 
-        <Text style={[headerStyles.title, styles.backTitle]}>Entrar</Text>
+        <Text style={[headerStyles.title, styles.backTitle, { top: insets.top + 16 }]}>Entrar</Text>
 
         {/* LOGO */}
         <Image

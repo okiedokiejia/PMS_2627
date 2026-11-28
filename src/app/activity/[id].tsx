@@ -17,9 +17,11 @@ import { getActivity } from "../../lib/activities";
 import { styles } from "../../styles/tabs/activity.styles";
 import BackArrow from "../../components/backArrow";
 import { headerStyles } from "../../styles/header.styles";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 // Página de uma atividade (o id vem do endereço, ex.: /activity/breathing)
 export default function ActivityScreen() {
+  const insets = useSafeAreaInsets();
   const { id } = useLocalSearchParams<{ id: string }>();
   const activity = getActivity(id ?? "");
 
@@ -73,7 +75,10 @@ export default function ActivityScreen() {
       behavior={Platform.OS === "ios" ? "padding" : "height"}
     >
       <ScrollView
-        contentContainerStyle={styles.container}
+        contentContainerStyle={[
+          styles.container,
+          { paddingBottom: insets.bottom + 40 },
+        ]}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >

@@ -22,8 +22,10 @@ import {
 import { styles } from "../../styles/authentication/reset-password";
 import BackArrow from "../../components/backArrow";
 import { headerStyles } from "../../styles/header.styles";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 export default function ResetPassword() {
+  const insets = useSafeAreaInsets();
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [passwordVisible, setPasswordVisible] = useState(false);
@@ -132,12 +134,15 @@ export default function ResetPassword() {
       behavior={Platform.OS === "ios" ? "padding" : "height"}
     >
       <ScrollView
-        contentContainerStyle={styles.container}
+        contentContainerStyle={[
+          styles.container,
+          { paddingBottom: insets.bottom + 25 },
+        ]}
         keyboardShouldPersistTaps="handled"
       >
         {/* BOTÃO VOLTAR */}
         <TouchableOpacity
-          style={styles.backButton}
+          style={[styles.backButton, { top: insets.top + 7 }]}
           onPress={() => router.replace("/login")}
           accessibilityRole="button"
           accessibilityLabel="Voltar"
@@ -145,7 +150,7 @@ export default function ResetPassword() {
           <BackArrow />
         </TouchableOpacity>
 
-        <Text style={[headerStyles.title, styles.backTitle]}>Nova palavra-passe</Text>
+        <Text style={[headerStyles.title, styles.backTitle, { top: insets.top + 16 }]}>Nova palavra-passe</Text>
 
         <Image
           source={require("../../../assets/Images/Logo.png")}

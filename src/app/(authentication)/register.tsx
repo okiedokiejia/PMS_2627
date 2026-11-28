@@ -22,8 +22,10 @@ import {
 import { styles } from "../../styles/authentication/register.styles";
 import BackArrow from "../../components/backArrow";
 import { headerStyles } from "../../styles/header.styles";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 export default function Register() {
+  const insets = useSafeAreaInsets();
   // Estado dos campos de entrada
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -158,12 +160,15 @@ export default function Register() {
       behavior={Platform.OS === "ios" ? "padding" : "height"}
     >
       <ScrollView
-        contentContainerStyle={styles.container}
+        contentContainerStyle={[
+          styles.container,
+          { paddingTop: insets.top + 32, paddingBottom: insets.bottom + 25 },
+        ]}
         keyboardShouldPersistTaps="handled"
       >
         {/* BOTÃO VOLTAR */}
         <TouchableOpacity
-          style={styles.backButton}
+          style={[styles.backButton, { top: insets.top + 7 }]}
           onPress={() => router.back()}
           accessibilityRole="button"
           accessibilityLabel="Voltar"
@@ -171,7 +176,7 @@ export default function Register() {
           <BackArrow />
         </TouchableOpacity>
 
-        <Text style={[headerStyles.title, styles.backTitle]}>Criar conta</Text>
+        <Text style={[headerStyles.title, styles.backTitle, { top: insets.top + 16 }]}>Criar conta</Text>
 
         {/* LOGO */}
         <Image

@@ -221,7 +221,7 @@ export default function ResourceDetail() {
   return (
     <View style={styles.screen}>
       {/* CABEÇALHO FIXO */}
-      <View style={styles.header}>
+      <View style={[styles.header, { height: insets.top + 60, paddingTop: insets.top }]}>
         <TouchableOpacity style={styles.backButton} onPress={goBack}
           accessibilityRole="button"
           accessibilityLabel="Voltar"

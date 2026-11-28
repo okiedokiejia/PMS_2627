@@ -15,6 +15,7 @@ import CustomAlert from "../components/customAlert";
 import { styles } from "../styles/tabs/ajuda.styles";
 import BackArrow from "../components/backArrow";
 import { headerStyles } from "../styles/header.styles";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 type Contact = {
   id: string;
@@ -57,6 +58,7 @@ const CONTACTS: Contact[] = [
 ];
 
 export default function Ajuda() {
+  const insets = useSafeAreaInsets();
   // Estado do CustomAlert
   const [alertData, setAlertData] = useState({
     visible: false,
@@ -96,7 +98,7 @@ export default function Ajuda() {
     <View style={styles.screen}>
       {/* BOTÃO VOLTAR */}
       <TouchableOpacity
-        style={styles.backButton}
+        style={[styles.backButton, { top: insets.top + 7 }]}
         onPress={() =>
           router.canGoBack() ? router.back() : router.replace("/home")
         }
@@ -106,10 +108,13 @@ export default function Ajuda() {
         <BackArrow />
       </TouchableOpacity>
 
-      <Text style={[headerStyles.title, styles.backTitle]}>Ajuda</Text>
+      <Text style={[headerStyles.title, styles.backTitle, { top: insets.top + 16 }]}>Ajuda</Text>
 
       <ScrollView
-        contentContainerStyle={styles.container}
+        contentContainerStyle={[
+          styles.container,
+          { paddingTop: insets.top + 77, paddingBottom: insets.bottom + 30 },
+        ]}
         showsVerticalScrollIndicator={false}
       >
         {/* MENSAGEM DE APOIO */}

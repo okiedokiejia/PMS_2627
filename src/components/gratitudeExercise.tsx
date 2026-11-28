@@ -124,7 +124,7 @@ const styles = StyleSheet.create({
   },
 
   button: {
-    paddingVertical: 15,
+    paddingVertical: 16,
     borderRadius: 30,
     alignItems: "center",
   },

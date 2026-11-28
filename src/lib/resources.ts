@@ -26,36 +26,43 @@ type IconName = ComponentProps<typeof Ionicons>["name"];
 export const CATEGORIES: {
   value: ResourceCategory;
   label: string;
+  // Nome curto usado nos filtros
+  filterLabel: string;
   description: string;
   icon: IconName;
 }[] = [
   {
     value: "mental_health",
     label: "Saúde mental",
+    filterLabel: "Saúde mental",
     description: "Apoio psicológico e bem-estar",
     icon: "heart-outline",
   },
   {
     value: "rights",
     label: "Direitos do cuidador",
+    filterLabel: "Direitos",
     description: "Estatuto do cuidador informal",
     icon: "document-text-outline",
   },
   {
     value: "social_support",
     label: "Apoio social",
+    filterLabel: "Apoio social",
     description: "Serviços e ajudas na comunidade",
     icon: "hand-left-outline",
   },
   {
     value: "caregiver_networks",
     label: "Redes de cuidadores",
+    filterLabel: "Redes",
     description: "Grupos e partilha de experiências",
     icon: "people-outline",
   },
   {
     value: "daily_life",
     label: "Cuidar no dia a dia",
+    filterLabel: "Dia a dia",
     description: "Dicas práticas de informação",
     icon: "sunny-outline",
   },

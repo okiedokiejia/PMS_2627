@@ -144,7 +144,7 @@ export default function Notifications() {
   return (
     <View style={styles.screen}>
       {/* CABEÇALHO */}
-      <View style={styles.header}>
+      <View style={[styles.header, { height: insets.top + 60, paddingTop: insets.top }]}>
         <TouchableOpacity
           style={styles.backButton}
           onPress={() => router.back()}

@@ -167,7 +167,7 @@ const styles = StyleSheet.create({
 
   button: {
     flex: 1,
-    paddingVertical: 14,
+    paddingVertical: 16,
     borderRadius: 30,
     alignItems: "center",
   },
@@ -182,7 +182,7 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: "#FFFFFF",
     borderWidth: 1.5,
-    paddingVertical: 14,
+    paddingVertical: 16,
     borderRadius: 30,
     alignItems: "center",
   },

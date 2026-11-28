@@ -2,11 +2,13 @@ import { useEffect, useRef, useState } from "react";
 import { Stack, useRouter, useSegments } from "expo-router";
 import * as Linking from "expo-linking";
 import type { Session } from "@supabase/supabase-js";
-import { View } from "react-native";
+import { View, StyleSheet } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { supabase } from "../lib/supabase";
 import Toast from "../components/toast";
 
 export default function RootLayout() {
+  const insets = useSafeAreaInsets();
   const router = useRouter();
   const segments = useSegments() as string[];
 
@@ -156,8 +158,24 @@ export default function RootLayout() {
     <View style={{ flex: 1 }}>
       <Stack screenOptions={{ headerShown: false }} />
 
+      {/* FUNDO DA BARRA DE ESTADO */}
+      <View
+        pointerEvents="none"
+        style={[styles.statusBarBackground, { height: insets.top }]}
+      />
+
       {/* AVISOS FLUTUANTES */}
       <Toast />
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  statusBarBackground: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    right: 0,
+    backgroundColor: "#FFFFFF",
+  },
+});

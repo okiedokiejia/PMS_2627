@@ -26,7 +26,7 @@ type Filter = ResourceCategory | "all" | "favorites";
 const FILTERS: { value: Filter; label: string }[] = [
   { value: "all", label: "Todos" },
   { value: "favorites", label: "Favoritos" },
-  ...CATEGORIES.map(({ value, label }) => ({ value, label })),
+  ...CATEGORIES.map(({ value, filterLabel }) => ({ value, label: filterLabel })),
 ];
 
 // Comparar textos sem distinguir maiúsculas nem acentos
@@ -270,13 +270,6 @@ export default function Resources() {
               onPress={() => setFilter(item.value)}
               activeOpacity={0.7}
             >
-              {item.value === "favorites" && (
-                <Ionicons
-                  name={isSelected ? "bookmark" : "bookmark-outline"}
-                  size={14}
-                  color={isSelected ? "#FFFFFF" : "#5886D2"}
-                />
-              )}
               <Text
                 style={[styles.chipText, isSelected && styles.chipTextSelected]}
               >

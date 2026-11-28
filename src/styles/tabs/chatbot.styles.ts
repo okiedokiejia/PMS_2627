@@ -6,7 +6,7 @@ export const styles = StyleSheet.create({
   },
   safeArea: {
     flex: 1,
-    backgroundColor: "#FAF8F5",
+    backgroundColor: "#FFFFFF",
   },
   // Igual ao cabeçalho das outras páginas
   pageHeader: {
@@ -16,12 +16,12 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 25,
     paddingTop: 20,
     paddingBottom: 15,
-    backgroundColor: "#FAF8F5",
+    backgroundColor: "#FFFFFF",
   },
   modeSelector: {
     paddingHorizontal: 25,
     paddingBottom: 12,
-    backgroundColor: "#FAF8F5",
+    backgroundColor: "#FFFFFF",
   },
   header: {
     flexDirection: "row",
@@ -30,8 +30,8 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 18,
     paddingVertical: 14,
     borderBottomWidth: 1,
-    borderBottomColor: "#ECE6DD",
-    backgroundColor: "#FAF8F5",
+    borderBottomColor: "#E5E5E5",
+    backgroundColor: "#FFFFFF",
   },
   headerLeft: {
     flexDirection: "row",
@@ -116,11 +116,11 @@ export const styles = StyleSheet.create({
     gap: 10,
   },
   promptCard: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#F7F8FA",
     borderRadius: 16,
     padding: 14,
     borderWidth: 1,
-    borderColor: "#EAE3D9",
+    borderColor: "#E5E5E5",
   },
   promptCardTitle: {
     fontSize: 13,
@@ -168,9 +168,7 @@ export const styles = StyleSheet.create({
     borderBottomRightRadius: 6,
   },
   modelBubble: {
-    backgroundColor: "#FFFFFF",
-    borderWidth: 1,
-    borderColor: "#EAE3D9",
+    backgroundColor: "#E3EBF8",
     borderBottomLeftRadius: 6,
   },
   bubbleText: {
@@ -206,9 +204,7 @@ export const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 8,
-    backgroundColor: "#FFFFFF",
-    borderWidth: 1,
-    borderColor: "#EAE3D9",
+    backgroundColor: "#E3EBF8",
     borderRadius: 18,
     paddingHorizontal: 14,
     paddingVertical: 10,
@@ -244,17 +240,17 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingTop: 10,
     paddingBottom: 8,
-    backgroundColor: "#FAF8F5",
+    backgroundColor: "#FFFFFF",
     borderTopWidth: 1,
-    borderTopColor: "#ECE6DD",
+    borderTopColor: "#E5E5E5",
   },
   composerCard: {
     flexDirection: "row",
     alignItems: "flex-end",
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#F7F8FA",
     borderRadius: 24,
     borderWidth: 1,
-    borderColor: "#E3DCD1",
+    borderColor: "#E5E5E5",
     paddingLeft: 16,
     paddingRight: 6,
     paddingVertical: 6,

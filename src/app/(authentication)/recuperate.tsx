@@ -22,8 +22,10 @@ import {
 import { styles } from "../../styles/authentication/recuperate.styles";
 import BackArrow from "../../components/backArrow";
 import { headerStyles } from "../../styles/header.styles";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 export default function Recuperate() {
+  const insets = useSafeAreaInsets();
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -128,12 +130,15 @@ export default function Recuperate() {
       behavior={Platform.OS === "ios" ? "padding" : "height"}
     >
       <ScrollView
-        contentContainerStyle={styles.container}
+        contentContainerStyle={[
+          styles.container,
+          { paddingBottom: insets.bottom + 25 },
+        ]}
         keyboardShouldPersistTaps="handled"
       >
         {/* BOTÃO VOLTAR */}
         <TouchableOpacity
-          style={styles.backButton}
+          style={[styles.backButton, { top: insets.top + 7 }]}
           onPress={() =>
             router.canGoBack() ? router.back() : router.replace("/index")
           }
@@ -143,7 +148,7 @@ export default function Recuperate() {
           <BackArrow />
         </TouchableOpacity>
 
-        <Text style={[headerStyles.title, styles.backTitle]}>Recuperar conta</Text>
+        <Text style={[headerStyles.title, styles.backTitle, { top: insets.top + 16 }]}>Recuperar conta</Text>
 
         {/* LOGO */}
         <Image
