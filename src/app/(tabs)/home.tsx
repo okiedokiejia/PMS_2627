@@ -12,7 +12,8 @@ import GoalCard from "../../components/goalCard";
 import InfoBanner from "../../components/infoBanner";
 import { getFormattedToday } from "../../lib/date";
 import { styles } from "../../styles/tabs/home.styles";
-import { getTodayLog } from "../../lib/dailyLogs";
+import { getTodayLog, saveTodayMood } from "../../lib/dailyLogs";
+import { showToast } from "../../lib/toast";
 import { useTodayMood } from "../../context/todayMoodContext";
 
 export default function Home() {
@@ -53,6 +54,25 @@ export default function Home() {
     void loadTodayMood();
   }, []);
 
+  // Guardar o humor logo que é escolhido
+  const handleSelectMood = async (value: number) => {
+    const previousMood = mood;
+    setMood(value);
+
+    try {
+      await saveTodayMood(value);
+      showToast("Humor guardado", "Podes completar o registo em Registar.");
+    } catch {
+      // Se falhar, volta ao humor anterior
+      setMood(previousMood);
+      showToast(
+        "Não foi possível guardar",
+        "Verifica a ligação e tenta novamente.",
+        "error",
+      );
+    }
+  };
+
   return (
     <ScrollView contentContainerStyle={styles.container}>
       {/* CABEÇALHO */}
@@ -69,7 +89,7 @@ export default function Home() {
       {/* COMO TE SENTES HOJE */}
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>Como te sentes hoje?</Text>
-        <MoodSelector selectedMood={mood} onSelectMood={setMood} />
+        <MoodSelector selectedMood={mood} onSelectMood={handleSelectMood} />
       </View>
 
       {/* PRECISAS DE DESABAFAR */}

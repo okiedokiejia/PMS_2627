@@ -16,7 +16,9 @@ export type DailyLogInput = {
 };
 
 // Registo guardado, com a respetiva data
-export type DailyLog = DailyLogInput & {
+// (o stress pode faltar quando só o humor foi registado na página inicial)
+export type DailyLog = Omit<DailyLogInput, "stress"> & {
+  stress: number | null;
   date: string;
 };
 
@@ -39,7 +41,7 @@ function toDailyLog(row: any): DailyLog {
 }
 
 // Buscar o registo de hoje (ou null se ainda não existir)
-export async function getTodayLog(): Promise<DailyLogInput | null> {
+export async function getTodayLog(): Promise<DailyLog | null> {
   const { data, error } = await supabase
     .from("daily_logs")
     .select(LOG_COLUMNS)
@@ -87,6 +89,30 @@ export async function saveTodayLog(log: DailyLogInput) {
       self_time: log.selfTime,
       had_help: log.hadHelp,
       note: log.note.trim() || null,
+      updated_at: new Date().toISOString(),
+    },
+    { onConflict: "user_id,log_date" },
+  );
+
+  if (error) {
+    throw error;
+  }
+}
+
+// Guardar só o humor de hoje (usado na página inicial)
+// Se já existir um registo hoje, só o humor é alterado; o resto mantém-se
+export async function saveTodayMood(mood: number) {
+  const { data: userData, error: userError } = await supabase.auth.getUser();
+
+  if (userError || !userData.user) {
+    throw new Error("Sessão expirada. Inicia sessão novamente.");
+  }
+
+  const { error } = await supabase.from("daily_logs").upsert(
+    {
+      user_id: userData.user.id,
+      log_date: getTodayDateString(),
+      mood,
       updated_at: new Date().toISOString(),
     },
     { onConflict: "user_id,log_date" },
