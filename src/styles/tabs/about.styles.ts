@@ -32,12 +32,6 @@ export const styles = StyleSheet.create({
     marginRight: 10,
   },
 
-  profileButton: {
-    width: 36,
-    height: 36,
-    alignItems: "center",
-    justifyContent: "center",
-  },
 
   // ScrollView
   scrollView: {
