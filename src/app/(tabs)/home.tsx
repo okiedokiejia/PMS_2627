@@ -67,7 +67,7 @@ export default function Home() {
       setMood(previousMood);
       showToast(
         "Não foi possível guardar",
-        "Verifica a ligação e tenta novamente.",
+        "Verifica a ligação à internet e tenta novamente.",
         "error",
       );
     }

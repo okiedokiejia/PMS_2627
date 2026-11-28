@@ -21,11 +21,13 @@ export const styles = StyleSheet.create({
 
   backButton: {
     padding: 7,
-    marginRight: 8,
+    marginLeft: -8,
+    marginRight: 3,
   },
 
   headerTitle: {
     flex: 1,
+    marginRight: 12,
   },
 
   helpButton: {

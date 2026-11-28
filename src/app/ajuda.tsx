@@ -174,7 +174,9 @@ export default function Ajuda() {
         {/* VOLTAR À CONVERSA */}
         <TouchableOpacity
           style={styles.secondaryButton}
-          onPress={() => router.navigate("/chat")}
+          onPress={() =>
+            router.navigate({ pathname: "/chat", params: { from: "/ajuda" } })
+          }
           activeOpacity={0.8}
         >
           <Text style={styles.secondaryButtonText}>Voltar à conversa</Text>

@@ -88,8 +88,8 @@ export default function Progress() {
         <View style={styles.centered}>
           <Ionicons name="cloud-offline-outline" size={44} color="#C0533A" />
           <Text style={styles.emptyText}>
-            Não foi possível carregar a tua evolução. Verifica a ligação e tenta
-            novamente.
+            Não foi possível carregar a tua evolução. Verifica a ligação à
+            internet e tenta novamente.
           </Text>
         </View>
       );
@@ -106,7 +106,12 @@ export default function Progress() {
 
           <TouchableOpacity
             style={styles.button}
-            onPress={() => router.navigate("/daily-log")}
+            onPress={() =>
+              router.navigate({
+                pathname: "/daily-log",
+                params: { from: "/progress" },
+              })
+            }
           >
             <Text style={styles.buttonText}>Registar o meu dia</Text>
           </TouchableOpacity>
@@ -142,7 +147,9 @@ export default function Progress() {
         {stressStreak >= 3 && (
           <StressAlertCard
             days={stressStreak}
-            onChat={() => router.navigate("/chat")}
+            onChat={() =>
+              router.navigate({ pathname: "/chat", params: { from: "/progress" } })
+            }
             onBreathe={() => router.push("/activity/breathing")}
           />
         )}

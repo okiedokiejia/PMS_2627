@@ -20,15 +20,14 @@ export const styles = StyleSheet.create({
   },
 
   backButton: {
+    marginLeft: -11,
     paddingRight: 10,
     paddingVertical: 5,
   },
 
   title: {
     flex: 1,
-    fontSize: 22,
-    fontWeight: "bold",
-    color: "#000000",
+    marginRight: 12,
   },
 
   notFound: {

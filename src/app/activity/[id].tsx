@@ -8,7 +8,6 @@ import {
   Platform,
 } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
-import { Ionicons } from "@react-native-vector-icons/ionicons";
 import HeaderActions from "../../components/headerActions";
 import BreathingExercise from "../../components/breathingExercise";
 import GuidedSteps from "../../components/guidedSteps";
@@ -16,6 +15,8 @@ import GratitudeExercise from "../../components/gratitudeExercise";
 import ActivityComplete from "../../components/activityComplete";
 import { getActivity } from "../../lib/activities";
 import { styles } from "../../styles/tabs/activity.styles";
+import BackArrow from "../../components/backArrow";
+import { headerStyles } from "../../styles/header.styles";
 
 // Página de uma atividade (o id vem do endereço, ex.: /activity/breathing)
 export default function ActivityScreen() {
@@ -79,10 +80,10 @@ export default function ActivityScreen() {
         {/* CABEÇALHO */}
         <View style={styles.header}>
           <TouchableOpacity style={styles.backButton} onPress={goBack}>
-            <Ionicons name="arrow-back" size={28} color="#000000" />
+            <BackArrow />
           </TouchableOpacity>
 
-          <Text style={styles.title} numberOfLines={1}>
+          <Text style={[headerStyles.title, styles.title]}>
             {activity?.title ?? "Atividade"}
           </Text>
 

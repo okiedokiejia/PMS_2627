@@ -20,12 +20,14 @@ export const styles = StyleSheet.create({
   },
 
   backButton: {
+    marginLeft: -11,
     paddingRight: 10,
     paddingVertical: 5,
   },
 
   title: {
     flex: 1,
+    marginRight: 12,
   },
 
   periodSelector: {

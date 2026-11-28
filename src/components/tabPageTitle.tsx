@@ -40,19 +40,27 @@ export default function TabPageTitle({ title }: TabPageTitleProps) {
         </TouchableOpacity>
       )}
 
-      <Text style={headerStyles.title}>{title}</Text>
+      <Text style={[headerStyles.title, styles.title]}>{title}</Text>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
+  // Ocupa o espaço livre; se o título não couber, passa para duas linhas
   row: {
+    flex: 1,
     flexDirection: "row",
     alignItems: "center",
+    marginRight: 12,
   },
 
   backButton: {
+    marginLeft: -11,
     paddingRight: 10,
     paddingVertical: 5,
+  },
+
+  title: {
+    flexShrink: 1,
   },
 });

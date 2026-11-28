@@ -74,8 +74,8 @@ export default function History() {
         <View style={styles.centered}>
           <Ionicons name="cloud-offline-outline" size={44} color="#C0533A" />
           <Text style={styles.emptyText}>
-            Não foi possível carregar o histórico. Verifica a ligação e tenta
-            novamente.
+            Não foi possível carregar o histórico. Verifica a ligação à
+            internet e tenta novamente.
           </Text>
         </View>
       );
@@ -91,7 +91,12 @@ export default function History() {
 
           <TouchableOpacity
             style={styles.button}
-            onPress={() => router.navigate("/daily-log")}
+            onPress={() =>
+              router.navigate({
+                pathname: "/daily-log",
+                params: { from: "/history" },
+              })
+            }
           >
             <Text style={styles.buttonText}>Registar o meu dia</Text>
           </TouchableOpacity>

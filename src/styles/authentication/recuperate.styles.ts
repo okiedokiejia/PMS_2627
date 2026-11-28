@@ -79,7 +79,7 @@ export const styles = StyleSheet.create({
   backButton: {
     position: "absolute",
     top: 55,
-    left: 15,
+    left: 4,
     zIndex: 1,
     padding: 10,
   },
@@ -87,6 +87,6 @@ export const styles = StyleSheet.create({
   backTitle: {
     position: "absolute",
     top: 64,
-    left: 62,
+    left: 50,
   },
 });
