@@ -142,6 +142,7 @@ export default function Progress() {
           <StressAlertCard
             days={stressStreak}
             onChat={() => router.navigate("/chat")}
+            onBreathe={() => router.push("/activity/breathing")}
           />
         )}
 
@@ -156,8 +157,8 @@ export default function Progress() {
           />
 
           <Text style={styles.chartCaption}>
-            Escala de 1 a 5. No humor, mais alto é melhor; no stress, mais alto é
-            pior.
+            Escala de 1 a 5. No humor, mais alto é melhor; no stress, mais alto
+            é pior.
             {period === "fiveMonths" && " Cada ponto é a média de uma semana."}
           </Text>
         </SectionCard>
@@ -208,5 +209,3 @@ export default function Progress() {
     </ScrollView>
   );
 }
-
-
