@@ -31,6 +31,13 @@ export function average(values: number[]) {
   return sum / values.length;
 }
 
+// Valores de stress dos registos que o têm (os registos só de humor não têm)
+function getStressValues(logs: DailyLog[]) {
+  return logs
+    .map((log) => log.stress)
+    .filter((stress): stress is number => stress !== null);
+}
+
 // Formatar uma média com uma casa decimal (ex.: 3.2 -> "3,2")
 export function formatAverage(value: number | null) {
   return value === null ? "-" : value.toFixed(1).replace(".", ",");
@@ -40,7 +47,7 @@ export function formatAverage(value: number | null) {
 export function getSummary(logs: DailyLog[], period: Period) {
   return {
     averageMood: average(logs.map((log) => log.mood)),
-    averageStress: average(logs.map((log) => log.stress)),
+    averageStress: average(getStressValues(logs)),
     logCount: logs.length,
     totalDays: PERIOD_DAYS[period],
   };
@@ -87,7 +94,7 @@ export function getChartData(logs: DailyLog[], period: Period): ChartData {
       .filter((log): log is DailyLog => log !== undefined);
 
     chartData.mood.push(average(groupLogs.map((log) => log.mood)));
-    chartData.stress.push(average(groupLogs.map((log) => log.stress)));
+    chartData.stress.push(average(getStressValues(groupLogs)));
     chartData.labels.push(getChartLabel(period, group[0], index, groups));
   });
 
@@ -189,14 +196,18 @@ function compareGroups(groupA: number[], groupB: number[]) {
 
 // Dia da semana com o stress mais alto (se for claramente acima da média)
 function findStressfulWeekday(logs: DailyLog[]) {
-  const overallStress = average(logs.map((log) => log.stress))!;
+  const overallStress = average(getStressValues(logs));
+
+  if (overallStress === null) {
+    return null;
+  }
   let worstDay: number | null = null;
   let worstAverage = 0;
 
   for (let weekday = 0; weekday < 7; weekday++) {
-    const dayStress = logs
-      .filter((log) => parseDateString(log.date).getDay() === weekday)
-      .map((log) => log.stress);
+    const dayStress = getStressValues(
+      logs.filter((log) => parseDateString(log.date).getDay() === weekday),
+    );
 
     if (dayStress.length < MIN_GROUP_SIZE) {
       continue;
@@ -242,8 +253,8 @@ export function getPatterns(logs: DailyLog[]) {
 
   // 3. Ajuda e stress
   const helpDifference = compareGroups(
-    logs.filter((log) => log.hadHelp === "no").map((log) => log.stress),
-    logs.filter((log) => log.hadHelp === "yes").map((log) => log.stress),
+    getStressValues(logs.filter((log) => log.hadHelp === "no")),
+    getStressValues(logs.filter((log) => log.hadHelp === "yes")),
   );
   if (helpDifference !== null && helpDifference >= PATTERN_THRESHOLD) {
     patterns.push(
@@ -273,14 +284,16 @@ const HIGH_STRESS_LEVEL = 4;
 export function getHighStressStreak(logs: DailyLog[]) {
   const logsByDate = new Map(logs.map((log) => [log.date, log]));
 
-  // Começar hoje, ou ontem se hoje ainda não foi registado
-  let daysAgo = logsByDate.has(getDateStringDaysAgo(0)) ? 0 : 1;
+  // Começar hoje, ou ontem se hoje ainda não tem stress registado
+  // (por exemplo, se só o humor foi guardado na página inicial)
+  const todayStress = logsByDate.get(getDateStringDaysAgo(0))?.stress ?? null;
+  let daysAgo = todayStress !== null ? 0 : 1;
   let streak = 0;
 
   while (true) {
     const log = logsByDate.get(getDateStringDaysAgo(daysAgo));
 
-    if (!log || log.stress < HIGH_STRESS_LEVEL) {
+    if (!log || log.stress === null || log.stress < HIGH_STRESS_LEVEL) {
       return streak;
     }
 

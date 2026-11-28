@@ -55,6 +55,9 @@ export default function DailyLog() {
   // Indica se já existe um registo de hoje (para atualizar em vez de criar)
   const [alreadyLogged, setAlreadyLogged] = useState(false);
 
+  // Indica se hoje só foi guardado o humor (na página inicial)
+  const [onlyMoodLogged, setOnlyMoodLogged] = useState(false);
+
   // Mostrar a mensagem de confirmação depois de guardar
   const [showSaved, setShowSaved] = useState(false);
 
@@ -79,7 +82,9 @@ export default function DailyLog() {
           setSelfTime(log.selfTime);
           setHadHelp(log.hadHelp);
           setNote(log.note);
-          setAlreadyLogged(true);
+          // Registo completo (tem stress) ou só com o humor da página inicial
+          setAlreadyLogged(log.stress !== null);
+          setOnlyMoodLogged(log.stress === null);
         }
       } catch (error) {
         showToast(
@@ -117,6 +122,7 @@ export default function DailyLog() {
       });
 
       setAlreadyLogged(true);
+      setOnlyMoodLogged(false);
       setShowSaved(true);
     } catch (error) {
       showToast(
@@ -182,6 +188,14 @@ export default function DailyLog() {
         {alreadyLogged && (
           <Text style={styles.alreadyLogged}>
             Já registaste o dia de hoje. Podes alterar as respostas.
+          </Text>
+        )}
+
+        {/* AVISO DE HUMOR JÁ GUARDADO NA PÁGINA INICIAL */}
+        {onlyMoodLogged && (
+          <Text style={styles.alreadyLogged}>
+            Já guardaste o teu humor de hoje. Podes completar o registo com o
+            resto das respostas.
           </Text>
         )}
 

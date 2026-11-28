@@ -16,6 +16,8 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import HeaderActions from "../../components/headerActions";
 import TabPageTitle from "../../components/tabPageTitle";
 import { styles } from "../../styles/tabs/chatbot.styles";
+import SegmentedControl from "../../components/segmentedControl";
+import ActivityList from "../../components/activityList";
 
 type ChatIconName =
   | "heart-outline"
@@ -80,6 +82,14 @@ const CAREGIVER_PROMPTS = [
   },
 ];
 
+// Separadores do topo: conversar com o assistente ou fazer uma atividade
+type ChatMode = "chat" | "activities";
+
+const MODE_OPTIONS = [
+  { value: "chat", label: "Conversar" },
+  { value: "activities", label: "Atividades" },
+] as const;
+
 const createId = () =>
   `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
 
@@ -87,6 +97,7 @@ const formatTime = () =>
   new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
 
 export default function CaregiverChatScreen() {
+  const [mode, setMode] = useState<ChatMode>("chat");
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -168,9 +179,7 @@ export default function CaregiverChatScreen() {
       <View
         style={[styles.messageRow, isUser ? styles.userRow : styles.modelRow]}
       >
-        {!isUser && (
-          <Image source={LOGO} style={styles.botAvatar} />
-        )}
+        {!isUser && <Image source={LOGO} style={styles.botAvatar} />}
 
         <View
           style={[
@@ -247,104 +256,123 @@ export default function CaregiverChatScreen() {
         <HeaderActions />
       </View>
 
-      {/* Warm Header */}
-      <View style={styles.header}>
-        <View style={styles.headerLeft}>
-          <View style={styles.headerDot} />
-          <View>
-            <Text style={styles.headerTitle}>CareSpace</Text>
-            <Text style={styles.headerSubtitle}>
-              O teu espaço de apoio emocional
-            </Text>
-          </View>
-        </View>
-
-        {messages.length > 0 && (
-          <TouchableOpacity
-            onPress={handleNewConversation}
-            style={styles.resetButton}
-            activeOpacity={0.7}
-          >
-            <ChatIcon name="refresh-outline" size={16} color="#5886D2" />
-            <Text style={styles.resetText}>Recomeçar</Text>
-          </TouchableOpacity>
-        )}
+      {/* CONVERSAR / ATIVIDADES */}
+      <View style={styles.modeSelector}>
+        <SegmentedControl
+          segments={MODE_OPTIONS}
+          selectedValue={mode}
+          onSelect={setMode}
+        />
       </View>
 
-      <KeyboardAvoidingView
-        style={styles.flex}
-        behavior={Platform.OS === "ios" ? "padding" : "height"}
-        keyboardVerticalOffset={Platform.OS === "ios" ? 0 : 12}
-      >
-        {/* Chat Area or Welcome Screen */}
-        {messages.length === 0 ? (
-          renderEmptyState()
-        ) : (
-          <FlatList
-            ref={flatListRef}
-            data={messages}
-            keyExtractor={(item) => item.id}
-            renderItem={renderMessage}
-            contentContainerStyle={styles.chatList}
-            keyboardShouldPersistTaps="handled"
-            onContentSizeChange={() =>
-              flatListRef.current?.scrollToEnd({ animated: true })
-            }
-            ListFooterComponent={
-              isLoading ? (
-                <View style={styles.loadingRow}>
-                  <Image source={LOGO} style={styles.botAvatar} />
-                  <View style={styles.loadingBubble}>
-                    <ActivityIndicator size="small" color="#5886D2" />
-                    <Text style={styles.loadingText}>
-                      Estou aqui para te ouvir...
-                    </Text>
-                  </View>
-                </View>
-              ) : undefined
-            }
-          />
-        )}
+      {mode === "activities" ? (
+        <ActivityList />
+      ) : (
+        <>
+          {/* Warm Header */}
+          <View style={styles.header}>
+            <View style={styles.headerLeft}>
+              <View style={styles.headerDot} />
+              <View>
+                <Text style={styles.headerTitle}>CareSpace</Text>
+                <Text style={styles.headerSubtitle}>
+                  O teu espaço de apoio emocional
+                </Text>
+              </View>
+            </View>
 
-        {/* Gentle Error Banner */}
-        {error && (
-          <View style={styles.errorBanner}>
-            <ChatIcon name="alert-circle-outline" size={16} color="#9B4444" />
-            <Text style={styles.errorText}>{error}</Text>
-          </View>
-        )}
-
-        {/* Bottom Composer */}
-        <View style={styles.composerWrapper}>
-          <View style={styles.composerCard}>
-            <TextInput
-              style={styles.input}
-              value={input}
-              onChangeText={setInput}
-              placeholder="Partilha o que te vai na cabeça..."
-              placeholderTextColor="#8F9692"
-              multiline
-              maxLength={1500}
-            />
-            <TouchableOpacity
-              onPress={() => sendMessage()}
-              disabled={!input.trim() || isLoading}
-              activeOpacity={0.8}
-              style={[
-                styles.sendButton,
-                (!input.trim() || isLoading) && styles.sendButtonDisabled,
-              ]}
-            >
-              <ChatIcon name="arrow-up" size={18} color="#FFFFFF" />
-            </TouchableOpacity>
+            {messages.length > 0 && (
+              <TouchableOpacity
+                onPress={handleNewConversation}
+                style={styles.resetButton}
+                activeOpacity={0.7}
+              >
+                <ChatIcon name="refresh-outline" size={16} color="#5886D2" />
+                <Text style={styles.resetText}>Recomeçar</Text>
+              </TouchableOpacity>
+            )}
           </View>
 
-          <Text style={styles.disclaimer}>
-            Apoio emocional — não substitui cuidados médicos nem apoio em
-            situações de crise.
-          </Text>
-        </View>
-      </KeyboardAvoidingView>
+          <KeyboardAvoidingView
+            style={styles.flex}
+            behavior={Platform.OS === "ios" ? "padding" : "height"}
+            keyboardVerticalOffset={Platform.OS === "ios" ? 0 : 12}
+          >
+            {/* Chat Area or Welcome Screen */}
+            {messages.length === 0 ? (
+              renderEmptyState()
+            ) : (
+              <FlatList
+                ref={flatListRef}
+                data={messages}
+                keyExtractor={(item) => item.id}
+                renderItem={renderMessage}
+                contentContainerStyle={styles.chatList}
+                keyboardShouldPersistTaps="handled"
+                onContentSizeChange={() =>
+                  flatListRef.current?.scrollToEnd({ animated: true })
+                }
+                ListFooterComponent={
+                  isLoading ? (
+                    <View style={styles.loadingRow}>
+                      <Image source={LOGO} style={styles.botAvatar} />
+                      <View style={styles.loadingBubble}>
+                        <ActivityIndicator size="small" color="#5886D2" />
+                        <Text style={styles.loadingText}>
+                          Estou aqui para te ouvir...
+                        </Text>
+                      </View>
+                    </View>
+                  ) : undefined
+                }
+              />
+            )}
+
+            {/* Gentle Error Banner */}
+            {error && (
+              <View style={styles.errorBanner}>
+                <ChatIcon
+                  name="alert-circle-outline"
+                  size={16}
+                  color="#9B4444"
+                />
+                <Text style={styles.errorText}>{error}</Text>
+              </View>
+            )}
+
+            {/* Bottom Composer */}
+            <View style={styles.composerWrapper}>
+              <View style={styles.composerCard}>
+                <TextInput
+                  style={styles.input}
+                  value={input}
+                  onChangeText={setInput}
+                  placeholder="Partilha o que te vai na cabeça..."
+                  placeholderTextColor="#8F9692"
+                  multiline
+                  maxLength={1500}
+                />
+                <TouchableOpacity
+                  onPress={() => sendMessage()}
+                  disabled={!input.trim() || isLoading}
+                  activeOpacity={0.8}
+                  style={[
+                    styles.sendButton,
+                    (!input.trim() || isLoading) && styles.sendButtonDisabled,
+                  ]}
+                >
+                  <ChatIcon name="arrow-up" size={18} color="#FFFFFF" />
+                </TouchableOpacity>
+              </View>
+
+              <Text style={styles.disclaimer}>
+                Apoio emocional — não substitui cuidados médicos nem apoio em
+                situações de crise.
+              </Text>
+            </View>
+          </KeyboardAvoidingView>
+        </>
+      )}
     </SafeAreaView>
   );
 }

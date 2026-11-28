@@ -18,6 +18,11 @@ export const styles = StyleSheet.create({
     paddingBottom: 15,
     backgroundColor: "#FAF8F5",
   },
+  modeSelector: {
+    paddingHorizontal: 25,
+    paddingBottom: 12,
+    backgroundColor: "#FAF8F5",
+  },
   header: {
     flexDirection: "row",
     alignItems: "center",

@@ -25,8 +25,11 @@ export default function HistoryItem({ log, onEdit }: HistoryItemProps) {
   const mood = getMood(log.mood);
   const sleepLabel = getSleepLabel(log.sleptWell);
 
-  // Resumo por baixo da data (ex.: "Stress 2/5 · Dormiu mal")
-  const summary = [`Stress ${log.stress}/5`, sleepLabel]
+  // Se só o humor foi registado (na página inicial), não há stress
+  const summary = [
+    log.stress === null ? "Só humor registado" : `Stress ${log.stress}/5`,
+    sleepLabel,
+  ]
     .filter(Boolean)
     .join(" · ");
 
@@ -35,7 +38,10 @@ export default function HistoryItem({ log, onEdit }: HistoryItemProps) {
     { label: "Humor", value: mood.label },
     {
       label: "Stress",
-      value: `${log.stress} - ${STRESS_LABELS[log.stress - 1]}`,
+      value:
+        log.stress === null
+          ? null
+          : `${log.stress} - ${STRESS_LABELS[log.stress - 1]}`,
     },
     { label: "Sono", value: sleepLabel },
     { label: "Cansaço", value: getTiredLabel(log.feltTired) },
@@ -125,8 +131,6 @@ const styles = StyleSheet.create({
   iconCircle: {
     width: 48,
     height: 48,
-    borderRadius: 24,
-    backgroundColor: "#ECEEF2",
     justifyContent: "center",
     alignItems: "center",
   },
