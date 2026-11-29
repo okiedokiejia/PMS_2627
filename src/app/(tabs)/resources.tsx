@@ -169,11 +169,6 @@ export default function Resources() {
               <View style={styles.cardText}>
                 <Text style={styles.cardTitle}>{category.label}</Text>
                 <Text style={styles.cardSummary}>{category.description}</Text>
-                <Text style={styles.cardCount}>
-                  {countLabel(
-                    resources.filter((r) => r.category === category.value).length,
-                  )}
-                </Text>
               </View>
 
               <Ionicons name="arrow-forward" size={22} color="#777777" />

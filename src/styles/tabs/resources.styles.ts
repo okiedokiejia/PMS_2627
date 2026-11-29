@@ -131,12 +131,6 @@ export const styles = StyleSheet.create({
     color: "#777777",
   },
 
-  cardCount: {
-    fontSize: 12,
-    color: "#5886D2",
-    marginTop: 4,
-  },
-
   resourceCategory: {
     fontSize: 12,
     fontWeight: "600",
