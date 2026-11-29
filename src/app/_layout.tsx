@@ -6,6 +6,7 @@ import { View, StyleSheet } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { supabase } from "../lib/supabase";
 import Toast from "../components/toast";
+import { syncProfilePhotoUser } from "../lib/profilePhoto";
 
 export default function RootLayout() {
   const insets = useSafeAreaInsets();
@@ -30,6 +31,7 @@ export default function RootLayout() {
       }
 
       if (mounted) {
+        syncProfilePhotoUser(data.session?.user.id ?? null);
         setSession(data.session);
         setAuthReady(true);
       }
@@ -40,6 +42,7 @@ export default function RootLayout() {
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((_event, newSession) => {
+      syncProfilePhotoUser(newSession?.user.id ?? null);
       setSession(newSession);
       setAuthReady(true);
     });

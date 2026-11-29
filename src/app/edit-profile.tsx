@@ -17,6 +17,11 @@ import { supabase } from "../lib/supabase";
 import HelpButton from "../components/helpButton";
 import CustomAlert from "../components/customAlert";
 import { showToast } from "../lib/toast";
+import {
+  getLastProfilePhotoUrl,
+  getProfilePhotoUrl,
+  setProfilePhotoCache,
+} from "../lib/profilePhoto";
 import { styles } from "../styles/tabs/edit-profile.styles";
 import BackArrow from "../components/backArrow";
 import { headerStyles } from "../styles/header.styles";
@@ -28,7 +33,19 @@ export default function EditProfile() {
   const insets = useSafeAreaInsets();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
+  const [avatarUrl, setAvatarUrl] = useState<string | null | undefined>(
+    getLastProfilePhotoUrl,
+  );
+  const [photoFailed, setPhotoFailed] = useState(false);
+
+  // Mostrar o ícone predefinido se a fotografia demorar a carregar
+  useEffect(() => {
+    const timeout = setTimeout(() => {
+      setAvatarUrl((current) => (current === undefined ? null : current));
+    }, 3000);
+
+    return () => clearTimeout(timeout);
+  }, []);
 
   const [userId, setUserId] = useState("");
 
@@ -146,23 +163,8 @@ export default function EditProfile() {
 
         const currentAvatarPath = user.user_metadata?.avatar_path ?? null;
 
-
-        if (currentAvatarPath) {
-          const { data: signedData, error: signedError } =
-            await supabase.storage
-              .from("profile-photos")
-              .createSignedUrl(currentAvatarPath, 3600);
-
-          if (signedError) {
-            console.error(
-              "Erro ao carregar fotografia:",
-              signedError.message,
-            );
-            setAvatarUrl(null);
-          } else {
-            setAvatarUrl(signedData.signedUrl);
-          }
-        }
+        setPhotoFailed(false);
+        setAvatarUrl(await getProfilePhotoUrl(currentAvatarPath));
       } catch (error) {
         console.error("Erro ao carregar perfil:", error);
         router.replace("/");
@@ -253,6 +255,8 @@ export default function EditProfile() {
       }
 
       // 4. Atualizar a interface.
+      setProfilePhotoCache(newPath, signedData.signedUrl);
+      setPhotoFailed(false);
       setAvatarUrl(signedData.signedUrl);
 
       // 5. Eliminar todas as fotografias antigas, mantendo apenas a atual.
@@ -306,6 +310,7 @@ export default function EditProfile() {
       if (updateError) throw updateError;
 
       // 2. Atualizar a interface para a imagem padrão.
+      setProfilePhotoCache(null, null);
       setAvatarUrl(null);
 
       // 3. Apagar todos os ficheiros da pasta do utilizador.
@@ -412,12 +417,21 @@ export default function EditProfile() {
       >
         {/* FOTOGRAFIA DE PERFIL */}
         <View style={styles.avatarSection}>
-          <View style={[styles.avatar, !avatarUrl && styles.avatarEmpty]}>
-            {avatarUrl ? (
-              <Image source={{ uri: avatarUrl }} style={styles.avatarImage} />
-            ) : (
+          <View
+            style={[
+              styles.avatar,
+              (!avatarUrl || photoFailed) && styles.avatarEmpty,
+            ]}
+          >
+            {avatarUrl && !photoFailed ? (
+              <Image
+                source={{ uri: avatarUrl }}
+                style={styles.avatarImage}
+                onError={() => setPhotoFailed(true)}
+              />
+            ) : avatarUrl !== undefined ? (
               <Ionicons name="person-circle" size={110} color="#5886D2" />
-            )}
+            ) : null}
           </View>
 
           <TouchableOpacity

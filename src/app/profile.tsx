@@ -1,5 +1,5 @@
 
-import { useCallback, useState, type ComponentProps } from "react";
+import { useCallback, useEffect, useState, type ComponentProps } from "react";
 import {
   View,
   Text,
@@ -14,6 +14,11 @@ import { supabase } from "../lib/supabase";
 import HelpButton from "../components/helpButton";
 import { deleteOwnAccount } from "../lib/account";
 import { showToast } from "../lib/toast";
+import {
+  clearProfilePhotoCache,
+  getLastProfilePhotoUrl,
+  getProfilePhotoUrl,
+} from "../lib/profilePhoto";
 import CustomAlert from "../components/customAlert";
 import { styles } from "../styles/tabs/profile.styles";
 import BackArrow from "../components/backArrow";
@@ -37,7 +42,7 @@ const MENU_OPTIONS: MenuOption[] = [
   },
   {
     id: "history",
-    label: "Histórico de atividades",
+    label: "Histórico de registos",
     icon: "time-outline",
     route: "/history",
   },
@@ -76,7 +81,19 @@ export default function Profile() {
   const insets = useSafeAreaInsets();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
+  const [avatarUrl, setAvatarUrl] = useState<string | null | undefined>(
+    getLastProfilePhotoUrl,
+  );
+  const [photoFailed, setPhotoFailed] = useState(false);
+
+  // Mostrar o ícone predefinido se a fotografia demorar a carregar
+  useEffect(() => {
+    const timeout = setTimeout(() => {
+      setAvatarUrl((current) => (current === undefined ? null : current));
+    }, 3000);
+
+    return () => clearTimeout(timeout);
+  }, []);
 
   const [deleting, setDeleting] = useState(false);
 
@@ -109,24 +126,8 @@ export default function Profile() {
 
         const avatarPath = user.user_metadata?.avatar_path;
 
-        if (avatarPath) {
-          const { data: signedData, error: signedError } =
-            await supabase.storage
-              .from("profile-photos")
-              .createSignedUrl(avatarPath, 3600);
-
-          if (signedError) {
-            console.error(
-              "Erro ao carregar fotografia:",
-              signedError.message,
-            );
-            setAvatarUrl(null);
-          } else {
-            setAvatarUrl(signedData.signedUrl);
-          }
-        } else {
-          setAvatarUrl(null);
-        }
+        setPhotoFailed(false);
+        setAvatarUrl(await getProfilePhotoUrl(avatarPath));
       };
 
       void loadUser();
@@ -215,6 +216,7 @@ export default function Profile() {
       6000,
     );
 
+    clearProfilePhotoCache();
     await supabase.auth.signOut({ scope: "local" });
     router.replace("/");
   };
@@ -253,12 +255,21 @@ export default function Profile() {
       >
         {/* AVATAR, NOME E EMAIL */}
         <View style={styles.userInfo}>
-          <View style={[styles.avatar, !avatarUrl && styles.avatarEmpty]}>
-            {avatarUrl ? (
-              <Image source={{ uri: avatarUrl }} style={styles.avatarImage} />
-            ) : (
+          <View
+            style={[
+              styles.avatar,
+              (!avatarUrl || photoFailed) && styles.avatarEmpty,
+            ]}
+          >
+            {avatarUrl && !photoFailed ? (
+              <Image
+                source={{ uri: avatarUrl }}
+                style={styles.avatarImage}
+                onError={() => setPhotoFailed(true)}
+              />
+            ) : avatarUrl !== undefined ? (
               <Ionicons name="person-circle" size={90} color="#5886D2" />
-            )}
+            ) : null}
           </View>
 
           <Text style={styles.name}>{name}</Text>

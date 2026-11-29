@@ -1,55 +1,64 @@
 import { useCallback, useState } from "react";
-import { Image } from "react-native";
+import { Image, View } from "react-native";
 import { useFocusEffect } from "expo-router";
 import { Ionicons } from "@react-native-vector-icons/ionicons";
 import { supabase } from "../lib/supabase";
+import {
+  getLastProfilePhotoUrl,
+  getProfilePhotoUrl,
+} from "../lib/profilePhoto";
 
 type ProfileAvatarProps = {
   size?: number;
 };
 
 export default function ProfileAvatar({ size = 42 }: ProfileAvatarProps) {
-  const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
+  const [avatarUrl, setAvatarUrl] = useState<string | null | undefined>(
+    getLastProfilePhotoUrl,
+  );
+  const [imageFailed, setImageFailed] = useState(false);
 
   useFocusEffect(
     useCallback(() => {
       let isActive = true;
 
-      const loadAvatar = async () => {
-        setAvatarUrl(null);
+      // Mostrar o ícone predefinido se a fotografia demorar a carregar
+      const timeout = setTimeout(() => {
+        if (isActive) setAvatarUrl((current) => current ?? null);
+      }, 3000);
 
+      const loadAvatar = async () => {
         const { data, error } = await supabase.auth.getUser();
 
+        // Sem ligação, manter a fotografia atual ou mostrar o ícone predefinido
         if (error) {
-          console.error("Erro ao carregar utilizador para a fotografia:", error.message);
+          if (isActive) setAvatarUrl((current) => current ?? null);
           return;
         }
 
-        const avatarPath = data.user?.user_metadata?.avatar_path;
+        const url = await getProfilePhotoUrl(data.user?.user_metadata?.avatar_path);
 
-        if (!avatarPath) return;
-
-        const { data: signedData, error: signedError } = await supabase.storage
-          .from("profile-photos")
-          .createSignedUrl(avatarPath, 3600);
-
-        if (signedError) {
-          console.error("Erro ao carregar fotografia:", signedError.message);
-          return;
+        if (isActive) {
+          setImageFailed(false);
+          setAvatarUrl(url);
         }
-
-        if (isActive) setAvatarUrl(signedData.signedUrl);
       };
 
       void loadAvatar();
 
       return () => {
         isActive = false;
+        clearTimeout(timeout);
       };
     }, []),
   );
 
-  if (!avatarUrl) {
+  // Enquanto carrega, não mostrar o ícone predefinido
+  if (avatarUrl === undefined) {
+    return <View style={{ width: size, height: size }} />;
+  }
+
+  if (!avatarUrl || imageFailed) {
     return <Ionicons name="person-circle" size={size} color="#5886D2" />;
   }
 
@@ -57,6 +66,7 @@ export default function ProfileAvatar({ size = 42 }: ProfileAvatarProps) {
     <Image
       source={{ uri: avatarUrl }}
       style={{ width: size, height: size, borderRadius: size / 2 }}
+      onError={() => setImageFailed(true)}
     />
   );
 }
