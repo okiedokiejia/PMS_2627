@@ -29,6 +29,11 @@ const FILTERS: { value: Filter; label: string }[] = [
   ...CATEGORIES.map(({ value, filterLabel }) => ({ value, label: filterLabel })),
 ];
 
+// Texto com o número de recursos
+function countLabel(total: number) {
+  return total === 1 ? "1 recurso" : `${total} recursos`;
+}
+
 // Comparar textos sem distinguir maiúsculas nem acentos
 function normalize(text: string) {
   return text
@@ -148,6 +153,8 @@ export default function Resources() {
     if (filter === "all" && !query) {
       return (
         <View style={styles.list}>
+          <Text style={styles.sectionTitle}>Categorias</Text>
+
           {CATEGORIES.map((category) => (
             <TouchableOpacity
               key={category.value}
@@ -162,6 +169,11 @@ export default function Resources() {
               <View style={styles.cardText}>
                 <Text style={styles.cardTitle}>{category.label}</Text>
                 <Text style={styles.cardSummary}>{category.description}</Text>
+                <Text style={styles.cardCount}>
+                  {countLabel(
+                    resources.filter((r) => r.category === category.value).length,
+                  )}
+                </Text>
               </View>
 
               <Ionicons name="arrow-forward" size={22} color="#777777" />
@@ -187,8 +199,23 @@ export default function Resources() {
       );
     }
 
+    // Título da lista, para se saber onde se está
+    const listTitle =
+      filter === "favorites"
+        ? "Favoritos"
+        : filter === "all"
+          ? "Resultados da pesquisa"
+          : getCategory(filter).label;
+
     return (
       <View style={styles.list}>
+        <View style={styles.sectionHeader}>
+          <Text style={styles.sectionTitle}>{listTitle}</Text>
+          <Text style={styles.sectionCount}>
+            {countLabel(visibleResources.length)}
+          </Text>
+        </View>
+
         {visibleResources.map((resource) => (
           <TouchableOpacity
             key={resource.id}
@@ -201,17 +228,33 @@ export default function Resources() {
             }
             activeOpacity={0.7}
           >
-            <View style={styles.cardIcon}>
-              <Ionicons
-                name={getCategory(resource.category).icon}
-                size={22}
-                color="#5886D2"
-              />
-            </View>
-
             <View style={styles.cardText}>
+              {/* Mostrar a categoria quando a lista mistura várias */}
+              {filter === "favorites" || filter === "all" ? (
+                <Text style={styles.resourceCategory}>
+                  {getCategory(resource.category).label}
+                </Text>
+              ) : null}
               <Text style={styles.cardTitle}>{resource.title}</Text>
               <Text style={styles.cardSummary}>{resource.summary}</Text>
+
+              {/* CONTACTOS DISPONÍVEIS */}
+              {(resource.phone || resource.website) && (
+                <View style={styles.cardDetails}>
+                  {resource.phone && (
+                    <View style={styles.cardDetail}>
+                      <Ionicons name="call-outline" size={13} color="#5886D2" />
+                      <Text style={styles.cardDetailText}>Telefone</Text>
+                    </View>
+                  )}
+                  {resource.website && (
+                    <View style={styles.cardDetail}>
+                      <Ionicons name="globe-outline" size={13} color="#5886D2" />
+                      <Text style={styles.cardDetailText}>Site</Text>
+                    </View>
+                  )}
+                </View>
+              )}
             </View>
 
             {favoriteIds.includes(resource.id) && (

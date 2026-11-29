@@ -72,6 +72,23 @@ export const styles = StyleSheet.create({
     gap: 12,
   },
 
+  sectionHeader: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+  },
+
+  sectionTitle: {
+    fontSize: 17,
+    fontWeight: "bold",
+    color: "#333333",
+  },
+
+  sectionCount: {
+    fontSize: 13,
+    color: "#777777",
+  },
+
   card: {
     flexDirection: "row",
     alignItems: "center",
@@ -112,6 +129,41 @@ export const styles = StyleSheet.create({
     fontSize: 13,
     lineHeight: 18,
     color: "#777777",
+  },
+
+  cardCount: {
+    fontSize: 12,
+    color: "#5886D2",
+    marginTop: 4,
+  },
+
+  resourceCategory: {
+    fontSize: 12,
+    fontWeight: "600",
+    color: "#5886D2",
+    marginBottom: 2,
+  },
+
+  cardDetails: {
+    flexDirection: "row",
+    gap: 8,
+    marginTop: 10,
+  },
+
+  cardDetail: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 4,
+    backgroundColor: "#E3EBF8",
+    borderRadius: 12,
+    paddingVertical: 4,
+    paddingHorizontal: 10,
+  },
+
+  cardDetailText: {
+    fontSize: 12,
+    fontWeight: "600",
+    color: "#5886D2",
   },
 
   centered: {
