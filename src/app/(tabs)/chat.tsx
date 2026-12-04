@@ -18,6 +18,7 @@ import TabPageTitle from "../../components/tabPageTitle";
 import { styles } from "../../styles/tabs/chatbot.styles";
 import SegmentedControl from "../../components/segmentedControl";
 import ActivityList from "../../components/activityList";
+import PrivacyLink from "../../components/privacyLink";
 
 type ChatIconName =
   | "heart-outline"
@@ -58,10 +59,8 @@ interface ChatMessage {
   time: string;
 }
 
-// Replace with your existing API endpoint.
-// Note: In Expo Go on a physical phone, use your computer's local IP
-// (e.g., "http://192.168.1.15:3000/api/chat") or a deployed HTTPS URL, not "localhost".
-const API_URL = "/api/chatbot"; // Adjust this path as needed for your project structure
+// Endpoint da API
+const API_URL = "/api/chatbot";
 
 const CAREGIVER_PROMPTS = [
   {
@@ -82,7 +81,7 @@ const CAREGIVER_PROMPTS = [
   },
 ];
 
-// Separadores do topo: conversar com o assistente ou fazer uma atividade
+// Separadores do topo
 type ChatMode = "chat" | "activities";
 
 const MODE_OPTIONS = [
@@ -94,7 +93,10 @@ const createId = () =>
   `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
 
 const formatTime = () =>
-  new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  new Date().toLocaleTimeString([], {
+    hour: "2-digit",
+    minute: "2-digit",
+  });
 
 export default function CaregiverChatScreen() {
   const [mode, setMode] = useState<ChatMode>("chat");
@@ -144,6 +146,7 @@ export default function CaregiverChatScreen() {
       });
 
       const data = await response.json();
+
       if (!response.ok) {
         throw new Error(
           data.error ||
@@ -195,6 +198,7 @@ export default function CaregiverChatScreen() {
           >
             {item.text}
           </Text>
+
           <Text
             style={[
               styles.timeText,
@@ -213,6 +217,7 @@ export default function CaregiverChatScreen() {
       contentContainerStyle={styles.emptyContainer}
       keyboardShouldPersistTaps="handled"
     >
+      {/* MENSAGEM DE BOAS-VINDAS */}
       <View style={styles.welcomeIconCircle}>
         <ChatIcon name="heart-outline" size={30} color="#5886D2" />
       </View>
@@ -220,12 +225,64 @@ export default function CaregiverChatScreen() {
       <Text style={styles.welcomeTitle}>
         Não tens de enfrentar tudo sozinho/a
       </Text>
+
       <Text style={styles.welcomeSubtitle}>
         Este é um espaço tranquilo e sem julgamentos. Partilha como está a
         correr o teu dia, desabafa quando as coisas forem difíceis ou
         simplesmente faz uma pausa.
       </Text>
 
+      {/* AVISO DE PRIVACIDADE */}
+      <View
+        style={[
+          styles.messageRow,
+          styles.modelRow,
+          {
+            width: "100%",
+            alignSelf: "stretch",
+            marginTop: 18,
+          },
+        ]}
+      >
+        <View
+          style={[
+            styles.bubble,
+            styles.modelBubble,
+            {
+              width: "100%",
+              maxWidth: "100%",
+              flex: 1,
+              backgroundColor: "#F0F5FC",
+              borderWidth: 1,
+              borderColor: "#F0F5FC",
+            },
+          ]}
+        >
+          <View
+            style={{ flexDirection: "row", alignItems: "flex-start", gap: 7 }}
+          >
+            <ChatIcon name="alert-circle-outline" size={19} color="#5886D2" />
+
+            <Text
+              style={[
+                styles.bubbleText,
+                styles.modelText,
+                { flex: 1, fontSize: 14, lineHeight: 22 },
+              ]}
+            >
+              Antes de começarmos, evita partilhar dados pessoais ou informações
+              sensíveis.
+            </Text>
+          </View>
+
+          <PrivacyLink
+            description="Consulta a nossa política para saberes como as tuas conversas são tratadas."
+            showIcon={false}
+          />
+        </View>
+      </View>
+
+      {/* SUGESTÕES DE CONVERSA */}
       <Text style={styles.promptsLabel}>Não sabes por onde começar?</Text>
 
       <View style={styles.promptsGrid}>
@@ -269,7 +326,7 @@ export default function CaregiverChatScreen() {
         <ActivityList />
       ) : (
         <>
-          {/* Warm Header */}
+          {/* CABEÇALHO DO CHAT */}
           <View style={styles.header}>
             <View style={styles.headerLeft}>
               <View style={styles.headerDot} />
@@ -298,7 +355,7 @@ export default function CaregiverChatScreen() {
             behavior={Platform.OS === "ios" ? "padding" : "height"}
             keyboardVerticalOffset={Platform.OS === "ios" ? 0 : 12}
           >
-            {/* Chat Area or Welcome Screen */}
+            {/* ÁREA DO CHAT */}
             {messages.length === 0 ? (
               renderEmptyState()
             ) : (
@@ -328,7 +385,7 @@ export default function CaregiverChatScreen() {
               />
             )}
 
-            {/* Gentle Error Banner */}
+            {/* MENSAGEM DE ERRO */}
             {error && (
               <View style={styles.errorBanner}>
                 <ChatIcon
@@ -340,7 +397,7 @@ export default function CaregiverChatScreen() {
               </View>
             )}
 
-            {/* Bottom Composer */}
+            {/* ÁREA DE ESCRITA */}
             <View style={styles.composerWrapper}>
               <View style={styles.composerCard}>
                 <TextInput
@@ -352,6 +409,7 @@ export default function CaregiverChatScreen() {
                   multiline
                   maxLength={1500}
                 />
+
                 <TouchableOpacity
                   onPress={() => sendMessage()}
                   disabled={!input.trim() || isLoading}
@@ -366,8 +424,9 @@ export default function CaregiverChatScreen() {
               </View>
 
               <Text style={styles.disclaimer}>
-                Apoio emocional — não substitui cuidados médicos nem apoio em
-                situações de crise.
+                Não substitui cuidados médicos nem apoio em situações de crise.
+                Não partilhes dados pessoais ou informações sensíveis. Para
+                emergências, contacta os serviços de saúde locais.
               </Text>
             </View>
           </KeyboardAvoidingView>

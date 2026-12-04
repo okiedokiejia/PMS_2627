@@ -8,6 +8,7 @@ import { router, Link } from "expo-router";
 import { supabase } from "../../lib/supabase";
 import { getAuthErrorMessage } from "../../lib/authErrors";
 import CustomAlert from "../../components/customAlert";
+import PrivacyLink from "../../components/privacyLink";
 import {
   View,
   Text,
@@ -261,6 +262,8 @@ export default function Register() {
             {loading ? "A criar conta..." : "Criar conta"}
           </Text>
         </TouchableOpacity>
+
+        <PrivacyLink description="Ao criares uma conta, concordas com a nossa" />
 
         {/* LOGIN */}
         <Text style={styles.footer}>Já tens uma conta?</Text>

@@ -1,4 +1,3 @@
-
 import { StyleSheet } from "react-native";
 
 export const styles = StyleSheet.create({
@@ -163,5 +162,25 @@ export const styles = StyleSheet.create({
     color: "#FFFFFF",
     fontSize: 16,
     fontWeight: "bold",
+  },
+
+  privacyNotice: {
+    flexDirection: "row",
+    alignItems: "flex-start",
+    backgroundColor: "#F0F5FC",
+    padding: 12,
+    borderRadius: 12,
+    gap: 8,
+    marginBottom: 20,
+  },
+
+  privacyContent: {
+    flex: 1,
+  },
+
+  privacyNoticeText: {
+    fontSize: 12,
+    color: "#666666",
+    lineHeight: 18,
   },
 });

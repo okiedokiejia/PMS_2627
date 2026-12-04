@@ -1,5 +1,5 @@
-
 import { useEffect, useState } from "react";
+import PrivacyLink from "../components/privacyLink";
 import {
   View,
   Text,
@@ -78,7 +78,7 @@ export default function EditProfile() {
       title,
       message,
       type,
-      confirmText: onConfirm ? confirmText ?? "OK" : undefined,
+      confirmText: onConfirm ? (confirmText ?? "OK") : undefined,
       onConfirm,
     });
   };
@@ -178,8 +178,7 @@ export default function EditProfile() {
 
   // Escolher e carregar uma nova fotografia.
   const handleChangePhoto = async () => {
-    const permission =
-      await ImagePicker.requestMediaLibraryPermissionsAsync();
+    const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
 
     if (!permission.granted) {
       showAlert(
@@ -232,10 +231,9 @@ export default function EditProfile() {
       if (uploadError) throw uploadError;
 
       // 2. Criar URL para apresentar a nova fotografia.
-      const { data: signedData, error: signedError } =
-        await supabase.storage
-          .from("profile-photos")
-          .createSignedUrl(newPath, 3600);
+      const { data: signedData, error: signedError } = await supabase.storage
+        .from("profile-photos")
+        .createSignedUrl(newPath, 3600);
 
       if (signedError) {
         await supabase.storage.from("profile-photos").remove([newPath]);
@@ -393,7 +391,12 @@ export default function EditProfile() {
   return (
     <View style={styles.screen}>
       {/* CABEÇALHO FIXO */}
-      <View style={[styles.header, { height: insets.top + 60, paddingTop: insets.top }]}>
+      <View
+        style={[
+          styles.header,
+          { height: insets.top + 60, paddingTop: insets.top },
+        ]}
+      >
         <TouchableOpacity
           style={styles.backButton}
           onPress={() => router.back()}
@@ -403,7 +406,9 @@ export default function EditProfile() {
           <BackArrow />
         </TouchableOpacity>
 
-        <Text style={[headerStyles.title, styles.backTitle]}>Editar perfil</Text>
+        <Text style={[headerStyles.title, styles.backTitle]}>
+          Editar perfil
+        </Text>
 
         <HelpButton style={styles.helpButton} />
       </View>
@@ -441,9 +446,7 @@ export default function EditProfile() {
             activeOpacity={0.7}
           >
             <Ionicons name="camera-outline" size={18} color="#5886D2" />
-            <Text style={styles.photoButtonText}>
-              Alterar fotografia
-            </Text>
+            <Text style={styles.photoButtonText}>Alterar fotografia</Text>
           </TouchableOpacity>
 
           <TouchableOpacity
@@ -456,10 +459,33 @@ export default function EditProfile() {
             activeOpacity={0.7}
           >
             <Ionicons name="trash-outline" size={17} color="#E8663D" />
-            <Text style={styles.removePhotoButtonText}>
-              Remover fotografia
-            </Text>
+            <Text style={styles.removePhotoButtonText}>Remover fotografia</Text>
           </TouchableOpacity>
+        </View>
+
+        {/* INFORMAÇÃO SOBRE A PRIVACIDADE */}
+        <View style={styles.privacyNotice}>
+          <Ionicons
+            name="information-circle-outline"
+            size={18}
+            color="#5886D2"
+          />
+
+          <View style={styles.privacyContent}>
+            <Text style={styles.privacyNoticeText}>
+              Os dados do teu perfil, como o nome, o email e a fotografia, são
+              utilizados para gerir a tua conta. A fotografia é armazenada num
+              espaço público, pelo que deves evitar utilizar imagens que
+              contenham informações pessoais ou sensíveis que não queiras tornar
+              públicas. Quando substituis ou removes a fotografia, a aplicação
+              tenta eliminar as imagens anteriores.
+            </Text>
+
+            <PrivacyLink 
+              description="Para saberes mais sobre o tratamento dos teus dados, consulta a nossa" 
+              showIcon={false}
+            />
+          </View>
         </View>
 
         {/* NOME */}
@@ -483,11 +509,7 @@ export default function EditProfile() {
 
           <View style={[styles.input, styles.disabledInput]}>
             <Text style={styles.emailText}>{email}</Text>
-            <Ionicons
-              name="lock-closed-outline"
-              size={17}
-              color="#999999"
-            />
+            <Ionicons name="lock-closed-outline" size={17} color="#999999" />
           </View>
 
           <Text style={styles.helperText}>
@@ -497,10 +519,7 @@ export default function EditProfile() {
 
         {/* GUARDAR */}
         <TouchableOpacity
-          style={[
-            styles.saveButton,
-            saving && styles.saveButtonDisabled,
-          ]}
+          style={[styles.saveButton, saving && styles.saveButtonDisabled]}
           onPress={handleSave}
           disabled={saving}
           activeOpacity={0.8}
@@ -508,9 +527,7 @@ export default function EditProfile() {
           {saving ? (
             <ActivityIndicator color="#FFFFFF" />
           ) : (
-            <Text style={styles.saveButtonText}>
-              Guardar alterações
-            </Text>
+            <Text style={styles.saveButtonText}>Guardar alterações</Text>
           )}
         </TouchableOpacity>
       </ScrollView>

@@ -7,6 +7,7 @@ import { View, Text, Image, TouchableOpacity, StyleSheet } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { router } from "expo-router";
 import { Ionicons } from "@react-native-vector-icons/ionicons";
+import PrivacyLink from "../../components/privacyLink";
 
 // Cor principal da aplicação
 const BLUE = "#5886D2";
@@ -60,25 +61,7 @@ export default function Index() {
         </View>
       </View>
 
-      {/* INFORMAÇÃO SOBRE PRIVACIDADE */}
-      <View style={styles.privacyContainer}>
-        <Ionicons
-          name="shield-checkmark-outline"
-          size={20}
-          color={BLUE}
-        />
-
-        <Text style={styles.privacyText}>
-          Ao criares uma conta, poderás consultar a nossa{" "}
-          <Text
-            style={styles.privacyLink}
-            onPress={() => router.push("/privacy")}
-          >
-            Política de Privacidade
-          </Text>{" "}
-          e obter informação sobre o tratamento dos teus dados.
-        </Text>
-      </View>
+      <PrivacyLink description="Consulta a nossa" />
 
       {/* BOTÕES */}
       <View style={styles.buttons}>

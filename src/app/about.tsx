@@ -1,4 +1,3 @@
-
 import { View, Text, ScrollView, TouchableOpacity, Image } from "react-native";
 import {
   useFonts,
@@ -11,6 +10,7 @@ import { styles } from "../styles/tabs/about.styles";
 import BackArrow from "../components/backArrow";
 import { headerStyles } from "../styles/header.styles";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import PrivacyLink from "../components/privacyLink";
 
 export default function About() {
   const insets = useSafeAreaInsets();
@@ -25,7 +25,12 @@ export default function About() {
   return (
     <View style={styles.screen}>
       {/* CABEÇALHO FIXO */}
-      <View style={[styles.header, { height: insets.top + 60, paddingTop: insets.top }]}>
+      <View
+        style={[
+          styles.header,
+          { height: insets.top + 60, paddingTop: insets.top },
+        ]}
+      >
         <TouchableOpacity
           style={styles.backButton}
           onPress={() =>
@@ -37,7 +42,9 @@ export default function About() {
           <BackArrow />
         </TouchableOpacity>
 
-        <Text style={[headerStyles.title, styles.backTitle]}>Sobre a aplicação</Text>
+        <Text style={[headerStyles.title, styles.backTitle]}>
+          Sobre a aplicação
+        </Text>
 
         <HelpButton style={styles.helpButton} />
       </View>
@@ -125,11 +132,7 @@ export default function About() {
 
           <View style={styles.feature}>
             <View style={styles.iconBox}>
-              <Ionicons
-                name="chatbubbles-outline"
-                size={22}
-                color="#5886D2"
-              />
+              <Ionicons name="chatbubbles-outline" size={22} color="#5886D2" />
             </View>
             <View style={styles.featureInfo}>
               <Text style={styles.featureTitle}>Espaço para desabafar</Text>
@@ -164,6 +167,35 @@ export default function About() {
               </Text>
             </View>
           </View>
+        </View>
+
+        {/* PRIVACIDADE */}
+        <View style={styles.card}>
+          <View style={styles.sectionHeader}>
+            <View style={styles.iconBox}>
+              <Ionicons
+                name="shield-checkmark-outline"
+                size={22}
+                color="#5886D2"
+              />
+            </View>
+            <Text style={styles.sectionTitle}>A tua privacidade</Text>
+          </View>
+
+          <Text style={styles.description}>
+            A aplicação recolhe e armazena informações como os dados do teu
+            perfil e os registos diários, de forma a permitir o funcionamento
+            das suas funcionalidades e o acompanhamento do teu bem-estar.
+          </Text>
+
+          <Text style={styles.description}>
+            Algumas funcionalidades, como o assistente virtual, recorrem a
+            serviços externos para processar informação. Podes consultar a nossa
+            Política de Privacidade para saberes mais sobre os dados tratados,
+            onde são armazenados e como são utilizados.
+          </Text>
+
+          <PrivacyLink description="Consulta a nossa" showIcon={false} />
         </View>
 
         {/* NOTA FINAL */}
