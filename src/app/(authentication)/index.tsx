@@ -1,4 +1,4 @@
-import { useState } from "react";
+
 import {
   useFonts,
   DancingScript_700Bold,
@@ -13,7 +13,6 @@ const BLUE = "#5886D2";
 
 export default function Index() {
   const insets = useSafeAreaInsets();
-  const [privacyAccepted, setPrivacyAccepted] = useState(false);
 
   const [fontsLoaded] = useFonts({
     DancingScript_700Bold,
@@ -61,33 +60,30 @@ export default function Index() {
         </View>
       </View>
 
-      {/* POLÍTICA DE PRIVACIDADE */}
-      <TouchableOpacity
-        style={styles.privacyContainer}
-        onPress={() => setPrivacyAccepted(!privacyAccepted)}
-        activeOpacity={0.7}
-        accessibilityRole="checkbox"
-        accessibilityState={{ checked: privacyAccepted }}
-      >
-        <View
-          style={[styles.checkbox, privacyAccepted && styles.checkboxSelected]}
-        >
-          {privacyAccepted && (
-            <Ionicons name="checkmark" size={18} color="#FFFFFF" />
-          )}
-        </View>
+      {/* INFORMAÇÃO SOBRE PRIVACIDADE */}
+      <View style={styles.privacyContainer}>
+        <Ionicons
+          name="shield-checkmark-outline"
+          size={20}
+          color={BLUE}
+        />
 
         <Text style={styles.privacyText}>
-          Li e compreendi a Política de Privacidade e a informação sobre o
-          tratamento dos meus dados.
+          Ao criares uma conta, poderás consultar a nossa{" "}
+          <Text
+            style={styles.privacyLink}
+            onPress={() => router.push("/privacy")}
+          >
+            Política de Privacidade
+          </Text>{" "}
+          e obter informação sobre o tratamento dos teus dados.
         </Text>
-      </TouchableOpacity>
+      </View>
 
       {/* BOTÕES */}
       <View style={styles.buttons}>
         <TouchableOpacity
-          style={[styles.button, !privacyAccepted && styles.buttonDisabled]}
-          disabled={!privacyAccepted}
+          style={styles.button}
           onPress={() => router.push("/register")}
           activeOpacity={0.8}
         >
@@ -131,7 +127,6 @@ const styles = StyleSheet.create({
     fontSize: 42,
     color: BLUE,
     textAlign: "center",
-    // Evitar que a letra fique cortada
     alignSelf: "stretch",
     paddingHorizontal: 6,
     marginBottom: 8,
@@ -170,23 +165,9 @@ const styles = StyleSheet.create({
 
   privacyContainer: {
     flexDirection: "row",
-    alignItems: "center",
-    gap: 12,
+    alignItems: "flex-start",
+    gap: 10,
     marginBottom: 18,
-  },
-
-  checkbox: {
-    width: 24,
-    height: 24,
-    borderWidth: 2,
-    borderColor: BLUE,
-    borderRadius: 6,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-
-  checkboxSelected: {
-    backgroundColor: BLUE,
   },
 
   privacyText: {
@@ -194,7 +175,13 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: "#666666",
     lineHeight: 20,
-    textAlign: "justify",
+    textAlign: "left",
+  },
+
+  privacyLink: {
+    color: BLUE,
+    fontWeight: "bold",
+    textDecorationLine: "underline",
   },
 
   buttons: {
@@ -206,10 +193,6 @@ const styles = StyleSheet.create({
     paddingVertical: 16,
     borderRadius: 30,
     alignItems: "center",
-  },
-
-  buttonDisabled: {
-    opacity: 0.45,
   },
 
   buttonText: {
