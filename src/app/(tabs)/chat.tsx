@@ -132,6 +132,12 @@ export default function CaregiverChatScreen() {
     setIsLoading(false);
   };
 
+  // permite que o utilizador possa alterar o prompt manualmente antes de enviar a mensagem
+  const handleSelectPrompt = (text: string) => {
+    setInput(text);
+    setError(null);
+  };
+
   const sendMessage = async (presetText?: string) => {
     const trimmed = (presetText ?? input).trim();
     if (!trimmed || isLoading) return;
@@ -309,7 +315,7 @@ export default function CaregiverChatScreen() {
             key={item.label}
             style={styles.promptCard}
             activeOpacity={0.75}
-            onPress={() => sendMessage(item.text)}
+            onPress={() => handleSelectPrompt(item.text)}
           >
             <Text style={styles.promptCardTitle}>{item.label}</Text>
             <Text style={styles.promptCardText} numberOfLines={2}>
