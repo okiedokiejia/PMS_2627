@@ -15,6 +15,7 @@ import { styles } from "../../styles/tabs/home.styles";
 import { getTodayLog, saveTodayMood } from "../../lib/dailyLogs";
 import { showToast } from "../../lib/toast";
 import { useTodayMood } from "../../context/todayMoodContext";
+import ActivityShortcutCard from "../../components/activityShortcutCard";
 
 export default function Home() {
   // Nome do utilizador
@@ -120,6 +121,18 @@ export default function Home() {
       {/* META DE HOJE - Por enquanto está apenas em texto !!*/}
       <View style={styles.section}>
         <GoalCard goal="Fazer 2 pausas para mim" completed={1} total={2} />
+      </View>
+
+      {/* ATIVIDADES DE RELAXAMENTO */}
+      <View style={styles.section}>
+        <ActivityShortcutCard
+          onPress={() =>
+            router.navigate({
+              pathname: "/chat",
+              params: { from: "/home", mode: "activities" },
+            })
+          }
+        />
       </View>
 
       {/* DIREITOS DO CUIDADOR - Por enquanto está apenas em texto !!*/}

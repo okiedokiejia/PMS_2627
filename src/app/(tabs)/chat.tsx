@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, { useCallback, useRef, useState } from "react";
 import {
   ActivityIndicator,
   FlatList,
@@ -12,6 +12,11 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
+import {
+  useFocusEffect,
+  useLocalSearchParams,
+  useNavigation,
+} from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 import HeaderActions from "../../components/headerActions";
 import TabPageTitle from "../../components/tabPageTitle";
@@ -100,6 +105,19 @@ const formatTime = () =>
 
 export default function CaregiverChatScreen() {
   const [mode, setMode] = useState<ChatMode>("chat");
+
+  // Permite abrir diretamente a área das atividades atraves da pagina inicial
+  const { mode: modeParam } = useLocalSearchParams<{ mode?: string }>();
+  const navigation = useNavigation();
+
+  useFocusEffect(
+    useCallback(() => {
+      if (modeParam === "activities") {
+        setMode("activities");
+        navigation.setParams({ mode: undefined } as never);
+      }
+    }, [modeParam, navigation]),
+  );
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
