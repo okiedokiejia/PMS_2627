@@ -77,6 +77,17 @@ type AlertState = {
   onConfirm?: () => void;
 };
 
+function formatPrivacyDate(value: string) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "";
+
+  return date.toLocaleDateString([], {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+  });
+}
+
 export default function Profile() {
   const insets = useSafeAreaInsets();
   const [name, setName] = useState("");
@@ -85,6 +96,9 @@ export default function Profile() {
     getLastProfilePhotoUrl,
   );
   const [photoFailed, setPhotoFailed] = useState(false);
+  const [privacyAcceptedAt, setPrivacyAcceptedAt] = useState<string | null>(
+    null,
+  );
 
   // Mostrar o ícone predefinido se a fotografia demorar a carregar
   useEffect(() => {
@@ -125,9 +139,15 @@ export default function Profile() {
         setEmail(user.email ?? "");
 
         const avatarPath = user.user_metadata?.avatar_path;
+        const acceptedAt =
+          user.user_metadata?.privacy_policy_accepted === true &&
+          typeof user.user_metadata?.privacy_policy_accepted_at === "string"
+            ? user.user_metadata.privacy_policy_accepted_at
+            : null;
 
         setPhotoFailed(false);
         setAvatarUrl(await getProfilePhotoUrl(avatarPath));
+        setPrivacyAcceptedAt(acceptedAt);
       };
 
       void loadUser();
@@ -276,8 +296,47 @@ export default function Profile() {
           <Text style={styles.email}>{email}</Text>
         </View>
 
+        {/* POLÍTICA DE PRIVACIDADE */}
+        <View style={styles.privacyCard}>
+          <View style={styles.privacyHeader}>
+            <View style={styles.privacyIcon}>
+              <Ionicons
+                name={
+                  privacyAcceptedAt
+                    ? "checkmark-circle"
+                    : "shield-checkmark-outline"
+                }
+                size={22}
+                color="#5886D2"
+              />
+            </View>
+            <View style={styles.privacyTextContainer}>
+              <Text style={styles.privacyTitle}>
+                Política de Privacidade
+              </Text>
+              <Text style={styles.privacyStatus}>
+                {privacyAcceptedAt
+                  ? `Aceite em ${formatPrivacyDate(privacyAcceptedAt)}`
+                  : "Ainda não aceite"}
+              </Text>
+            </View>
+          </View>
+
+          <TouchableOpacity
+            style={styles.acceptPrivacyButton}
+            onPress={() => router.push("/privacy")}
+            activeOpacity={0.8}
+          >
+            <Text style={styles.acceptPrivacyButtonText}>
+              {privacyAcceptedAt
+                ? "Ver Política de Privacidade"
+                : "Ler e aceitar Política"}
+            </Text>
+          </TouchableOpacity>
+        </View>
+
         {/* MENU */}
-        <View style={styles.menu}>
+        <View style={[styles.menu, { marginTop: 12 }]}>
           {MENU_OPTIONS.map((option) => (
             <TouchableOpacity
               key={option.id}

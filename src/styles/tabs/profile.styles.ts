@@ -94,13 +94,13 @@ export const styles = StyleSheet.create({
   menuItem: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 12,
+    gap: 10,
     backgroundColor: "#FFFFFF",
     borderWidth: 1,
     borderColor: "#E5E5E5",
-    borderRadius: 15,
-    paddingVertical: 16,
-    paddingHorizontal: 18,
+    borderRadius: 12,
+    paddingVertical: 11,
+    paddingHorizontal: 14,
     shadowColor: "#000000",
     shadowOpacity: 0.05,
     shadowRadius: 4,
@@ -112,6 +112,62 @@ export const styles = StyleSheet.create({
     flex: 1,
     fontSize: 15,
     color: "#333333",
+  },
+
+  privacyCard: {
+    marginTop: 12,
+    borderWidth: 1,
+    borderColor: "#E5E5E5",
+    borderRadius: 15,
+    padding: 16,
+    backgroundColor: "#FFFFFF",
+  },
+
+  privacyHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+  },
+
+  privacyIcon: {
+    width: 42,
+    height: 42,
+    borderRadius: 21,
+    backgroundColor: "#E3EBF8",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+
+  privacyTextContainer: {
+    flex: 1,
+  },
+
+  privacyTitle: {
+    fontSize: 15,
+    fontWeight: "600",
+    color: "#333333",
+  },
+
+  privacyStatus: {
+    fontSize: 13,
+    color: "#777777",
+    marginTop: 2,
+  },
+
+  acceptPrivacyButton: {
+    backgroundColor: "#5886D2",
+    borderRadius: 20,
+    paddingVertical: 9,
+    paddingHorizontal: 18,
+    alignItems: "center",
+    marginTop: 12,
+    alignSelf: "center",
+  },
+
+  acceptPrivacyButtonText: {
+    color: "#FFFFFF",
+    fontSize: 14,
+    fontWeight: "600",
   },
 
   spacer: {

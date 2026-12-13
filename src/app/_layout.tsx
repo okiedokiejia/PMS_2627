@@ -62,9 +62,11 @@ export default function RootLayout() {
     const inAuthentication = segments[0] === "(authentication)";
     const isResetPassword =
       inAuthentication && segments[1] === "reset-password";
+    const isPrivacy =
+      inAuthentication && segments[1] === "privacy";
 
     if (session) {
-      if (inAuthentication && !isResetPassword) {
+      if (inAuthentication && !isResetPassword && !isPrivacy) {
         router.replace("/home");
       }
     } else {

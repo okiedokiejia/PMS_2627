@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, { useCallback, useRef, useState } from "react";
 import {
   ActivityIndicator,
   FlatList,
@@ -12,17 +12,20 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
+import { router, useFocusEffect } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 import HeaderActions from "../../components/headerActions";
 import TabPageTitle from "../../components/tabPageTitle";
 import { styles } from "../../styles/tabs/chatbot.styles";
 import PrivacyLink from "../../components/privacyLink";
+import { supabase } from "../../lib/supabase";
 
 type ChatIconName =
   | "heart-outline"
   | "refresh-outline"
   | "alert-circle-outline"
-  | "arrow-up";
+  | "arrow-up"
+  | "shield-checkmark-outline";
 
 // Logótipo da aplicação, ao lado das respostas do assistente
 const LOGO = require("../../../assets/Images/Logo.png");
@@ -32,6 +35,7 @@ const CHAT_ICON_GLYPHS: Record<ChatIconName, string> = {
   "refresh-outline": "↻",
   "alert-circle-outline": "ⓘ",
   "arrow-up": "↑",
+  "shield-checkmark-outline": "✓",
 };
 
 function ChatIcon({
@@ -93,8 +97,33 @@ export default function CaregiverChatScreen() {
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [privacyAccepted, setPrivacyAccepted] = useState(false);
+  const [privacyLoading, setPrivacyLoading] = useState(true);
 
   const flatListRef = useRef<FlatList<ChatMessage>>(null);
+
+  useFocusEffect(
+    useCallback(() => {
+      const loadPrivacyAcceptance = async () => {
+        setPrivacyLoading(true);
+
+        const { data, error: userError } = await supabase.auth.getUser();
+        if (userError || !data.user) {
+          setPrivacyAccepted(false);
+        } else {
+          setPrivacyAccepted(
+            data.user.user_metadata?.privacy_policy_accepted === true &&
+              typeof data.user.user_metadata?.privacy_policy_accepted_at ===
+                "string",
+          );
+        }
+
+        setPrivacyLoading(false);
+      };
+
+      void loadPrivacyAcceptance();
+    }, []),
+  );
 
   const handleNewConversation = () => {
     setMessages([]);
@@ -110,6 +139,8 @@ export default function CaregiverChatScreen() {
   };
 
   const sendMessage = async (presetText?: string) => {
+    if (!privacyAccepted) return;
+
     const trimmed = (presetText ?? input).trim();
     if (!trimmed || isLoading) return;
 
@@ -298,6 +329,33 @@ export default function CaregiverChatScreen() {
     </ScrollView>
   );
 
+  const renderPrivacyGate = () => (
+    <ScrollView
+      contentContainerStyle={styles.privacyGateContainer}
+      keyboardShouldPersistTaps="handled"
+    >
+      <View style={styles.welcomeIconCircle}>
+        <ChatIcon name="shield-checkmark-outline" size={30} color="#5886D2" />
+      </View>
+
+      <Text style={styles.welcomeTitle}>Aceita a Política de Privacidade</Text>
+      <Text style={styles.welcomeSubtitle}>
+        Para poderes conversar com o chatbot, primeiro tens de aceitar a
+        Política de Privacidade no teu perfil.
+      </Text>
+
+      <TouchableOpacity
+        style={styles.privacyGateButton}
+        onPress={() => router.push("/profile")}
+        activeOpacity={0.8}
+      >
+        <Text style={styles.privacyGateButtonText}>Ir para o perfil</Text>
+      </TouchableOpacity>
+
+    
+    </ScrollView>
+  );
+
   return (
     <SafeAreaView style={styles.safeArea} edges={["top"]}>
       <StatusBar barStyle="dark-content" />
@@ -313,6 +371,14 @@ export default function CaregiverChatScreen() {
         behavior={Platform.OS === "ios" ? "padding" : "height"}
         keyboardVerticalOffset={Platform.OS === "ios" ? 0 : 12}
       >
+        {privacyLoading ? (
+          <View style={styles.privacyGateContainer}>
+            <ActivityIndicator size="large" color="#5886D2" />
+          </View>
+        ) : !privacyAccepted ? (
+          renderPrivacyGate()
+        ) : (
+          <>
             {/* ÁREA DO CHAT */}
             {messages.length === 0 ? (
               renderEmptyState()
@@ -387,6 +453,8 @@ export default function CaregiverChatScreen() {
                 emergências, contacta os serviços de saúde locais.
               </Text>
             </View>
+          </>
+        )}
       </KeyboardAvoidingView>
     </SafeAreaView>
   );

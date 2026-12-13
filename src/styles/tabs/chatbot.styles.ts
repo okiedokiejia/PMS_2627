@@ -133,6 +133,26 @@ export const styles = StyleSheet.create({
     color: "#000000",
     lineHeight: 18,
   },
+  privacyGateContainer: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    paddingHorizontal: 25,
+    paddingVertical: 30,
+  },
+  privacyGateButton: {
+    backgroundColor: "#5886D2",
+    borderRadius: 24,
+    paddingVertical: 14,
+    paddingHorizontal: 28,
+    marginTop: 18,
+    marginBottom: 12,
+  },
+  privacyGateButtonText: {
+    color: "#FFFFFF",
+    fontSize: 15,
+    fontWeight: "600",
+  },
 
   /* Chat List & Bubbles */
   chatList: {

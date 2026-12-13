@@ -1,10 +1,13 @@
 
 import {
+  Alert,
   View,
   Text,
   ScrollView,
   TouchableOpacity,
+  ActivityIndicator,
 } from "react-native";
+import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import { Ionicons } from "@react-native-vector-icons/ionicons";
 import { router } from "expo-router";
@@ -13,6 +16,8 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import BackArrow from "../../components/backArrow";
 import { headerStyles } from "../../styles/header.styles";
 import { styles, BLUE } from "../../styles/authentication/privacy.styles";
+import { supabase } from "../../lib/supabase";
+import { showToast } from "../../lib/toast";
 
 function PrivacySection({
   icon,
@@ -40,6 +45,91 @@ function PrivacySection({
 
 export default function Privacy() {
   const insets = useSafeAreaInsets();
+  const [hasAccount, setHasAccount] = useState(false);
+  const [acceptedAt, setAcceptedAt] = useState<string | null>(null);
+  const [loadingConsent, setLoadingConsent] = useState(true);
+  const [savingConsent, setSavingConsent] = useState(false);
+
+  useEffect(() => {
+    const loadConsent = async () => {
+      try {
+        const { data, error } = await supabase.auth.getUser();
+        if (error) throw error;
+
+        const user = data.user;
+        setHasAccount(Boolean(user));
+        setAcceptedAt(
+          user?.user_metadata?.privacy_policy_accepted === true &&
+            typeof user.user_metadata?.privacy_policy_accepted_at === "string"
+            ? user.user_metadata.privacy_policy_accepted_at
+            : null,
+        );
+      } catch (error) {
+        console.error("Erro ao carregar aceitação da política:", error);
+        showToast(
+          "Não foi possível carregar o estado da aceitação",
+          "Verifica a ligação à internet e tenta novamente.",
+          "error",
+        );
+      } finally {
+        setLoadingConsent(false);
+      }
+    };
+
+    void loadConsent();
+  }, []);
+
+  const saveConsent = async (accepted: boolean) => {
+    if (!hasAccount || savingConsent) return;
+
+    setSavingConsent(true);
+
+    try {
+      const timestamp = accepted ? new Date().toISOString() : null;
+      const { error } = await supabase.auth.updateUser({
+        data: {
+          privacy_policy_accepted: accepted,
+          privacy_policy_accepted_at: timestamp,
+          privacy_policy_version: "1",
+        },
+      });
+
+      if (error) throw error;
+
+      setAcceptedAt(timestamp);
+      showToast(
+        accepted ? "Política aceite" : "Aceitação removida",
+        accepted
+          ? "A tua aceitação foi guardada na tua conta."
+          : "Podes voltar a aceitar a política nesta página.",
+        "success",
+      );
+    } catch (error) {
+      console.error("Erro ao guardar aceitação da política:", error);
+      showToast(
+        "Não foi possível guardar",
+        "Verifica a ligação à internet e tenta novamente.",
+        "error",
+      );
+    } finally {
+      setSavingConsent(false);
+    }
+  };
+
+  const confirmRemoveConsent = () => {
+    Alert.alert(
+      "Remover aceitação?",
+      "O chatbot ficará bloqueado até voltares a aceitar a Política de Privacidade.",
+      [
+        { text: "Cancelar", style: "cancel" },
+        {
+          text: "Remover",
+          style: "destructive",
+          onPress: () => void saveConsent(false),
+        },
+      ],
+    );
+  };
 
   return (
     <View style={styles.screen}>
@@ -300,6 +390,47 @@ export default function Privacy() {
           <Text style={styles.footerSubtext}>
             A tua privacidade e o teu bem-estar são importantes.
           </Text>
+        </View>
+
+        <View style={styles.consentCard}>
+          <Text style={styles.consentTitle}>
+            {acceptedAt ? "Política aceite" : "Aceitação da política"}
+          </Text>
+          <Text style={styles.consentDescription}>
+            {acceptedAt
+              ? `Aceitaste esta política em ${new Date(acceptedAt).toLocaleDateString()}.`
+              : "Ao aceitar, confirmas que leste e compreendeste esta Política de Privacidade."}
+          </Text>
+
+          {loadingConsent ? (
+            <ActivityIndicator color={BLUE} />
+          ) : hasAccount ? (
+            <TouchableOpacity
+              style={[
+                styles.consentButton,
+                acceptedAt && styles.consentButtonAccepted,
+                savingConsent && styles.consentButtonDisabled,
+              ]}
+              onPress={
+                acceptedAt ? confirmRemoveConsent : () => void saveConsent(true)
+              }
+              disabled={savingConsent}
+              activeOpacity={0.8}
+              accessibilityRole="button"
+            >
+              <Text style={styles.consentButtonText}>
+                {savingConsent
+                  ? "A guardar..."
+                  : acceptedAt
+                    ? "Retirar aceitação"
+                    : "Aceitar Política de Privacidade"}
+              </Text>
+            </TouchableOpacity>
+          ) : (
+            <Text style={styles.consentHint}>
+              Inicia sessão para guardar a tua aceitação.
+            </Text>
+          )}
         </View>
       </ScrollView>
     </View>

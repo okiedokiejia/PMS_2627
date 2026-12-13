@@ -146,4 +146,56 @@ export const styles = StyleSheet.create({
     marginTop: 5,
     textAlign: "center",
   },
+
+  consentCard: {
+    marginTop: 24,
+    marginBottom: 8,
+    padding: 18,
+    borderRadius: 16,
+    backgroundColor: "#F0F5FC",
+    borderWidth: 1,
+    borderColor: "#DCE7F7",
+    gap: 10,
+  },
+
+  consentTitle: {
+    fontSize: 17,
+    fontWeight: "bold",
+    color: "#333333",
+  },
+
+  consentDescription: {
+    fontSize: 14,
+    lineHeight: 21,
+    color: "#666666",
+  },
+
+  consentButton: {
+    backgroundColor: BLUE,
+    borderRadius: 22,
+    paddingVertical: 12,
+    paddingHorizontal: 18,
+    alignItems: "center",
+    marginTop: 4,
+  },
+
+  consentButtonAccepted: {
+    backgroundColor: "#7A9986",
+  },
+
+  consentButtonDisabled: {
+    opacity: 0.7,
+  },
+
+  consentButtonText: {
+    color: "#FFFFFF",
+    fontSize: 14,
+    fontWeight: "600",
+  },
+
+  consentHint: {
+    fontSize: 13,
+    color: "#777777",
+    marginTop: 4,
+  },
 });
