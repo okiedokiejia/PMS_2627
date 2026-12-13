@@ -16,19 +16,41 @@ Aplicação mobile desenvolvida no âmbito da unidade curricular de PMS, utiliza
 
 ## Começar
 
+1. Abre o projeto no VS Code.
+2. Abre um terminal integrado (**Terminal > Novo Terminal**) e confirma que estás na pasta do projeto.
+3. Instala as dependências (só é necessário na primeira vez):
+
 ```bash
 npm install
+```
+
+### Executar com o Expo Go
+
+No terminal do VS Code, executa:
+
+```bash
 npm start
 ```
 
-Ler o QR Code com o Expo Go no mobile.
+Abre o Expo Go no telemóvel e lê o QR Code apresentado no terminal ou na página aberta pelo Expo.
+
+### Executar num emulador Android
+
+Inicia primeiro um emulador Android e, no terminal do VS Code, executa:
+
+```bash
+npx expo start --android
+```
 
 ## Estrutura
 
-- `app/` – Ecrãs e navegação.
-- `components/` – Componentes reutilizáveis.
+- `src/app/` – Ecrãs e navegação da aplicação, organizados por autenticação, separadores e páginas.
+- `src/components/` – Componentes reutilizáveis.
+- `src/context/` – Contextos partilhados da aplicação.
+- `src/lib/` – Integrações e lógica reutilizável, incluindo Supabase.
+- `src/styles/` – Estilos organizados por ecrã e secção.
 - `assets/` – Imagens e recursos.
-- `lib/` – Configuração do Supabase.
+- `supabase/` – Scripts SQL para configurar tabelas e operações na base de dados.
 
 ## Serviço de email
 
