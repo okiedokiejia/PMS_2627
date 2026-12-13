@@ -32,7 +32,7 @@ export default function ActivityScreen() {
   const handleFinish = useCallback(() => setFinished(true), []);
 
   const goBack = () =>
-    router.canGoBack() ? router.back() : router.replace("/chat");
+    router.canGoBack() ? router.back() : router.replace("/atividades");
 
   // Conteúdo da atividade, conforme o tipo
   const renderActivity = () => {

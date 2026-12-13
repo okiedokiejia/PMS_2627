@@ -1,4 +1,4 @@
-import React, { useCallback, useRef, useState } from "react";
+import React, { useRef, useState } from "react";
 import {
   ActivityIndicator,
   FlatList,
@@ -12,17 +12,10 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import {
-  useFocusEffect,
-  useLocalSearchParams,
-  useNavigation,
-} from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 import HeaderActions from "../../components/headerActions";
 import TabPageTitle from "../../components/tabPageTitle";
 import { styles } from "../../styles/tabs/chatbot.styles";
-import SegmentedControl from "../../components/segmentedControl";
-import ActivityList from "../../components/activityList";
 import PrivacyLink from "../../components/privacyLink";
 
 type ChatIconName =
@@ -86,14 +79,6 @@ const CAREGIVER_PROMPTS = [
   },
 ];
 
-// Separadores do topo
-type ChatMode = "chat" | "activities";
-
-const MODE_OPTIONS = [
-  { value: "chat", label: "Conversar" },
-  { value: "activities", label: "Atividades" },
-] as const;
-
 const createId = () =>
   `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
 
@@ -104,20 +89,6 @@ const formatTime = () =>
   });
 
 export default function CaregiverChatScreen() {
-  const [mode, setMode] = useState<ChatMode>("chat");
-
-  // Permite abrir diretamente a área das atividades atraves da pagina inicial
-  const { mode: modeParam } = useLocalSearchParams<{ mode?: string }>();
-  const navigation = useNavigation();
-
-  useFocusEffect(
-    useCallback(() => {
-      if (modeParam === "activities") {
-        setMode("activities");
-        navigation.setParams({ mode: undefined } as never);
-      }
-    }, [modeParam, navigation]),
-  );
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -337,48 +308,11 @@ export default function CaregiverChatScreen() {
         <HeaderActions />
       </View>
 
-      {/* CONVERSAR / ATIVIDADES */}
-      <View style={styles.modeSelector}>
-        <SegmentedControl
-          segments={MODE_OPTIONS}
-          selectedValue={mode}
-          onSelect={setMode}
-        />
-      </View>
-
-      {mode === "activities" ? (
-        <ActivityList />
-      ) : (
-        <>
-          {/* CABEÇALHO DO CHAT */}
-          <View style={styles.header}>
-            <View style={styles.headerLeft}>
-              <View style={styles.headerDot} />
-              <View>
-                <Text style={styles.headerTitle}>CareSpace</Text>
-                <Text style={styles.headerSubtitle}>
-                  O teu espaço de apoio emocional
-                </Text>
-              </View>
-            </View>
-
-            {messages.length > 0 && (
-              <TouchableOpacity
-                onPress={handleNewConversation}
-                style={styles.resetButton}
-                activeOpacity={0.7}
-              >
-                <ChatIcon name="refresh-outline" size={16} color="#5886D2" />
-                <Text style={styles.resetText}>Recomeçar</Text>
-              </TouchableOpacity>
-            )}
-          </View>
-
-          <KeyboardAvoidingView
-            style={styles.flex}
-            behavior={Platform.OS === "ios" ? "padding" : "height"}
-            keyboardVerticalOffset={Platform.OS === "ios" ? 0 : 12}
-          >
+      <KeyboardAvoidingView
+        style={styles.flex}
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
+        keyboardVerticalOffset={Platform.OS === "ios" ? 0 : 12}
+      >
             {/* ÁREA DO CHAT */}
             {messages.length === 0 ? (
               renderEmptyState()
@@ -453,9 +387,7 @@ export default function CaregiverChatScreen() {
                 emergências, contacta os serviços de saúde locais.
               </Text>
             </View>
-          </KeyboardAvoidingView>
-        </>
-      )}
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }

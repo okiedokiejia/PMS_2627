@@ -63,6 +63,17 @@ export default function TabsLayout() {
           }}
         />
 
+        {/* ATIVIDADES */}
+        <Tabs.Screen
+          name="atividades"
+          options={{
+            title: "Atividades",
+            tabBarIcon: ({ color, focused }) => (
+              <TabIcon name="leaf-outline" color={color} focused={focused} />
+            ),
+          }}
+        />
+
         {/* REGISTAR */}
         <Tabs.Screen
           name="daily-log"

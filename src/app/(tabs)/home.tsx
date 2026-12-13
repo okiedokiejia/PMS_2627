@@ -127,10 +127,7 @@ export default function Home() {
       <View style={styles.section}>
         <ActivityShortcutCard
           onPress={() =>
-            router.navigate({
-              pathname: "/chat",
-              params: { from: "/home", mode: "activities" },
-            })
+            router.navigate({ pathname: "/atividades", params: { from: "/home" } })
           }
         />
       </View>

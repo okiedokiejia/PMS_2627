@@ -3,7 +3,7 @@ import { router } from "expo-router";
 import ActivityCard from "./activityCard";
 import { ACTIVITIES } from "../lib/activities";
 
-// Lista de atividades de relaxamento (separador "Atividades" da Conversa)
+// Lista de atividades de relaxamento
 export default function ActivityList() {
   return (
     <ScrollView
